@@ -1,0 +1,148 @@
+{% block nf_wishlist_analysis_index %}
+<sw-page class="nf-wishlist-analysis">
+    <template #smart-bar-header>
+        <h2>{{ $t('nf-wishlist-analysis.general.title') }}</h2>
+    </template>
+
+    <template #smart-bar-actions>
+        <mt-button variant="primary" :is-loading="isLoading" @click="onRefresh">
+            {{ $t('nf-wishlist-analysis.page.refresh') }}
+        </mt-button>
+    </template>
+
+    <template #content>
+        <sw-card-view>
+            <mt-tabs
+                position-identifier="nf-wishlist-analysis-tabs"
+                :default-item="activeTab"
+                :items="tabs"
+                @new-item-active="onTab"
+            />
+
+            <mt-card
+                v-if="activeTab === 'overview'"
+                position-identifier="nf-wishlist-analysis-overview"
+                :is-loading="isLoading"
+            >
+                <dl class="nf-wishlist-analysis__stats">
+                    <div>
+                        <dt>{{ $t('nf-wishlist-analysis.page.filled') }}</dt>
+                        <dd>{{ filledWishlists }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ $t('nf-wishlist-analysis.page.average') }}</dt>
+                        <dd>{{ averageProducts }}</dd>
+                    </div>
+                </dl>
+                <p class="nf-wishlist-analysis__hint">
+                    {{ $t('nf-wishlist-analysis.page.guestHint') }}
+                </p>
+
+                <h3 class="nf-wishlist-analysis__heading">
+                    {{ $t('nf-wishlist-analysis.page.productsTitle') }}
+                </h3>
+
+                <sw-empty-state
+                    v-if="!isLoading && products.length === 0"
+                    class="nf-wishlist-analysis__empty"
+                    :absolute="false"
+                    auto-height
+                    :title="$t('nf-wishlist-analysis.page.emptyProducts')"
+                    icon="regular-heart"
+                />
+
+                <sw-data-grid
+                    v-else
+                    :data-source="products"
+                    :columns="productColumns"
+                    :is-loading="isLoading"
+                    :show-selection="false"
+                    :show-settings="false"
+                    :show-actions="false"
+                    :allow-inline-edit="false"
+                >
+                    <template #column-productNumber="{ item }">
+                        <router-link :to="productDetailRoute(item.productId)">
+                            {{ item.productNumber }}
+                        </router-link>
+                    </template>
+
+                    <template #column-count="{ item }">
+                        {{ item.count }}×
+                    </template>
+
+                    <template #pagination>
+                        <sw-pagination
+                            :page="productPage"
+                            :limit="productLimit"
+                            :total="productTotal"
+                            :total-visible="7"
+                            :steps="paginationSteps"
+                            @page-change="onProductPageChange"
+                        />
+                    </template>
+                </sw-data-grid>
+            </mt-card>
+
+            <mt-card
+                v-else
+                position-identifier="nf-wishlist-analysis-customers"
+                :title="$t('nf-wishlist-analysis.page.customers')"
+                :is-loading="isLoading"
+            >
+                <mt-text-field
+                    class="nf-wishlist-analysis__search"
+                    :model-value="customerTerm"
+                    :label="$t('nf-wishlist-analysis.page.searchCustomer')"
+                    @update:model-value="onCustomerSearch"
+                />
+
+                <sw-empty-state
+                    v-if="!isLoading && customers.length === 0"
+                    class="nf-wishlist-analysis__empty"
+                    :absolute="false"
+                    auto-height
+                    :title="$t('nf-wishlist-analysis.page.emptyCustomers')"
+                    icon="regular-users"
+                />
+
+                <sw-data-grid
+                    v-else
+                    :data-source="customers"
+                    :columns="customerColumns"
+                    :is-loading="isLoading"
+                    :show-selection="false"
+                    :show-settings="false"
+                    :show-actions="false"
+                    :allow-inline-edit="false"
+                >
+                    <template #column-customerNumber="{ item }">
+                        <router-link :to="customerDetailRoute(item.customerId)">
+                            {{ item.customerNumber }}
+                        </router-link>
+                    </template>
+
+                    <template #column-productNumbers="{ item }">
+                        <template v-for="(product, index) in (item.products || [])" :key="product.productId">
+                            <router-link :to="productDetailRoute(product.productId)">
+                                {{ product.productNumber }}
+                            </router-link><span v-if="index < item.products.length - 1">, </span>
+                        </template>
+                    </template>
+
+                    <template #pagination>
+                        <sw-pagination
+                            :page="customerPage"
+                            :limit="customerLimit"
+                            :total="customerTotal"
+                            :total-visible="7"
+                            :steps="paginationSteps"
+                            @page-change="onCustomerPageChange"
+                        />
+                    </template>
+                </sw-data-grid>
+            </mt-card>
+        </sw-card-view>
+    </template>
+</sw-page>
+{% endblock %}

@@ -1,0 +1,75 @@
+<?php declare(strict_types=1);
+
+namespace Nf\WishlistAnalysis\Service;
+
+/**
+ * A customer's wishlists from all sales channels count as one wishlist,
+ * and a product saved in several of them counts once.
+ */
+final class WishlistStatsCalculator
+{
+    /**
+     * @param iterable<array{customerId: string, productId: string}> $entries
+     * @param array<string, string> $productNumbers productId => productNumber
+     * @param array<string, string> $customerNumbers customerId => customerNumber
+     */
+    public function calculate(iterable $entries, array $productNumbers, array $customerNumbers): WishlistReport
+    {
+        /** @var array<string, array<string, true>> $productIdsByCustomer */
+        $productIdsByCustomer = [];
+        foreach ($entries as $entry) {
+            if (!isset($productNumbers[$entry['productId']], $customerNumbers[$entry['customerId']])) {
+                continue;
+            }
+
+            $productIdsByCustomer[$entry['customerId']][$entry['productId']] = true;
+        }
+
+        $frequency = [];
+        $customers = [];
+        $savedProducts = 0;
+        foreach ($productIdsByCustomer as $customerId => $productIds) {
+            $customerProducts = [];
+            foreach (array_keys($productIds) as $productId) {
+                $productId = (string) $productId;
+                $frequency[$productId] = ($frequency[$productId] ?? 0) + 1;
+                $customerProducts[] = [
+                    'productId' => $productId,
+                    'productNumber' => $productNumbers[$productId],
+                ];
+            }
+
+            usort($customerProducts, static fn (array $a, array $b): int => strnatcasecmp($a['productNumber'], $b['productNumber']));
+            $numbers = array_column($customerProducts, 'productNumber');
+            $savedProducts += \count($numbers);
+            $customers[] = [
+                'customerId' => (string) $customerId,
+                'customerNumber' => $customerNumbers[$customerId],
+                'productNumbers' => $numbers,
+                'products' => $customerProducts,
+            ];
+        }
+
+        $products = [];
+        foreach ($frequency as $productId => $count) {
+            $products[] = [
+                'productId' => (string) $productId,
+                'productNumber' => $productNumbers[$productId],
+                'count' => $count,
+            ];
+        }
+
+        usort($products, static fn (array $a, array $b): int => $b['count'] <=> $a['count']
+            ?: strnatcasecmp($a['productNumber'], $b['productNumber']));
+        usort($customers, static fn (array $a, array $b): int => strnatcasecmp($a['customerNumber'], $b['customerNumber']));
+
+        $filledWishlists = \count($customers);
+
+        return new WishlistReport(
+            $filledWishlists,
+            $filledWishlists > 0 ? $savedProducts / $filledWishlists : 0.0,
+            $products,
+            $customers,
+        );
+    }
+}

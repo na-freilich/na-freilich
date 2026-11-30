@@ -1,0 +1,20 @@
+{
+  "main.js": {
+    "file": "assets/nf-monitoring-CZ61qP2M.js",
+    "name": "nf-monitoring",
+    "src": "main.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "module/nf-monitoring/page/nf-monitoring-list/index.js"
+    ]
+  },
+  "module/nf-monitoring/page/nf-monitoring-list/index.js": {
+    "file": "assets/index-CHTcz03o.js",
+    "name": "index",
+    "src": "module/nf-monitoring/page/nf-monitoring-list/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-BWxBEhSx.css"
+    ]
+  }
+}

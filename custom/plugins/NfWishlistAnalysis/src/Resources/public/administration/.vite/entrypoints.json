@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/nfwishlistanalysis/administration/",
+  "entryPoints": {
+    "nf-wishlist-analysis": {
+      "css": [],
+      "dynamic": [
+        "/bundles/nfwishlistanalysis/administration/assets/index-Ba4aNFRO.js"
+      ],
+      "js": [
+        "/bundles/nfwishlistanalysis/administration/assets/nf-wishlist-analysis-DYDpq2cZ.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

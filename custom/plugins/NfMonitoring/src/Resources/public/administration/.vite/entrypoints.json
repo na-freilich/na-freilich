@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/nfmonitoring/administration/",
+  "entryPoints": {
+    "nf-monitoring": {
+      "css": [],
+      "dynamic": [
+        "/bundles/nfmonitoring/administration/assets/index-CHTcz03o.js"
+      ],
+      "js": [
+        "/bundles/nfmonitoring/administration/assets/nf-monitoring-CZ61qP2M.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

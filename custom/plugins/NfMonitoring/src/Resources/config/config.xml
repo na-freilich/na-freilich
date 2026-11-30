@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <title>Monitoring</title>
+        <title lang="de-DE">Monitoring</title>
+
+        <input-field type="bool">
+            <name>active</name>
+            <label>Check monitored shops</label>
+            <label lang="de-DE">Überwachte Shops prüfen</label>
+            <helpText>When disabled, scheduled checks are skipped. A failed check dispatches the flow "Shop unavailable".</helpText>
+            <helpText lang="de-DE">Wenn deaktiviert, werden geplante Prüfungen übersprungen. Ein fehlgeschlagener Check löst den Flow „Shop nicht erreichbar“ aus.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>intervalMinutes</name>
+            <label>Check interval in minutes</label>
+            <label lang="de-DE">Prüfintervall in Minuten</label>
+            <helpText>Each active shop is checked at this interval via GET /api/_info/system-health-check?context=pre_rollout. The minimum granularity is one minute.</helpText>
+            <helpText lang="de-DE">Jeder aktive Shop wird in diesem Abstand per GET /api/_info/system-health-check?context=pre_rollout geprüft. Die kleinste Stufe ist eine Minute.</helpText>
+            <defaultValue>15</defaultValue>
+            <min>1</min>
+        </input-field>
+
+        <input-field type="bool">
+            <name>repeatWhileUnhealthy</name>
+            <label>Repeat the alert while the shop stays unhealthy</label>
+            <label lang="de-DE">Warnung wiederholen, solange der Shop fehlerhaft bleibt</label>
+            <helpText>Otherwise the flow runs once when the shop changes from healthy to unhealthy, and again after it recovers.</helpText>
+            <helpText lang="de-DE">Sonst läuft der Flow einmal beim Wechsel von gesund zu fehlerhaft und erneut, nachdem der Shop wieder gesund war.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+</config>

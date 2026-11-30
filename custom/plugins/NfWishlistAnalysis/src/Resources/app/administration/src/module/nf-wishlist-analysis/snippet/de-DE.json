@@ -1,0 +1,26 @@
+{
+    "nf-wishlist-analysis": {
+        "general": {
+            "title": "NF Merklisten Analyse",
+            "description": "Auswertung der Merklisten",
+            "menu": "Merklisten Analyse"
+        },
+        "page": {
+            "refresh": "Aktualisieren",
+            "overview": "Übersicht",
+            "customers": "Kunden",
+            "filled": "Anzahl gefüllte Merklisten",
+            "average": "Durchschnittliche Anzahl an Artikeln auf einer Merkliste",
+            "productsTitle": "Welche Artikel befinden sich auf den Merklisten",
+            "productNumber": "Artikelnummer",
+            "count": "Anzahl Merklisten",
+            "customerNumber": "Kundennummer",
+            "productNumbers": "Artikelnummern",
+            "searchCustomer": "Kundennummer suchen",
+            "guestHint": "Merklisten von Gästen liegen nur im Browser des Besuchers und sind im Shop nicht gespeichert.",
+            "emptyProducts": "Keine Artikel auf Merklisten",
+            "emptyCustomers": "Keine gefüllten Merklisten",
+            "loadError": "Merklisten konnten nicht geladen werden."
+        }
+    }
+}

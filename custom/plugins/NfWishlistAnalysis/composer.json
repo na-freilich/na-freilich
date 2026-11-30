@@ -1,0 +1,38 @@
+{
+    "name": "nf/wishlist-analysis",
+    "description": "Auswertung der Merklisten in der Administration",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "na freilich GmbH",
+            "homepage": "https://www.na-freilich.de/"
+        }
+    ],
+    "require": {
+        "shopware/core": ">=6.7.3 <6.8.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "Nf\\WishlistAnalysis\\NfWishlistAnalysis",
+        "plugin-icon": "src/Resources/config/plugin.png",
+        "label": {
+            "de-DE": "NF Merklisten Analyse",
+            "en-GB": "NF Wishlist Analysis"
+        },
+        "description": {
+            "de-DE": "Zeigt, wie viele Merklisten gefüllt sind, welche Artikel am häufigsten gemerkt werden und was auf den Merklisten der Kunden liegt.",
+            "en-GB": "Shows how many wishlists are filled, which products are saved most often and what is on each customer's wishlist."
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Nf\\WishlistAnalysis\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nf\\WishlistAnalysis\\Tests\\": "tests/"
+        }
+    }
+}

@@ -1,0 +1,40 @@
+.nf-wishlist-analysis {
+    &__stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        margin: 0 0 32px;
+
+        dt {
+            color: var(--color-text-secondary-default);
+            margin-bottom: 4px;
+        }
+
+        dd {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+    }
+
+    &__hint {
+        margin: 0 0 24px;
+        color: var(--color-text-secondary-default);
+        font-size: 13px;
+    }
+
+    &__heading {
+        margin: 0 0 16px;
+        font-size: 16px;
+    }
+
+    &__search {
+        margin-bottom: 16px;
+        max-width: 360px;
+    }
+
+    &__empty {
+        position: relative;
+        min-height: 180px;
+    }
+}

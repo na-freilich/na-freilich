@@ -1,0 +1,387 @@
+{% block nf_monitoring_list %}
+<sw-page class="nf-monitoring-list">
+    {% block nf_monitoring_list_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>
+            <span>{{ $t('sw-settings.index.title') }}</span>
+            <mt-icon name="regular-chevron-right-xs" size="12px" />
+            <span>{{ $t('nf-monitoring.list.title') }}</span>
+        </h2>
+    </template>
+    {% endblock %}
+
+    {% block nf_monitoring_list_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            variant="primary"
+            :disabled="!acl.can('nf_monitored_site.creator')"
+            @click="onCreate"
+        >
+            {{ $t('nf-monitoring.list.add') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block nf_monitoring_list_content %}
+    <template #content>
+        <sw-card-view>
+            <mt-card
+                position-identifier="nf-monitoring-list"
+                :title="$t('nf-monitoring.list.title')"
+                :subtitle="$t('nf-monitoring.list.subtitle')"
+                :is-loading="isLoading"
+            >
+                <sw-empty-state
+                    v-if="!isLoading && sites.length === 0"
+                    class="nf-monitoring-list__empty"
+                    :absolute="false"
+                    auto-height
+                    :title="$t('nf-monitoring.list.empty')"
+                    icon="regular-server"
+                />
+
+                <sw-data-grid
+                    v-else
+                    :data-source="sites"
+                    :columns="columns"
+                    :is-loading="isLoading"
+                    :show-selection="false"
+                    :show-settings="false"
+                    :allow-inline-edit="false"
+                >
+                    <template #column-name="{ item }">
+                        <button
+                            type="button"
+                            class="nf-monitoring-list__name"
+                            @click="onHistory(item)"
+                        >
+                            {{ item.name }}
+                        </button>
+                    </template>
+
+                    <template #column-active="{ item }">
+                        {{ item.active ? $t('nf-monitoring.list.yes') : $t('nf-monitoring.list.no') }}
+                    </template>
+
+                    <template #column-lastStatus="{ item }">
+                        <span class="nf-monitoring-list__light" :class="'nf-monitoring-list__light--' + statusOf(item)">
+                            <i class="nf-monitoring-list__dot"></i>
+                            {{ statusLabel(item) }}
+                        </span>
+                    </template>
+
+                    <template #column-lastCheckedAt="{ item }">
+                        {{ item.lastCheckedAt ? dateFilter(item.lastCheckedAt) : $t('nf-monitoring.status.unknown') }}
+                    </template>
+
+                    <template #column-lastMessage="{ item }">
+                        <span class="nf-monitoring-list__message" :title="item.lastMessage">
+                            {{ item.lastMessage }}
+                        </span>
+                    </template>
+
+                    <template #actions="{ item }">
+                        <sw-context-menu-item
+                            :disabled="checkingId === item.id || !acl.can('nf_monitored_site.editor')"
+                            @click="onCheck(item)"
+                        >
+                            {{ $t('nf-monitoring.list.checkNow') }}
+                        </sw-context-menu-item>
+                        <sw-context-menu-item @click="onHistory(item)">
+                            {{ $t('nf-monitoring.list.history') }}
+                        </sw-context-menu-item>
+                        <sw-context-menu-item
+                            :disabled="!acl.can('nf_monitored_site.editor')"
+                            @click="onEdit(item)"
+                        >
+                            {{ $t('nf-monitoring.list.edit') }}
+                        </sw-context-menu-item>
+                        <sw-context-menu-item
+                            variant="danger"
+                            :disabled="!acl.can('nf_monitored_site.deleter')"
+                            @click="onDelete(item)"
+                        >
+                            {{ $t('nf-monitoring.list.delete') }}
+                        </sw-context-menu-item>
+                    </template>
+                </sw-data-grid>
+            </mt-card>
+        </sw-card-view>
+
+        <sw-modal
+            v-if="currentSite"
+            :title="isNew ? $t('nf-monitoring.detail.createTitle') : $t('nf-monitoring.detail.editTitle')"
+            :is-loading="isSaving"
+            @modal-close="onCloseDetail"
+        >
+            <mt-text-field
+                v-model="currentSite.name"
+                :label="$t('nf-monitoring.detail.name')"
+                required
+            />
+
+            <mt-text-field
+                v-model="currentSite.baseUrl"
+                :label="$t('nf-monitoring.detail.url')"
+                :help-text="$t('nf-monitoring.detail.urlHelp')"
+                placeholder="https://shop.example.com"
+                required
+            />
+
+            <mt-text-field
+                v-model="currentSite.accessKey"
+                :label="$t('nf-monitoring.detail.accessKey')"
+                :help-text="$t('nf-monitoring.detail.credentialsHelp')"
+                required
+            />
+
+            <mt-password-field
+                v-model="currentSite.secretAccessKey"
+                :label="$t('nf-monitoring.detail.secret')"
+                required
+            />
+
+            <mt-switch
+                v-model="currentSite.active"
+                :label="$t('nf-monitoring.detail.active')"
+                bordered
+            />
+
+            <template #modal-footer>
+                <mt-button @click="onCloseDetail">
+                    {{ $t('global.default.cancel') }}
+                </mt-button>
+                <mt-button variant="primary" :is-loading="isSaving" @click="onSave">
+                    {{ $t('global.default.save') }}
+                </mt-button>
+            </template>
+        </sw-modal>
+
+        <sw-modal
+            v-if="historySite"
+            :key="historyInstance"
+            class="nf-monitoring-list__statistics-modal"
+            variant="full"
+            :title="$t('nf-monitoring.list.historyTitle', { name: historySite.name })"
+            @modal-close="onCloseHistory"
+        >
+            <div v-if="historyBody" class="nf-monitoring-list__statistics">
+                <div class="nf-monitoring-list__top">
+                    <div class="nf-monitoring-list__chart">
+                        <svg
+                            v-if="chartLayout"
+                            class="nf-monitoring-list__chart-svg"
+                            :viewBox="chartLayout.viewBox"
+                            role="img"
+                        >
+                            <line
+                                v-for="label in chartLayout.yLabels"
+                                :key="label.text"
+                                class="nf-monitoring-list__chart-grid"
+                                :x1="chartLayout.plotLeft"
+                                :x2="chartLayout.plotRight"
+                                :y1="label.y"
+                                :y2="label.y"
+                            />
+                            <text
+                                v-for="label in chartLayout.yLabels"
+                                :key="'label-' + label.text"
+                                class="nf-monitoring-list__chart-label"
+                                :x="chartLayout.plotLeft - 8"
+                                :y="label.y + 4"
+                                text-anchor="end"
+                            >
+                                {{ label.text }}
+                            </text>
+                            <path class="nf-monitoring-list__chart-line" :d="chartLayout.path" />
+                            <circle
+                                v-for="(point, index) in chartLayout.points"
+                                :key="'point-' + index"
+                                :cx="point.cx"
+                                :cy="point.cy"
+                                r="5"
+                                :fill="point.color"
+                            >
+                                <title>{{ point.title }}</title>
+                            </circle>
+                            <text
+                                v-for="(label, index) in chartLayout.xLabels"
+                                :key="'x-' + index"
+                                class="nf-monitoring-list__chart-label"
+                                :x="label.x"
+                                :y="chartLayout.axisY"
+                                :text-anchor="label.anchor"
+                            >
+                                {{ label.text }}
+                            </text>
+                        </svg>
+                        <p v-else-if="!historyLoading" class="nf-monitoring-list__muted">
+                            {{ $t('nf-monitoring.list.historyEmpty') }}
+                        </p>
+                    </div>
+
+                    <aside class="nf-monitoring-list__filters">
+                        <mt-datepicker
+                            v-model="historyFrom"
+                            date-type="date"
+                            :label="$t('nf-monitoring.list.from')"
+                        />
+                        <mt-datepicker
+                            v-model="historyTo"
+                            date-type="date"
+                            :label="$t('nf-monitoring.list.to')"
+                        />
+                        <mt-button variant="secondary" :is-loading="historyLoading" @click="loadHistory">
+                            {{ $t('nf-monitoring.list.apply') }}
+                        </mt-button>
+                        <p class="nf-monitoring-list__summary">
+                            {{ $t('nf-monitoring.list.summary', statusSummary) }}
+                        </p>
+                        <p v-if="currentCheck" class="nf-monitoring-list__current-brief">
+                            <span class="nf-monitoring-list__light" :class="'nf-monitoring-list__light--' + statusOf(currentCheck)">
+                                <i class="nf-monitoring-list__dot"></i>
+                                {{ statusLabel(currentCheck) }}
+                            </span>
+                            <span v-if="currentCheck.checkedAt" class="nf-monitoring-list__state-meta">
+                                {{ dateFilter(currentCheck.checkedAt) }}
+                            </span>
+                        </p>
+                    </aside>
+                </div>
+
+                <mt-tabs
+                    class="nf-monitoring-list__tabs"
+                    position-identifier="nf-monitoring-statistics"
+                    :default-item="statisticsTab"
+                    :items="statisticsTabs"
+                    @new-item-active="onStatisticsTab"
+                />
+
+                <div class="nf-monitoring-list__panel">
+                    <section v-if="statisticsTab === 'state'" class="nf-monitoring-list__state">
+                        <template v-if="currentCheck">
+                            <header class="nf-monitoring-list__state-header">
+                                <span class="nf-monitoring-list__light" :class="'nf-monitoring-list__light--' + statusOf(currentCheck)">
+                                    <i class="nf-monitoring-list__dot"></i>
+                                    {{ statusLabel(currentCheck) }}
+                                </span>
+                                <span class="nf-monitoring-list__state-meta">
+                                    {{ currentCheck.checkedAt ? dateFilter(currentCheck.checkedAt) : '' }}
+                                    · HTTP {{ currentCheck.httpStatus || '—' }}
+                                    · {{ currentCheck.durationMs === null || currentCheck.durationMs === undefined ? '—' : (currentCheck.durationMs + ' ms') }}
+                                </span>
+                                <span class="nf-monitoring-list__state-help">
+                                    {{ $t('nf-monitoring.statusHelp.' + statusOf(currentCheck)) }}
+                                </span>
+                            </header>
+                            <p class="nf-monitoring-list__history-message">{{ currentCheck.message }}</p>
+                            <div class="nf-monitoring-list__checks">
+                                <p v-if="currentChecks.length === 0" class="nf-monitoring-list__muted">
+                                    {{ $t('nf-monitoring.list.noChecks') }}
+                                </p>
+                                <article
+                                    v-for="(check, index) in currentChecks"
+                                    :key="check.name + '-' + index"
+                                    class="nf-monitoring-list__check"
+                                >
+                                    <header>
+                                        <span class="nf-monitoring-list__light" :class="'nf-monitoring-list__light--' + checkLevel(check)">
+                                            <i class="nf-monitoring-list__dot"></i>
+                                            {{ check.name }}
+                                        </span>
+                                    </header>
+                                    <p v-if="check.message">{{ check.message }}</p>
+                                    <ul v-if="check.pages && check.pages.length">
+                                        <li v-for="(page, pageIndex) in check.pages" :key="page.url + '-' + pageIndex">
+                                            <a :href="page.url" target="_blank" rel="noopener noreferrer">{{ page.url }}</a>
+                                            <span v-if="page.responseCode">HTTP {{ page.responseCode }}</span>
+                                            <span v-if="page.errorMessage" class="nf-monitoring-list__page-error">{{ page.errorMessage }}</span>
+                                        </li>
+                                    </ul>
+                                </article>
+                            </div>
+                        </template>
+                        <p v-else class="nf-monitoring-list__muted">{{ $t('nf-monitoring.statusHelp.unknown') }}</p>
+                    </section>
+
+                    <section v-else class="nf-monitoring-list__archive">
+                        <div class="nf-monitoring-list__archive-grid">
+                            <sw-data-grid
+                                v-if="historyEntries.length || historyPageLoading"
+                                :data-source="historyEntries"
+                                :columns="historyColumns"
+                                :is-loading="historyPageLoading"
+                                :show-selection="false"
+                                :show-settings="false"
+                                :allow-inline-edit="false"
+                                :show-actions="false"
+                            >
+                                <template #column-checkedAt="{ item }">
+                                    {{ item.checkedAt ? dateFilter(item.checkedAt) : '' }}
+                                </template>
+
+                                <template #column-healthy="{ item }">
+                                    <span class="nf-monitoring-list__light" :class="'nf-monitoring-list__light--' + statusOf(item)">
+                                        <i class="nf-monitoring-list__dot"></i>
+                                        {{ statusLabel(item) }}
+                                    </span>
+                                </template>
+
+                                <template #column-httpStatus="{ item }">
+                                    {{ item.httpStatus || '—' }}
+                                </template>
+
+                                <template #column-durationMs="{ item }">
+                                    {{ item.durationMs === null || item.durationMs === undefined ? '—' : (item.durationMs + ' ms') }}
+                                </template>
+
+                                <template #column-message="{ item }">
+                                    <span class="nf-monitoring-list__history-message">{{ item.message }}</span>
+                                </template>
+
+                                <template #pagination>
+                                    <sw-pagination
+                                        :page="historyPage"
+                                        :limit="historyLimit"
+                                        :total="historyTotal"
+                                        :total-visible="7"
+                                        @page-change="onHistoryPageChange"
+                                    />
+                                </template>
+                            </sw-data-grid>
+                            <p v-else-if="!historyLoading" class="nf-monitoring-list__muted">
+                                {{ $t('nf-monitoring.list.historyEmpty') }}
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <template #modal-footer>
+                <mt-button @click="onCloseHistory">
+                    {{ $t('nf-monitoring.list.close') }}
+                </mt-button>
+            </template>
+        </sw-modal>
+
+        <sw-modal
+            v-if="siteToDelete"
+            variant="small"
+            :title="$t('nf-monitoring.list.deleteTitle')"
+            @modal-close="siteToDelete = null"
+        >
+            <p>{{ $t('nf-monitoring.list.deleteConfirm', { name: siteToDelete.name }) }}</p>
+
+            <template #modal-footer>
+                <mt-button @click="siteToDelete = null">
+                    {{ $t('global.default.cancel') }}
+                </mt-button>
+                <mt-button variant="critical" :is-loading="isDeleting" @click="onConfirmDelete">
+                    {{ $t('global.default.delete') }}
+                </mt-button>
+            </template>
+        </sw-modal>
+    </template>
+    {% endblock %}
+</sw-page>
+{% endblock %}

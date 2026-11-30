@@ -1,0 +1,20 @@
+{
+  "main.js": {
+    "file": "assets/nf-wishlist-analysis-DYDpq2cZ.js",
+    "name": "nf-wishlist-analysis",
+    "src": "main.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "module/nf-wishlist-analysis/page/nf-wishlist-analysis-index/index.js"
+    ]
+  },
+  "module/nf-wishlist-analysis/page/nf-wishlist-analysis-index/index.js": {
+    "file": "assets/index-Ba4aNFRO.js",
+    "name": "index",
+    "src": "module/nf-wishlist-analysis/page/nf-wishlist-analysis-index/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-C3khU-gW.css"
+    ]
+  }
+}

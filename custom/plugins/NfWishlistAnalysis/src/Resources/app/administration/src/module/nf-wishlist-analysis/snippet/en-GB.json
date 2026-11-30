@@ -1,0 +1,26 @@
+{
+    "nf-wishlist-analysis": {
+        "general": {
+            "title": "NF Wishlist Analysis",
+            "description": "Wishlist statistics",
+            "menu": "Wishlist analysis"
+        },
+        "page": {
+            "refresh": "Refresh",
+            "overview": "Overview",
+            "customers": "Customers",
+            "filled": "Filled wishlists",
+            "average": "Average number of products on a wishlist",
+            "productsTitle": "Products on wishlists",
+            "productNumber": "Product number",
+            "count": "Wishlists",
+            "customerNumber": "Customer number",
+            "productNumbers": "Product numbers",
+            "searchCustomer": "Search customer number",
+            "guestHint": "Guest wishlists are stored only in the visitor's browser and are not available in the shop.",
+            "emptyProducts": "No products on wishlists",
+            "emptyCustomers": "No filled wishlists",
+            "loadError": "Wishlists could not be loaded."
+        }
+    }
+}

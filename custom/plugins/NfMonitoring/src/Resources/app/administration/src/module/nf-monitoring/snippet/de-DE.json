@@ -1,0 +1,82 @@
+{
+    "sw-flow": {
+        "triggers": {
+            "nfMonitoring": "NF Monitoring",
+            "siteUnhealthy": "Shop nicht erreichbar"
+        }
+    },
+    "nf-monitoring": {
+        "general": {
+            "title": "NF Monitoring",
+            "description": "Überwachte Shopware-Shops",
+            "menu": "NF Monitoring"
+        },
+        "status": {
+            "ok": "Gesund",
+            "error": "Fehler",
+            "unknown": "Noch nicht geprüft",
+            "warning": "Warnung"
+        },
+        "list": {
+            "title": "Überwachte Shops",
+            "subtitle": "Aktive Shops werden im konfigurierten Intervall über /api/_info/system-health-check geprüft. Ein Fehler löst den Flow „Shop nicht erreichbar“ aus.",
+            "add": "Shop hinzufügen",
+            "empty": "Noch keine Shops",
+            "name": "Name",
+            "url": "URL",
+            "active": "Aktiv",
+            "status": "Status",
+            "checkedAt": "Zuletzt geprüft",
+            "message": "Meldung",
+            "yes": "Ja",
+            "no": "Nein",
+            "checkNow": "Jetzt prüfen",
+            "edit": "Bearbeiten",
+            "delete": "Löschen",
+            "deleteTitle": "Shop löschen",
+            "deleteConfirm": "„{name}“ wirklich aus der Überwachung entfernen?",
+            "checkOk": "{name} ist gesund.",
+            "checkFailed": "{name} ist fehlerhaft: {message}",
+            "saved": "Shop gespeichert.",
+            "deleted": "Shop gelöscht.",
+            "history": "Statistik",
+            "historyTitle": "Statistik: {name}",
+            "historyEmpty": "Im gewählten Zeitraum gibt es keine Prüfungen.",
+            "http": "HTTP",
+            "duration": "Dauer",
+            "close": "Schließen",
+            "from": "Von",
+            "to": "Bis",
+            "apply": "Anzeigen",
+            "summary": "{ok} gesund · {warning} Warnungen · {error} Fehler",
+            "checks": "Prüfungen der letzten Kontrolle",
+            "noChecks": "Die letzte Kontrolle enthält keine einzelnen Prüfungen.",
+            "checkWarning": "{name} hat Warnungen: {message}",
+            "archive": "Bisherige Prüfungen",
+            "currentState": "Aktueller Zustand"
+        },
+        "detail": {
+            "createTitle": "Shop hinzufügen",
+            "editTitle": "Shop bearbeiten",
+            "name": "Name",
+            "url": "Shop-URL",
+            "urlHelp": "Basis-URL des anderen Shops, zum Beispiel https://shop.example.com",
+            "authType": "Authentifizierung",
+            "authIntegration": "Integration (Access Key und Secret)",
+            "authStatic": "Statisches Health-Check-Token",
+            "authHelp": "Integration: Einstellungen → System → Integrationen im anderen Shop. Das Token ist der Wert von shopware.api.static_token.health_check und wird als Authorization: Static gesendet.",
+            "accessKey": "Access Key",
+            "secret": "Secret Access Key",
+            "apiKey": "API-Token",
+            "active": "Prüfung aktiv",
+            "required": "Name, URL und API-Zugang sind Pflichtfelder.",
+            "credentialsHelp": "Access Key und Secret aus Einstellungen → System → Integrationen des anderen Shops."
+        },
+        "statusHelp": {
+            "ok": "Alle Systemprüfungen sind in Ordnung.",
+            "warning": "Der Shop antwortet, einzelne Systemprüfungen sind fehlgeschlagen.",
+            "error": "Der Shop ist nicht erreichbar oder die Anfrage wurde abgelehnt.",
+            "unknown": "Für diesen Shop liegt noch keine Prüfung vor."
+        }
+    }
+}

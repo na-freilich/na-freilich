@@ -1,0 +1,82 @@
+{
+    "sw-flow": {
+        "triggers": {
+            "nfMonitoring": "NF Monitoring",
+            "siteUnhealthy": "Shop unavailable"
+        }
+    },
+    "nf-monitoring": {
+        "general": {
+            "title": "NF Monitoring",
+            "description": "Monitored Shopware shops",
+            "menu": "NF Monitoring"
+        },
+        "status": {
+            "ok": "Healthy",
+            "error": "Error",
+            "unknown": "Not checked yet",
+            "warning": "Warning"
+        },
+        "list": {
+            "title": "Monitored shops",
+            "subtitle": "Active shops are checked on the configured interval via /api/_info/system-health-check. A failure dispatches the flow \"Shop unavailable\".",
+            "add": "Add shop",
+            "empty": "No shops yet",
+            "name": "Name",
+            "url": "URL",
+            "active": "Active",
+            "status": "Status",
+            "checkedAt": "Last check",
+            "message": "Message",
+            "yes": "Yes",
+            "no": "No",
+            "checkNow": "Check now",
+            "edit": "Edit",
+            "delete": "Delete",
+            "deleteTitle": "Delete shop",
+            "deleteConfirm": "Remove \"{name}\" from monitoring?",
+            "checkOk": "{name} is healthy.",
+            "checkFailed": "{name} is unhealthy: {message}",
+            "saved": "Shop saved.",
+            "deleted": "Shop deleted.",
+            "history": "Statistics",
+            "historyTitle": "Statistics: {name}",
+            "historyEmpty": "No checks in the selected period.",
+            "http": "HTTP",
+            "duration": "Duration",
+            "close": "Close",
+            "from": "From",
+            "to": "To",
+            "apply": "Show",
+            "summary": "{ok} healthy · {warning} warnings · {error} errors",
+            "checks": "Checks from the latest run",
+            "noChecks": "The latest run has no individual checks.",
+            "checkWarning": "{name} has warnings: {message}",
+            "archive": "Previous checks",
+            "currentState": "Current state"
+        },
+        "detail": {
+            "createTitle": "Add shop",
+            "editTitle": "Edit shop",
+            "name": "Name",
+            "url": "Shop URL",
+            "urlHelp": "Base URL of the other shop, for example https://shop.example.com",
+            "authType": "Authentication",
+            "authIntegration": "Integration (access key and secret)",
+            "authStatic": "Static health-check token",
+            "authHelp": "Integration: Settings → System → Integrations on the other shop. The token is shopware.api.static_token.health_check and is sent as Authorization: Static.",
+            "accessKey": "Access key",
+            "secret": "Secret access key",
+            "apiKey": "API token",
+            "active": "Check enabled",
+            "required": "Name, URL and API credentials are required.",
+            "credentialsHelp": "Access key and secret from Settings → System → Integrations on the other shop."
+        },
+        "statusHelp": {
+            "ok": "All system checks passed.",
+            "warning": "The shop responds, but some system checks failed.",
+            "error": "The shop cannot be reached or the request was denied.",
+            "unknown": "This shop has not been checked yet."
+        }
+    }
+}

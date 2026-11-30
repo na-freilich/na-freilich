@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <service id="Nf\WishlistAnalysis\Service\WishlistStatsCalculator"/>
+
+        <service id="Nf\WishlistAnalysis\Service\WishlistReportView"/>
+
+        <service id="Nf\WishlistAnalysis\Service\WishlistAnalysisService">
+            <argument type="service" id="customer_wishlist_product.repository"/>
+            <argument type="service" id="customer_wishlist.repository"/>
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="customer.repository"/>
+            <argument type="service" id="Nf\WishlistAnalysis\Service\WishlistStatsCalculator"/>
+        </service>
+
+        <service id="Nf\WishlistAnalysis\Controller\Api\WishlistAnalysisController" public="true">
+            <argument type="service" id="Nf\WishlistAnalysis\Service\WishlistAnalysisService"/>
+            <argument type="service" id="Nf\WishlistAnalysis\Service\WishlistReportView"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+            <tag name="controller.service_arguments"/>
+        </service>
+    </services>
+</container>
