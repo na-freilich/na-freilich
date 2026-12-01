@@ -1,5 +1,6 @@
 # 1.0.1
-- Kunden-Tab: Spalte „Datum hinzufügen“ (letztes Speichern eines Artikels auf der Merkliste)
+- Kunden-Tab: Spalte „Datum hinzufügen“ (erstes Speichern eines Artikels auf der Merkliste)
+- Kunden-Tab: Spalte „Letztes Update“ (letztes Speichern oder Ändern auf der Merkliste)
 
 # 1.0.0
 - Plugin-Grundgerüst

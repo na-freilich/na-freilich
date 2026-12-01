@@ -9,7 +9,7 @@ namespace Nf\WishlistAnalysis\Service;
 final class WishlistStatsCalculator
 {
     /**
-     * @param iterable<array{customerId: string, productId: string, addedAt?: ?\DateTimeInterface}> $entries
+     * @param iterable<array{customerId: string, productId: string, addedAt?: ?\DateTimeInterface, updatedAt?: ?\DateTimeInterface}> $entries
      * @param array<string, string> $productNumbers productId => productNumber
      * @param array<string, string> $customerNumbers customerId => customerNumber
      */
@@ -19,6 +19,8 @@ final class WishlistStatsCalculator
         $productIdsByCustomer = [];
         /** @var array<string, \DateTimeInterface> $addedAtByCustomer */
         $addedAtByCustomer = [];
+        /** @var array<string, \DateTimeInterface> $updatedAtByCustomer */
+        $updatedAtByCustomer = [];
         foreach ($entries as $entry) {
             if (!isset($productNumbers[$entry['productId']], $customerNumbers[$entry['customerId']])) {
                 continue;
@@ -27,9 +29,17 @@ final class WishlistStatsCalculator
             $productIdsByCustomer[$entry['customerId']][$entry['productId']] = true;
             $addedAt = $entry['addedAt'] ?? null;
             if ($addedAt instanceof \DateTimeInterface) {
-                $current = $addedAtByCustomer[$entry['customerId']] ?? null;
-                if ($current === null || $addedAt > $current) {
+                $currentAdded = $addedAtByCustomer[$entry['customerId']] ?? null;
+                if ($currentAdded === null || $addedAt < $currentAdded) {
                     $addedAtByCustomer[$entry['customerId']] = $addedAt;
+                }
+            }
+
+            $updatedAt = $entry['updatedAt'] ?? $addedAt;
+            if ($updatedAt instanceof \DateTimeInterface) {
+                $currentUpdated = $updatedAtByCustomer[$entry['customerId']] ?? null;
+                if ($currentUpdated === null || $updatedAt > $currentUpdated) {
+                    $updatedAtByCustomer[$entry['customerId']] = $updatedAt;
                 }
             }
         }
@@ -56,6 +66,9 @@ final class WishlistStatsCalculator
                 'customerNumber' => $customerNumbers[$customerId],
                 'addedAt' => isset($addedAtByCustomer[$customerId])
                     ? $addedAtByCustomer[$customerId]->format(\DateTimeInterface::ATOM)
+                    : null,
+                'updatedAt' => isset($updatedAtByCustomer[$customerId])
+                    ? $updatedAtByCustomer[$customerId]->format(\DateTimeInterface::ATOM)
                     : null,
                 'productNumbers' => $numbers,
                 'products' => $customerProducts,

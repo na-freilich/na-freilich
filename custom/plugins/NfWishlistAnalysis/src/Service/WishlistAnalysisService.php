@@ -43,6 +43,7 @@ class WishlistAnalysisService
                     'customerId' => $customerId,
                     'productId' => $item['productId'],
                     'addedAt' => $item['addedAt'],
+                    'updatedAt' => $item['updatedAt'],
                 ];
             }
         }
@@ -64,13 +65,13 @@ class WishlistAnalysisService
     }
 
     /**
-     * @return list<array{wishlistId: string, productId: string, addedAt: ?\DateTimeInterface}>
+     * @return list<array{wishlistId: string, productId: string, addedAt: ?\DateTimeInterface, updatedAt: ?\DateTimeInterface}>
      */
     private function loadWishlistItems(Context $context): array
     {
         $criteria = new Criteria();
         $criteria->setLimit(self::BATCH_SIZE);
-        $criteria->addFields(['wishlistId', 'productId', 'createdAt']);
+        $criteria->addFields(['wishlistId', 'productId', 'createdAt', 'updatedAt']);
         $criteria->addSorting(new FieldSorting('id'));
 
         $items = [];
@@ -84,6 +85,7 @@ class WishlistAnalysisService
                         'wishlistId' => $wishlistId,
                         'productId' => $productId,
                         'addedAt' => $this->dateField($entity, 'createdAt'),
+                        'updatedAt' => $this->dateField($entity, 'updatedAt'),
                     ];
                 }
             }

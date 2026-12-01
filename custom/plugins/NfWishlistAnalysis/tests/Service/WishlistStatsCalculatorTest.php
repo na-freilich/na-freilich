@@ -84,6 +84,7 @@ class WishlistStatsCalculatorTest extends TestCase
                 'customerId' => 'c2',
                 'customerNumber' => 'K-2',
                 'addedAt' => null,
+                'updatedAt' => null,
                 'productNumbers' => ['456'],
                 'products' => [['productId' => 'p456', 'productNumber' => '456']],
             ],
@@ -91,6 +92,7 @@ class WishlistStatsCalculatorTest extends TestCase
                 'customerId' => 'c1',
                 'customerNumber' => 'K-10',
                 'addedAt' => null,
+                'updatedAt' => null,
                 'productNumbers' => ['123', '789'],
                 'products' => [
                     ['productId' => 'p123', 'productNumber' => '123'],
@@ -113,24 +115,27 @@ class WishlistStatsCalculatorTest extends TestCase
         $this->assertSame(1, $report->products[0]['count']);
     }
 
-    public function testCustomerAddedAtIsTheLatestProductSave(): void
+    public function testCustomerAddedAtIsTheFirstSaveAndUpdatedAtTheLatestChange(): void
     {
-        $earlier = new \DateTimeImmutable('2024-01-10T09:00:00+00:00');
-        $later = new \DateTimeImmutable('2024-03-02T15:30:00+00:00');
+        $firstAdd = new \DateTimeImmutable('2024-01-10T09:00:00+00:00');
+        $laterAdd = new \DateTimeImmutable('2024-03-02T15:30:00+00:00');
+        $lastUpdate = new \DateTimeImmutable('2024-04-01T11:00:00+00:00');
 
         $report = (new WishlistStatsCalculator())->calculate(
             [
-                ['customerId' => 'c1', 'productId' => 'p123', 'addedAt' => $earlier],
-                ['customerId' => 'c1', 'productId' => 'p456', 'addedAt' => $later],
-                ['customerId' => 'c1', 'productId' => 'p123', 'addedAt' => $later],
-                ['customerId' => 'c2', 'productId' => 'p456', 'addedAt' => $earlier],
+                ['customerId' => 'c1', 'productId' => 'p123', 'addedAt' => $firstAdd, 'updatedAt' => $firstAdd],
+                ['customerId' => 'c1', 'productId' => 'p456', 'addedAt' => $laterAdd, 'updatedAt' => $lastUpdate],
+                ['customerId' => 'c1', 'productId' => 'p123', 'addedAt' => $laterAdd],
+                ['customerId' => 'c2', 'productId' => 'p456', 'addedAt' => $firstAdd],
             ],
             self::PRODUCT_NUMBERS,
             self::CUSTOMER_NUMBERS,
         );
 
-        $this->assertSame($later->format(\DateTimeInterface::ATOM), $report->customers[1]['addedAt']);
-        $this->assertSame($earlier->format(\DateTimeInterface::ATOM), $report->customers[0]['addedAt']);
+        $this->assertSame($firstAdd->format(\DateTimeInterface::ATOM), $report->customers[1]['addedAt']);
+        $this->assertSame($lastUpdate->format(\DateTimeInterface::ATOM), $report->customers[1]['updatedAt']);
+        $this->assertSame($firstAdd->format(\DateTimeInterface::ATOM), $report->customers[0]['addedAt']);
+        $this->assertSame($firstAdd->format(\DateTimeInterface::ATOM), $report->customers[0]['updatedAt']);
     }
 
     /**

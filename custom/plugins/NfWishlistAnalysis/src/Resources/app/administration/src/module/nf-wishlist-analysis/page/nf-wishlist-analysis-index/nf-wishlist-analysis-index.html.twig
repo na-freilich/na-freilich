@@ -126,6 +126,10 @@
                         {{ item.addedAt ? dateFilter(item.addedAt) : '' }}
                     </template>
 
+                    <template #column-updatedAt="{ item }">
+                        {{ item.updatedAt ? dateFilter(item.updatedAt) : '' }}
+                    </template>
+
                     <template #column-productNumbers="{ item }">
                         <template v-for="(product, index) in (item.products || [])" :key="product.productId">
                             <router-link :to="productDetailRoute(product.productId)">

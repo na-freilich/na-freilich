@@ -18,8 +18,8 @@ class WishlistAnalysisServiceTest extends TestCase
     {
         $service = $this->service(
             wishlistItems: [
-                ['id' => 'i1', 'wishlistId' => 'w-c1-shop-de', 'productId' => 'p1', 'createdAt' => '2024-01-10T09:00:00+00:00'],
-                ['id' => 'i2', 'wishlistId' => 'w-c1-shop-at', 'productId' => 'p1', 'createdAt' => '2024-02-01T12:00:00+00:00'],
+                ['id' => 'i1', 'wishlistId' => 'w-c1-shop-de', 'productId' => 'p1', 'createdAt' => '2024-01-10T09:00:00+00:00', 'updatedAt' => '2024-01-10T09:00:00+00:00'],
+                ['id' => 'i2', 'wishlistId' => 'w-c1-shop-at', 'productId' => 'p1', 'createdAt' => '2024-02-01T12:00:00+00:00', 'updatedAt' => '2024-04-01T11:00:00+00:00'],
                 ['id' => 'i3', 'wishlistId' => 'w-c1-shop-at', 'productId' => 'p2', 'createdAt' => '2024-03-02T15:30:00+00:00'],
                 ['id' => 'i4', 'wishlistId' => 'w-c2-shop-de', 'productId' => 'p1', 'createdAt' => '2024-01-15T08:00:00+00:00'],
             ],
@@ -51,8 +51,10 @@ class WishlistAnalysisServiceTest extends TestCase
             array_map(static fn (array $row): array => [$row['customerNumber'], $row['productNumbers']], $report->customers),
         );
         $this->assertSame('p1', $report->customers[0]['products'][0]['productId']);
-        $this->assertSame('2024-03-02T15:30:00+00:00', $report->customers[0]['addedAt']);
+        $this->assertSame('2024-01-10T09:00:00+00:00', $report->customers[0]['addedAt']);
+        $this->assertSame('2024-04-01T11:00:00+00:00', $report->customers[0]['updatedAt']);
         $this->assertSame('2024-01-15T08:00:00+00:00', $report->customers[1]['addedAt']);
+        $this->assertSame('2024-01-15T08:00:00+00:00', $report->customers[1]['updatedAt']);
     }
 
     public function testAllBatchesAreRead(): void

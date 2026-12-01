@@ -81,6 +81,11 @@ export default {
                     sortable: false,
                 },
                 {
+                    property: 'updatedAt',
+                    label: this.$t('nf-wishlist-analysis.page.updatedAt'),
+                    sortable: false,
+                },
+                {
                     property: 'productNumbers',
                     label: this.$t('nf-wishlist-analysis.page.productNumbers'),
                     sortable: false,

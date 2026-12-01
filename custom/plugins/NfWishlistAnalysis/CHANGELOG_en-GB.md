@@ -1,5 +1,6 @@
 # 1.0.1
-- Customers tab: “Date added” column (latest product save on the wishlist)
+- Customers tab: “Date added” column (first product save on the wishlist)
+- Customers tab: “Last update” column (latest product save or change on the wishlist)
 
 # 1.0.0
 - Plugin skeleton
