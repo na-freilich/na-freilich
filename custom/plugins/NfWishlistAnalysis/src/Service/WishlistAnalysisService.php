@@ -39,7 +39,11 @@ class WishlistAnalysisService
         foreach ($wishlistItems as $item) {
             $customerId = $customerIdByWishlist[$item['wishlistId']] ?? null;
             if ($customerId !== null) {
-                $entries[] = ['customerId' => $customerId, 'productId' => $item['productId']];
+                $entries[] = [
+                    'customerId' => $customerId,
+                    'productId' => $item['productId'],
+                    'addedAt' => $item['addedAt'],
+                ];
             }
         }
 
@@ -60,13 +64,13 @@ class WishlistAnalysisService
     }
 
     /**
-     * @return list<array{wishlistId: string, productId: string}>
+     * @return list<array{wishlistId: string, productId: string, addedAt: ?\DateTimeInterface}>
      */
     private function loadWishlistItems(Context $context): array
     {
         $criteria = new Criteria();
         $criteria->setLimit(self::BATCH_SIZE);
-        $criteria->addFields(['wishlistId', 'productId']);
+        $criteria->addFields(['wishlistId', 'productId', 'createdAt']);
         $criteria->addSorting(new FieldSorting('id'));
 
         $items = [];
@@ -76,7 +80,11 @@ class WishlistAnalysisService
                 $wishlistId = $this->stringField($entity, 'wishlistId');
                 $productId = $this->stringField($entity, 'productId');
                 if ($wishlistId !== null && $productId !== null) {
-                    $items[] = ['wishlistId' => $wishlistId, 'productId' => $productId];
+                    $items[] = [
+                        'wishlistId' => $wishlistId,
+                        'productId' => $productId,
+                        'addedAt' => $this->dateField($entity, 'createdAt'),
+                    ];
                 }
             }
         }
@@ -116,5 +124,27 @@ class WishlistAnalysisService
         $value = $entity->get($field);
 
         return \is_string($value) && $value !== '' ? $value : null;
+    }
+
+    private function dateField(object $entity, string $field): ?\DateTimeInterface
+    {
+        if (!method_exists($entity, 'get')) {
+            return null;
+        }
+
+        $value = $entity->get($field);
+        if ($value instanceof \DateTimeInterface) {
+            return $value;
+        }
+
+        if (\is_string($value) && $value !== '') {
+            try {
+                return new \DateTimeImmutable($value);
+            } catch (\Exception) {
+                return null;
+            }
+        }
+
+        return null;
     }
 }

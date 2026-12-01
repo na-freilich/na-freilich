@@ -15,6 +15,7 @@
             "productNumber": "Product number",
             "count": "Wishlists",
             "customerNumber": "Customer number",
+            "addedAt": "Date added",
             "productNumbers": "Product numbers",
             "searchCustomer": "Search customer number",
             "guestHint": "Guest wishlists are stored only in the visitor's browser and are not available in the shop.",

@@ -2,7 +2,7 @@
     "name": "nf/wishlist-analysis",
     "description": "Auswertung der Merklisten in der Administration",
     "type": "shopware-platform-plugin",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "proprietary",
     "authors": [
         {

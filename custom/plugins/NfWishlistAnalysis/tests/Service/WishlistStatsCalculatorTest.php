@@ -83,12 +83,14 @@ class WishlistStatsCalculatorTest extends TestCase
             [
                 'customerId' => 'c2',
                 'customerNumber' => 'K-2',
+                'addedAt' => null,
                 'productNumbers' => ['456'],
                 'products' => [['productId' => 'p456', 'productNumber' => '456']],
             ],
             [
                 'customerId' => 'c1',
                 'customerNumber' => 'K-10',
+                'addedAt' => null,
                 'productNumbers' => ['123', '789'],
                 'products' => [
                     ['productId' => 'p123', 'productNumber' => '123'],
@@ -109,6 +111,26 @@ class WishlistStatsCalculatorTest extends TestCase
         $this->assertSame(1, $report->filledWishlists);
         $this->assertSame(1.0, $report->averageProducts);
         $this->assertSame(1, $report->products[0]['count']);
+    }
+
+    public function testCustomerAddedAtIsTheLatestProductSave(): void
+    {
+        $earlier = new \DateTimeImmutable('2024-01-10T09:00:00+00:00');
+        $later = new \DateTimeImmutable('2024-03-02T15:30:00+00:00');
+
+        $report = (new WishlistStatsCalculator())->calculate(
+            [
+                ['customerId' => 'c1', 'productId' => 'p123', 'addedAt' => $earlier],
+                ['customerId' => 'c1', 'productId' => 'p456', 'addedAt' => $later],
+                ['customerId' => 'c1', 'productId' => 'p123', 'addedAt' => $later],
+                ['customerId' => 'c2', 'productId' => 'p456', 'addedAt' => $earlier],
+            ],
+            self::PRODUCT_NUMBERS,
+            self::CUSTOMER_NUMBERS,
+        );
+
+        $this->assertSame($later->format(\DateTimeInterface::ATOM), $report->customers[1]['addedAt']);
+        $this->assertSame($earlier->format(\DateTimeInterface::ATOM), $report->customers[0]['addedAt']);
     }
 
     /**

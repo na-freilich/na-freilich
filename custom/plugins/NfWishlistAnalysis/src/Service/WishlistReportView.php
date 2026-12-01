@@ -24,7 +24,7 @@ final class WishlistReportView
     }
 
     /**
-     * @return array{total: int, page: int, limit: int, items: list<array{customerId: string, customerNumber: string, productNumbers: list<string>, products: list<array{productId: string, productNumber: string}>}>}
+     * @return array{total: int, page: int, limit: int, items: list<array{customerId: string, customerNumber: string, addedAt: ?string, productNumbers: list<string>, products: list<array{productId: string, productNumber: string}>}>}
      */
     public function customers(WishlistReport $report, int $page, int $limit, string $term): array
     {

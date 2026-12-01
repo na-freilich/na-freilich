@@ -1,3 +1,6 @@
+# 1.0.1
+- Kunden-Tab: Spalte „Datum hinzufügen“ (letztes Speichern eines Artikels auf der Merkliste)
+
 # 1.0.0
 - Plugin-Grundgerüst
 - Auswertung der Merklisten: Anzahl gefüllter Merklisten, Durchschnitt Artikel pro Merkliste, Häufigkeit je Artikel, Merklisten je Kunde (Verkaufskanäle zusammengefasst)

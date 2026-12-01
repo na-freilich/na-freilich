@@ -15,6 +15,7 @@
             "productNumber": "Artikelnummer",
             "count": "Anzahl Merklisten",
             "customerNumber": "Kundennummer",
+            "addedAt": "Datum hinzufügen",
             "productNumbers": "Artikelnummern",
             "searchCustomer": "Kundennummer suchen",
             "guestHint": "Merklisten von Gästen liegen nur im Browser des Besuchers und sind im Shop nicht gespeichert.",

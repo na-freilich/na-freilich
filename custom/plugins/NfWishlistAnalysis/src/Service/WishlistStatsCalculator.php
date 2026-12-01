@@ -9,7 +9,7 @@ namespace Nf\WishlistAnalysis\Service;
 final class WishlistStatsCalculator
 {
     /**
-     * @param iterable<array{customerId: string, productId: string}> $entries
+     * @param iterable<array{customerId: string, productId: string, addedAt?: ?\DateTimeInterface}> $entries
      * @param array<string, string> $productNumbers productId => productNumber
      * @param array<string, string> $customerNumbers customerId => customerNumber
      */
@@ -17,12 +17,21 @@ final class WishlistStatsCalculator
     {
         /** @var array<string, array<string, true>> $productIdsByCustomer */
         $productIdsByCustomer = [];
+        /** @var array<string, \DateTimeInterface> $addedAtByCustomer */
+        $addedAtByCustomer = [];
         foreach ($entries as $entry) {
             if (!isset($productNumbers[$entry['productId']], $customerNumbers[$entry['customerId']])) {
                 continue;
             }
 
             $productIdsByCustomer[$entry['customerId']][$entry['productId']] = true;
+            $addedAt = $entry['addedAt'] ?? null;
+            if ($addedAt instanceof \DateTimeInterface) {
+                $current = $addedAtByCustomer[$entry['customerId']] ?? null;
+                if ($current === null || $addedAt > $current) {
+                    $addedAtByCustomer[$entry['customerId']] = $addedAt;
+                }
+            }
         }
 
         $frequency = [];
@@ -45,6 +54,9 @@ final class WishlistStatsCalculator
             $customers[] = [
                 'customerId' => (string) $customerId,
                 'customerNumber' => $customerNumbers[$customerId],
+                'addedAt' => isset($addedAtByCustomer[$customerId])
+                    ? $addedAtByCustomer[$customerId]->format(\DateTimeInterface::ATOM)
+                    : null,
                 'productNumbers' => $numbers,
                 'products' => $customerProducts,
             ];

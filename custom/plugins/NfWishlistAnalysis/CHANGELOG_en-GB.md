@@ -1,3 +1,6 @@
+# 1.0.1
+- Customers tab: “Date added” column (latest product save on the wishlist)
+
 # 1.0.0
 - Plugin skeleton
 - Wishlist statistics: filled wishlists, average products per wishlist, frequency per product, wishlist per customer (sales channels merged)

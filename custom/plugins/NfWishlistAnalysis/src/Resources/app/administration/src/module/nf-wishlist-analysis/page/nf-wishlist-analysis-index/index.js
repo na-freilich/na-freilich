@@ -63,12 +63,21 @@ export default {
             return [10];
         },
 
+        dateFilter() {
+            return Shopware.Filter.getByName('date');
+        },
+
         customerColumns() {
             return [
                 {
                     property: 'customerNumber',
                     label: this.$t('nf-wishlist-analysis.page.customerNumber'),
                     primary: true,
+                    sortable: false,
+                },
+                {
+                    property: 'addedAt',
+                    label: this.$t('nf-wishlist-analysis.page.addedAt'),
                     sortable: false,
                 },
                 {
