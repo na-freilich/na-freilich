@@ -2,7 +2,7 @@
     "name": "nf/google-tag-manager",
     "description": "Google Tag Manager (GTM, GA4, Consent Mode v2) by na freilich GmbH",
     "type": "shopware-platform-plugin",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "license": "MIT",
     "authors": [
         {

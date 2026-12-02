@@ -3,6 +3,8 @@
     "cookie": {
       "statistics": "Google Tag Manager",
       "statisticsDescription": "Measures visits and shop usage with Google Analytics.",
+      "marketing": "Google Ads",
+      "marketingDescription": "Measures the success of Google ads and enables personalised advertising (remarketing).",
       "openSettings": "Cookie settings"
     }
   },

@@ -47,6 +47,15 @@
         </input-field>
 
         <input-field type="bool">
+            <name>marketingConsent</name>
+            <label>Offer marketing cookie (Google Ads)</label>
+            <label lang="de-DE">Marketing-Cookie anbieten (Google Ads)</label>
+            <helpText>Adds the cookie nf-gtm-marketing to the Marketing group. After consent, ad_storage, ad_user_data and ad_personalization are set to granted. Enable only when the privacy policy covers Google Ads.</helpText>
+            <helpText lang="de-DE">Legt das Cookie nf-gtm-marketing in der Gruppe Marketing an. Nach Zustimmung werden ad_storage, ad_user_data und ad_personalization auf granted gesetzt. Nur aktivieren, wenn die Datenschutzerklärung Google Ads abdeckt.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
             <name>externalConsent</name>
             <label>Consent is managed externally</label>
             <label lang="de-DE">Einwilligung wird extern verwaltet</label>

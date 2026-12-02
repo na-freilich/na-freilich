@@ -1,3 +1,7 @@
+# 1.0.3
+- Neue Einstellung **Marketing-Cookie anbieten (Google Ads)**: Cookie `nf-gtm-marketing` in der Gruppe Marketing, nach Zustimmung werden `ad_storage`, `ad_user_data` und `ad_personalization` auf granted gesetzt
+- Consent-Default gilt für alle Besucher, nicht mehr nur für DE und AT
+
 # 1.0.2
 - `select_item` und `remove_from_cart` nutzen Shopware-Standardknoten, ohne Theme-Klassen
 - Listen-`item_id` ist die Variante, die die Detailseite öffnet; die Elternnummer steht in `item_group_id`

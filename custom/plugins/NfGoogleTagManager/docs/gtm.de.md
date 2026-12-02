@@ -50,7 +50,7 @@ Der Platzhalter `G-XXXXXXXXXX` und `GTM-XXXXXXX` sind keine echten Konten. GTM e
 
 Die Ereignis-Tags lesen das Objekt `ecommerce` aus dem Data Layer. Zusätzliche Variablen **NF - ecommerce.*** liegen für die Vorschau im Container. `search` liest **NF - search_term**.
 
-Alle Tags warten auf die Consent-Art `analytics_storage`. `ad_storage` bleibt im Plugin auf `denied`, bis eine Marketing-Gruppe angebunden wird.
+Alle Tags warten auf die Consent-Art `analytics_storage`. `ad_storage`, `ad_user_data` und `ad_personalization` bleiben auf `denied`, bis **Marketing-Cookie anbieten (Google Ads)** aktiv ist und der Besucher das Cookie `nf-gtm-marketing` in der Gruppe Marketing akzeptiert. Der Consent-Default gilt ohne Regionsbeschränkung für alle Besucher.
 
 ## In der GA4-Property
 
