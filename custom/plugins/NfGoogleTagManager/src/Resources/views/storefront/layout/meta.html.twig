@@ -18,7 +18,6 @@
                 'analytics_storage': 'denied',
                 'ad_user_data': 'denied',
                 'ad_personalization': 'denied',
-                'region': ['DE', 'AT'],
                 'wait_for_update': 500
             });
             {% endif %}
@@ -83,17 +82,28 @@
         </script>
 
         {% set externalConsent = config('NfGoogleTagManager.config.externalConsent', salesChannelId) %}
+        {% set marketingConsent = config('NfGoogleTagManager.config.marketingConsent', salesChannelId) %}
         <script>
             (function () {
                 var cookieName = 'nf-gtm-analytics';
+                var marketingCookieName = 'nf-gtm-marketing';
                 var gtmId = '{{ gtmId|e('js') }}';
                 var externalConsent = {{ externalConsent ? 'true' : 'false' }};
                 var consentModeEnabled = {{ consentModeEnabled ? 'true' : 'false' }};
+                var marketingConsentEnabled = {{ marketingConsent ? 'true' : 'false' }};
+
+                function hasCookie(name) {
+                    return document.cookie.split(';').some(function (item) {
+                        return item.trim() === name + '=1';
+                    });
+                }
 
                 function hasShopwareConsent() {
-                    return document.cookie.split(';').some(function (item) {
-                        return item.trim() === cookieName + '=1';
-                    });
+                    return hasCookie(cookieName);
+                }
+
+                function hasMarketingConsent() {
+                    return marketingConsentEnabled && hasCookie(marketingCookieName);
                 }
 
                 function updateConsent() {
@@ -101,12 +111,13 @@
                         return;
                     }
 
-                    var granted = hasShopwareConsent();
+                    var analytics = hasShopwareConsent() ? 'granted' : 'denied';
+                    var ads = hasMarketingConsent() ? 'granted' : 'denied';
                     gtag('consent', 'update', {
-                        'analytics_storage': granted ? 'granted' : 'denied',
-                        'ad_storage': 'denied',
-                        'ad_user_data': 'denied',
-                        'ad_personalization': 'denied'
+                        'analytics_storage': analytics,
+                        'ad_storage': ads,
+                        'ad_user_data': ads,
+                        'ad_personalization': ads
                     });
                 }
 
@@ -115,7 +126,7 @@
                         return;
                     }
 
-                    if (!externalConsent && !hasShopwareConsent()) {
+                    if (!externalConsent && !hasShopwareConsent() && !hasMarketingConsent()) {
                         return;
                     }
 

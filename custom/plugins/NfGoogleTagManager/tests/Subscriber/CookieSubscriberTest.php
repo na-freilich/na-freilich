@@ -102,14 +102,63 @@ class CookieSubscriberTest extends TestCase
         $this->assertNull($collection->get(CookieProvider::SNIPPET_NAME_COOKIE_GROUP_STATISTICAL));
     }
 
-    private function subscriber(bool $active = true, bool $externalConsent = false, string $gtmId = 'GTM-TEST'): CookieSubscriber
+    public function testDoesNotAddTheMarketingCookieByDefault(): void
     {
+        $collection = new CookieGroupCollection();
+
+        $this->subscriber()->onCookieGroupCollect($this->event($collection));
+
+        $this->assertNull($collection->get(CookieProvider::SNIPPET_NAME_COOKIE_GROUP_MARKETING));
+    }
+
+    public function testAddsTheMarketingCookieToTheCoreGroupWhenEnabled(): void
+    {
+        $group = new CookieGroup(CookieProvider::SNIPPET_NAME_COOKIE_GROUP_MARKETING);
+        $group->setEntries(new CookieEntryCollection());
+        $collection = new CookieGroupCollection([$group]);
+
+        $this->subscriber(marketingConsent: true)->onCookieGroupCollect($this->event($collection));
+
+        $entry = $group->getEntries()?->get(CookieSubscriber::MARKETING_COOKIE_NAME);
+        $this->assertNotNull($entry);
+        $this->assertSame('1', $entry->value);
+        $this->assertNotNull($collection->get(CookieProvider::SNIPPET_NAME_COOKIE_GROUP_STATISTICAL)?->getEntries()?->get(CookieSubscriber::COOKIE_NAME));
+    }
+
+    public function testCreatesTheMarketingGroupWhenItIsMissing(): void
+    {
+        $collection = new CookieGroupCollection();
+
+        $this->subscriber(marketingConsent: true)->onCookieGroupCollect($this->event($collection));
+
+        $group = $collection->get(CookieProvider::SNIPPET_NAME_COOKIE_GROUP_MARKETING);
+        $this->assertInstanceOf(CookieGroup::class, $group);
+        $this->assertSame('cookie.groupMarketingDescription', $group->description);
+        $this->assertNotNull($group->getEntries()?->get(CookieSubscriber::MARKETING_COOKIE_NAME));
+    }
+
+    public function testSkipsTheMarketingCookieWhenConsentIsManagedExternally(): void
+    {
+        $collection = new CookieGroupCollection();
+
+        $this->subscriber(externalConsent: true, marketingConsent: true)->onCookieGroupCollect($this->event($collection));
+
+        $this->assertNull($collection->get(CookieProvider::SNIPPET_NAME_COOKIE_GROUP_MARKETING));
+    }
+
+    private function subscriber(
+        bool $active = true,
+        bool $externalConsent = false,
+        string $gtmId = 'GTM-TEST',
+        bool $marketingConsent = false
+    ): CookieSubscriber {
         $config = $this->createMock(SystemConfigService::class);
         $config->method('getBool')->willReturnCallback(
-            static function (string $key) use ($active, $externalConsent): bool {
+            static function (string $key) use ($active, $externalConsent, $marketingConsent): bool {
                 return match ($key) {
                     'NfGoogleTagManager.config.active' => $active,
                     'NfGoogleTagManager.config.externalConsent' => $externalConsent,
+                    'NfGoogleTagManager.config.marketingConsent' => $marketingConsent,
                     default => false,
                 };
             }

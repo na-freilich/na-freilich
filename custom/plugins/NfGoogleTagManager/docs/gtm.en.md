@@ -50,7 +50,7 @@ File: download it from the plugin settings, or `src/Resources/gtm/ga4-container.
 
 Event tags read the `ecommerce` object from the data layer. The extra **NF - ecommerce.*** variables are there for preview. `search` reads **NF - search_term**.
 
-Every tag waits for the consent type `analytics_storage`. The plugin leaves `ad_storage` on `denied` until a marketing cookie group is connected.
+Every tag waits for the consent type `analytics_storage`. `ad_storage`, `ad_user_data` and `ad_personalization` stay `denied` until **Offer marketing cookie (Google Ads)** is enabled and the visitor accepts the cookie `nf-gtm-marketing` in the Marketing group. The consent default applies to all visitors, with no region restriction.
 
 ## In the GA4 property
 

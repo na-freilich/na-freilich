@@ -14,6 +14,8 @@ class CookieSubscriber implements EventSubscriberInterface
 {
     public const COOKIE_NAME = 'nf-gtm-analytics';
 
+    public const MARKETING_COOKIE_NAME = 'nf-gtm-marketing';
+
     public function __construct(
         private readonly SystemConfigService $systemConfigService
     ) {
@@ -43,10 +45,39 @@ class CookieSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $group = $event->cookieGroupCollection->get(CookieProvider::SNIPPET_NAME_COOKIE_GROUP_STATISTICAL);
+        $this->addEntry(
+            $event,
+            CookieProvider::SNIPPET_NAME_COOKIE_GROUP_STATISTICAL,
+            'cookie.groupStatisticalDescription',
+            self::COOKIE_NAME,
+            'nfGoogleTagManager.cookie.statistics',
+            'nfGoogleTagManager.cookie.statisticsDescription'
+        );
+
+        if ($this->systemConfigService->getBool('NfGoogleTagManager.config.marketingConsent', $salesChannelId)) {
+            $this->addEntry(
+                $event,
+                CookieProvider::SNIPPET_NAME_COOKIE_GROUP_MARKETING,
+                'cookie.groupMarketingDescription',
+                self::MARKETING_COOKIE_NAME,
+                'nfGoogleTagManager.cookie.marketing',
+                'nfGoogleTagManager.cookie.marketingDescription'
+            );
+        }
+    }
+
+    private function addEntry(
+        CookieGroupCollectEvent $event,
+        string $groupName,
+        string $groupDescription,
+        string $cookieName,
+        string $entryName,
+        string $entryDescription
+    ): void {
+        $group = $event->cookieGroupCollection->get($groupName);
         if (!$group instanceof CookieGroup) {
-            $group = new CookieGroup(CookieProvider::SNIPPET_NAME_COOKIE_GROUP_STATISTICAL);
-            $group->description = 'cookie.groupStatisticalDescription';
+            $group = new CookieGroup($groupName);
+            $group->description = $groupDescription;
             $group->setEntries(new CookieEntryCollection());
             $event->cookieGroupCollection->add($group);
         }
@@ -62,14 +93,14 @@ class CookieSubscriber implements EventSubscriberInterface
         }
 
         foreach ($entries as $entry) {
-            if ($entry->cookie === self::COOKIE_NAME) {
+            if ($entry->cookie === $cookieName) {
                 return;
             }
         }
 
-        $cookieEntry = new CookieEntry(self::COOKIE_NAME);
-        $cookieEntry->name = 'nfGoogleTagManager.cookie.statistics';
-        $cookieEntry->description = 'nfGoogleTagManager.cookie.statisticsDescription';
+        $cookieEntry = new CookieEntry($cookieName);
+        $cookieEntry->name = $entryName;
+        $cookieEntry->description = $entryDescription;
         $cookieEntry->value = '1';
         $cookieEntry->expiration = 30;
 
