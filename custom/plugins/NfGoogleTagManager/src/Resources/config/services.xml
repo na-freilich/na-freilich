@@ -22,7 +22,12 @@
         </service>
 
         <service id="NfGoogleTagManager\Subscriber\DataLayerSubscriber">
+            <argument key="$systemConfigService" type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument key="$mapper" type="service" id="NfGoogleTagManager\Components\DataLayerMapper"/>
             <argument key="$productRepository" type="service" id="sales_channel.product.repository"/>
+            <argument key="$itemPropertyMap" type="service" id="NfGoogleTagManager\Components\ItemPropertyMap"/>
+            <argument key="$beginCheckoutTracker" type="service" id="NfGoogleTagManager\Components\BeginCheckoutTracker"/>
+            <argument key="$listingVariantResolver" type="service" id="NfGoogleTagManager\Components\ListingVariantResolver"/>
             <tag name="kernel.event_subscriber"/>
         </service>
 

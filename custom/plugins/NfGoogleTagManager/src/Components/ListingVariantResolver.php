@@ -95,9 +95,9 @@ class ListingVariantResolver
     private function bestVariantId(string $parentId, SalesChannelContext $context): ?string
     {
         $criteria = new Criteria();
-        $criteria->addFilter(new EqualsFilter('parentId', $parentId));
-        $criteria->addSorting(new FieldSorting('available', FieldSorting::DESCENDING));
-        $criteria->addSorting(new FieldSorting('price'));
+        $criteria->addFilter(new EqualsFilter('product.parentId', $parentId));
+        $criteria->addSorting(new FieldSorting('product.available', FieldSorting::DESCENDING));
+        $criteria->addSorting(new FieldSorting('product.price'));
         $criteria->setLimit(1);
         $criteria->setTitle('nf-gtm::best-listing-variant');
 

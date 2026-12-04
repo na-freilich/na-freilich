@@ -1,3 +1,6 @@
+# 1.0.3
+- `add_to_cart` feuert auch, wenn ein Theme die Produktkarte oder das Kauf-Formular ersetzt: Marker im Listing, Shopware-`data-product-information`, danach das `view_item`-Payload auf der Produktdetailseite
+
 # 1.0.2
 - `select_item` und `remove_from_cart` nutzen Shopware-Standardknoten, ohne Theme-Klassen
 - Listen-`item_id` ist die Variante, die die Detailseite öffnet; die Elternnummer steht in `item_group_id`

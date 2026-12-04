@@ -44,7 +44,7 @@ class DataLayerSubscriber implements EventSubscriberInterface
         private readonly SalesChannelRepository $productRepository,
         private readonly ItemPropertyMap $itemPropertyMap,
         private readonly BeginCheckoutTracker $beginCheckoutTracker,
-        private readonly ListingVariantResolver $listingVariantResolver
+        private readonly ?ListingVariantResolver $listingVariantResolver = null
     ) {
     }
 
@@ -86,7 +86,6 @@ class DataLayerSubscriber implements EventSubscriberInterface
         $criteria->addAssociation('categories');
         $criteria->addAssociation('properties.group');
         $criteria->addAssociation('options.group');
-        $criteria->addAssociation('parent');
     }
 
     public function onListingResult(ProductListingResultEvent $event): void
@@ -103,10 +102,14 @@ class DataLayerSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $this->listingVariantResolver->enrich(
-            $event->getResult()->getEntities(),
-            $event->getSalesChannelContext()
-        );
+        try {
+            $this->listingVariantResolver?->enrich(
+                $event->getResult()->getEntities(),
+                $event->getSalesChannelContext()
+            );
+        } catch (\Throwable) {
+            // Listing pages must stay up if variant resolution fails.
+        }
     }
 
     public function onProductPageLoaded(ProductPageLoadedEvent $event): void
@@ -208,7 +211,11 @@ class DataLayerSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $mapped = $this->mapCart($event->getPage()->getCart(), $event->getSalesChannelContext());
+        try {
+            $mapped = $this->mapCart($event->getPage()->getCart(), $event->getSalesChannelContext());
+        } catch (\Throwable) {
+            return;
+        }
         if ($mapped === null) {
             return;
         }
@@ -226,7 +233,11 @@ class DataLayerSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $mapped = $this->mapCart($event->getPage()->getCart(), $event->getSalesChannelContext());
+        try {
+            $mapped = $this->mapCart($event->getPage()->getCart(), $event->getSalesChannelContext());
+        } catch (\Throwable) {
+            return;
+        }
         if ($mapped === null) {
             return;
         }
@@ -241,7 +252,11 @@ class DataLayerSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $mapped = $this->mapCart($event->getPage()->getCart(), $event->getSalesChannelContext());
+        try {
+            $mapped = $this->mapCart($event->getPage()->getCart(), $event->getSalesChannelContext());
+        } catch (\Throwable) {
+            return;
+        }
         if ($mapped === null) {
             return;
         }
@@ -262,7 +277,11 @@ class DataLayerSubscriber implements EventSubscriberInterface
         $page = $event->getPage();
         $cart = $page->getCart();
         $context = $event->getSalesChannelContext();
-        $mapped = $this->mapCart($cart, $context);
+        try {
+            $mapped = $this->mapCart($cart, $context);
+        } catch (\Throwable) {
+            return;
+        }
         if ($mapped === null) {
             return;
         }
@@ -398,10 +417,15 @@ class DataLayerSubscriber implements EventSubscriberInterface
         $criteria->addAssociation('categories');
         $criteria->addAssociation('properties.group');
         $criteria->addAssociation('options.group');
-        $criteria->addAssociation('parent');
+
+        try {
+            $found = $this->productRepository->search($criteria, $context)->getEntities();
+        } catch (\Throwable) {
+            return [];
+        }
 
         $products = [];
-        foreach ($this->productRepository->search($criteria, $context)->getEntities() as $product) {
+        foreach ($found as $product) {
             if ($product instanceof SalesChannelProductEntity) {
                 $products[$product->getId()] = $product;
             }

@@ -1,3 +1,6 @@
+# 1.0.3
+- `add_to_cart` still fires when a theme replaces the product card or buy form: listing marker, Shopware `data-product-information`, then the `view_item` payload on the product page
+
 # 1.0.2
 - `select_item` and `remove_from_cart` use standard Shopware nodes, without theme classes
 - Listing `item_id` is the variant the product page opens; the parent number is `item_group_id`

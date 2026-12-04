@@ -1,5 +1,17 @@
 {% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget-form.html.twig' %}
 
+{% block buy_widget_buy_product_buy_info %}
+    {{ parent() }}
+
+    {% set salesChannelId = context.salesChannelId %}
+
+    {% if config('NfGoogleTagManager.config.active', salesChannelId) and config('NfGoogleTagManager.config.eventAddToCart', salesChannelId) %}
+        <input type="hidden"
+               class="js-nf-gtm-track-item"
+               data-nf-gtm-item="{{ nf_gtm_item(product, context)|json_encode|escape('html_attr') }}">
+    {% endif %}
+{% endblock %}
+
 {% block buy_widget_product_buy_meta %}
     {{ parent() }}
 

@@ -99,12 +99,7 @@ export default class NfGtmTrackingPlugin extends Plugin {
         }
 
         const box = link.closest('.product-box, [data-product-information]');
-        const input = box ? box.querySelector('.js-nf-gtm-track-item') : null;
-        if (!input || !input.dataset.nfGtmItem) {
-            return;
-        }
-
-        const item = this._parseItem(input.dataset.nfGtmItem);
+        const item = this._itemFromBox(box);
         if (!item) {
             return;
         }
@@ -209,13 +204,135 @@ export default class NfGtmTrackingPlugin extends Plugin {
 
     _itemFromForm(form) {
         const box = form.closest('.product-box, [data-product-information]');
-        const input = form.querySelector('.js-nf-gtm-track-item')
+        const fromMarker = this._itemFromMarker(form, box);
+        if (fromMarker) {
+            return fromMarker;
+        }
+
+        const fromBox = this._itemFromProductInformation(box);
+        if (fromBox) {
+            return fromBox;
+        }
+
+        if (!box) {
+            const fromViewItem = this._itemFromDataLayer('view_item');
+            if (fromViewItem) {
+                return fromViewItem;
+            }
+        }
+
+        return this._itemFromDetailPage(form);
+    }
+
+    _itemFromBox(box) {
+        if (!box) {
+            return null;
+        }
+
+        const fromMarker = this._itemFromMarker(null, box);
+        if (fromMarker) {
+            return fromMarker;
+        }
+
+        return this._itemFromProductInformation(box);
+    }
+
+    _itemFromMarker(form, box) {
+        const input = (form ? form.querySelector('.js-nf-gtm-track-item') : null)
             || (box ? box.querySelector('.js-nf-gtm-track-item') : null);
         if (!input || !input.dataset.nfGtmItem) {
             return null;
         }
 
         return this._parseItem(input.dataset.nfGtmItem);
+    }
+
+    _itemFromProductInformation(box) {
+        if (!box || !box.dataset.productInformation) {
+            return null;
+        }
+
+        let info;
+        try {
+            info = JSON.parse(box.dataset.productInformation);
+        } catch (e) {
+            return null;
+        }
+
+        if (!info || typeof info !== 'object') {
+            return null;
+        }
+
+        const itemId = String(info.sku || info.id || '').trim();
+        const itemName = String(info.name || '').trim();
+        if (itemId === '' && itemName === '') {
+            return null;
+        }
+
+        const item = {
+            item_id: itemId || itemName,
+            item_name: itemName || itemId,
+            price: typeof info.price === 'number' ? info.price : (parseFloat(info.price) || 0),
+            quantity: 1,
+        };
+        if (info.brand) {
+            item.item_brand = String(info.brand);
+        }
+
+        return item;
+    }
+
+    _itemFromDataLayer(eventName) {
+        const dataLayer = window.dataLayer || [];
+        for (let i = dataLayer.length - 1; i >= 0; i--) {
+            const entry = dataLayer[i];
+            const item = entry && entry.event === eventName && entry.ecommerce && Array.isArray(entry.ecommerce.items)
+                ? entry.ecommerce.items[0]
+                : null;
+            if (item && typeof item === 'object') {
+                return { ...item };
+            }
+        }
+
+        return null;
+    }
+
+    _itemFromDetailPage(form) {
+        const nameInput = form.querySelector('input[name="product-name"]');
+        const nameEl = document.querySelector('h1.product-detail-name, .product-detail-name');
+        const skuEl = document.querySelector('[itemprop="sku"], .product-detail-ordernumber');
+        const priceEl = document.querySelector('.product-detail-price');
+        const itemName = (nameInput && nameInput.value.trim())
+            || (nameEl ? nameEl.innerText.trim() : '');
+        let itemId = '';
+        if (skuEl) {
+            itemId = (skuEl.getAttribute('content') || skuEl.innerText || '').trim();
+            itemId = itemId.replace(/^.*?:\s*/, '');
+        }
+        if (itemId === '') {
+            const referenced = form.querySelector('input[name^="lineItems"][name$="[referencedId]"]');
+            itemId = referenced && referenced.value ? referenced.value.trim() : '';
+        }
+        if (itemName === '' && itemId === '') {
+            return null;
+        }
+
+        return {
+            item_id: itemId || itemName,
+            item_name: itemName || itemId,
+            price: this._parseDisplayedPrice(priceEl ? priceEl.innerText : ''),
+            quantity: 1,
+        };
+    }
+
+    _parseDisplayedPrice(text) {
+        if (!text) {
+            return 0;
+        }
+
+        const normalized = text.replace(/[^\d,.\-]/g, '').replace(/\.(?=.*[,.])/g, '').replace(',', '.');
+
+        return parseFloat(normalized) || 0;
     }
 
     _setListIndex(element, item) {
