@@ -3,12 +3,15 @@
 {% block page_checkout_main_content %}
     {% set salesChannelId = context.salesChannelId %}
 
-    {% if config('NfGoogleTagManager.config.active', salesChannelId) and config('NfGoogleTagManager.config.eventCheckoutSteps', salesChannelId) %}
-        {% set checkoutData = page.extensions.nfGtmCartItems.all|default(page.extensions.nfGtmDataLayer.all|default(null)) %}
+    {% if config('NfGoogleTagManager.config.active', salesChannelId) %}
+        {% set checkoutData = page.extensions.nfGtmCartItems.all|default({}) %}
+        {% set checkoutEcommerce = checkoutData.ecommerce|default({}) %}
 
         <div class="js-nf-gtm-checkout-form"
-             data-nf-checkout-items="{{ checkoutData.ecommerce.items|json_encode|escape('html_attr') }}"
-             data-nf-checkout-value="{{ checkoutData.ecommerce.value|default(0) }}">
+             data-nf-begin-checkout="0"
+             data-nf-checkout-steps="{{ config('NfGoogleTagManager.config.eventCheckoutSteps', salesChannelId) ? '1' : '0' }}"
+             data-nf-checkout-items="{{ checkoutEcommerce.items|default([])|json_encode|escape('html_attr') }}"
+             data-nf-checkout-value="{{ checkoutEcommerce.value|default(0) }}">
 
             {{ parent() }}
         </div>

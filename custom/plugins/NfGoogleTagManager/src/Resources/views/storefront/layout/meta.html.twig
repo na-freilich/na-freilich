@@ -70,16 +70,6 @@
             dataLayer.push({ ecommerce: null });
             dataLayer.push({{ page.extensions.nfGtmDataLayer.all|json_encode|raw }});
             {% endif %}
-
-            {% if page.extensions.nfGtmShippingDataLayer %}
-            dataLayer.push({ ecommerce: null });
-            dataLayer.push({{ page.extensions.nfGtmShippingDataLayer.all|json_encode|raw }});
-            {% endif %}
-
-            {% if page.extensions.nfGtmPaymentDataLayer %}
-            dataLayer.push({ ecommerce: null });
-            dataLayer.push({{ page.extensions.nfGtmPaymentDataLayer.all|json_encode|raw }});
-            {% endif %}
         </script>
 
         {% set externalConsent = config('NfGoogleTagManager.config.externalConsent', salesChannelId) %}
@@ -166,5 +156,17 @@
              data-select-active="{{ config('NfGoogleTagManager.config.eventSelectItem', salesChannelId) ? '1' : '0' }}"
              data-remove-active="{{ config('NfGoogleTagManager.config.eventRemoveFromCart', salesChannelId) ? '1' : '0' }}">
         </div>
+
+        {% if page.extensions.nfGtmBeginCheckout %}
+            {% set beginCheckout = page.extensions.nfGtmBeginCheckout.all %}
+            <div class="js-nf-gtm-checkout-form"
+                 style="display:none"
+                 data-nf-begin-checkout="1"
+                 data-nf-cart-token="{{ beginCheckout.token|default('')|escape('html_attr') }}"
+                 data-nf-checkout-steps="0"
+                 data-nf-checkout-items="{{ beginCheckout.items|default([])|json_encode|escape('html_attr') }}"
+                 data-nf-checkout-value="{{ beginCheckout.value|default(0) }}">
+            </div>
+        {% endif %}
     {% endif %}
 {% endblock %}

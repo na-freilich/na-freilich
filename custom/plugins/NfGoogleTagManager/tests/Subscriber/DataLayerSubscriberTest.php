@@ -26,6 +26,10 @@ use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Shopware\Storefront\Page\Checkout\Cart\CheckoutCartPage;
 use Shopware\Storefront\Page\Checkout\Cart\CheckoutCartPageLoadedEvent;
+use Shopware\Storefront\Page\Checkout\Confirm\CheckoutConfirmPage;
+use Shopware\Storefront\Page\Checkout\Confirm\CheckoutConfirmPageLoadedEvent;
+use Shopware\Storefront\Page\Checkout\Register\CheckoutRegisterPage;
+use Shopware\Storefront\Page\Checkout\Register\CheckoutRegisterPageLoadedEvent;
 use Symfony\Component\HttpFoundation\Request;
 
 class DataLayerSubscriberTest extends TestCase
@@ -161,5 +165,93 @@ class DataLayerSubscriberTest extends TestCase
         static::assertInstanceOf(Criteria::class, $captured);
         static::assertFalse($captured->hasAssociation('parent'));
         static::assertTrue($captured->hasAssociation('manufacturer'));
+    }
+
+    public function testConfirmDoesNotPushCheckoutEventsOnPageLoad(): void
+    {
+        $subscriber = $this->checkoutSubscriber();
+        $page = new CheckoutConfirmPage();
+        $page->setCart($this->cartWithProduct());
+        $event = new CheckoutConfirmPageLoadedEvent($page, $this->currencyContext(), new Request());
+
+        $subscriber->onCheckoutConfirmLoaded($event);
+
+        static::assertTrue($page->hasExtension('nfGtmCartItems'));
+        static::assertTrue($page->hasExtension('nfGtmBeginCheckout'));
+        static::assertSame('token', $page->getExtension('nfGtmBeginCheckout')->get('token'));
+        static::assertFalse($page->hasExtension('nfGtmDataLayer'));
+        static::assertFalse($page->hasExtension('nfGtmShippingDataLayer'));
+        static::assertFalse($page->hasExtension('nfGtmPaymentDataLayer'));
+    }
+
+    public function testRegisterDoesNotPushBeginCheckoutOnPageLoad(): void
+    {
+        $subscriber = $this->checkoutSubscriber();
+        $page = new CheckoutRegisterPage();
+        $page->setCart($this->cartWithProduct());
+        $event = new CheckoutRegisterPageLoadedEvent($page, $this->currencyContext(), new Request());
+
+        $subscriber->onCheckoutRegisterLoaded($event);
+
+        static::assertTrue($page->hasExtension('nfGtmCartItems'));
+        static::assertTrue($page->hasExtension('nfGtmBeginCheckout'));
+        static::assertSame('token', $page->getExtension('nfGtmBeginCheckout')->get('token'));
+        static::assertFalse($page->hasExtension('nfGtmDataLayer'));
+    }
+
+    private function checkoutSubscriber(): DataLayerSubscriber
+    {
+        $config = $this->createMock(SystemConfigService::class);
+        $config->method('get')->willReturn(true);
+
+        $map = $this->createMock(ItemPropertyMap::class);
+        $map->method('forSalesChannel')->willReturn([]);
+
+        $repo = $this->createMock(SalesChannelRepository::class);
+        $repo->method('search')->willReturn(new EntitySearchResult(
+            'product',
+            0,
+            new SalesChannelProductCollection(),
+            null,
+            new Criteria(),
+            Context::createDefaultContext()
+        ));
+
+        return new DataLayerSubscriber(
+            $config,
+            new DataLayerMapper(),
+            $repo,
+            $map,
+            $this->createMock(BeginCheckoutTracker::class),
+        );
+    }
+
+    private function currencyContext(): SalesChannelContext
+    {
+        $currency = new CurrencyEntity();
+        $currency->setId('eur');
+        $currency->setIsoCode('EUR');
+
+        $context = $this->createMock(SalesChannelContext::class);
+        $context->method('getSalesChannelId')->willReturn('sales-channel-id');
+        $context->method('getCurrency')->willReturn($currency);
+
+        return $context;
+    }
+
+    private function cartWithProduct(): Cart
+    {
+        $cart = new Cart('token');
+        $cart->setPrice(new CartPrice(
+            10.0,
+            10.0,
+            10.0,
+            new CalculatedTaxCollection(),
+            new TaxRuleCollection(),
+            CartPrice::TAX_STATE_GROSS
+        ));
+        $cart->add(new LineItem('line-1', LineItem::PRODUCT_LINE_ITEM_TYPE, 'product-id', 1));
+
+        return $cart;
     }
 }

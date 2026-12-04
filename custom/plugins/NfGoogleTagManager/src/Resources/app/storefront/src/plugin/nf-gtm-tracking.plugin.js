@@ -16,6 +16,8 @@ export default class NfGtmTrackingPlugin extends Plugin {
     _registerEvents() {
         document.addEventListener('submit', this._onFormSubmit.bind(this), true);
         document.addEventListener('submit', this._onRemoveSubmit.bind(this), true);
+        document.addEventListener('submit', this._onQuantitySubmit.bind(this), true);
+        document.addEventListener('change', this._onQuantityChange.bind(this), true);
         document.addEventListener('click', this._onSelectItemClick.bind(this));
     }
 
@@ -116,6 +118,11 @@ export default class NfGtmTrackingPlugin extends Plugin {
             return;
         }
 
+        if (this._skipNextViewCart) {
+            this._skipNextViewCart = false;
+            return;
+        }
+
         if (window.nfGtmLastOffCanvasTime && (Date.now() - window.nfGtmLastOffCanvasTime < 1000)) {
             return;
         }
@@ -129,6 +136,82 @@ export default class NfGtmTrackingPlugin extends Plugin {
 
         this._pushEcommerce('view_cart', cartValue, items);
         this._log('view_cart push event (Off-Canvas) successfully executed', items);
+    }
+
+    _onQuantitySubmit(event) {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement)) {
+            return;
+        }
+
+        this._trackQuantityDelta(form);
+    }
+
+    _onQuantityChange(event) {
+        const field = event.target;
+        if (!(field instanceof HTMLInputElement) && !(field instanceof HTMLSelectElement)) {
+            return;
+        }
+
+        const form = field.form || field.closest('form');
+        if (!form) {
+            return;
+        }
+
+        if (!field.classList.contains('js-offcanvas-cart-change-quantity')
+            && !field.classList.contains('js-offcanvas-cart-change-quantity-number')
+            && !this._isQuantityForm(form)
+        ) {
+            return;
+        }
+
+        this._trackQuantityDelta(form, field);
+    }
+
+    _trackQuantityDelta(form, field) {
+        if (!this._isQuantityForm(form) || form.dataset.nfGtmQtyTracked === '1') {
+            return;
+        }
+
+        const item = this._removeItem(form);
+        if (!item) {
+            return;
+        }
+
+        const quantityInput = field
+            || form.querySelector('.js-offcanvas-cart-change-quantity, .js-offcanvas-cart-change-quantity-number, [name="quantity"], input[name$="[quantity]"], select[name$="[quantity]"]');
+        const newQuantity = quantityInput ? parseInt(quantityInput.value, 10) : NaN;
+        const oldQuantity = parseInt(item.quantity, 10) || 1;
+        if (Number.isNaN(newQuantity) || newQuantity === oldQuantity) {
+            return;
+        }
+
+        form.dataset.nfGtmQtyTracked = '1';
+        window.setTimeout(() => {
+            delete form.dataset.nfGtmQtyTracked;
+        }, 500);
+
+        const delta = newQuantity - oldQuantity;
+        const tracked = { ...item, quantity: Math.abs(delta) };
+        this._skipNextViewCart = true;
+
+        if (delta > 0 && this._flag('add')) {
+            const price = parseFloat(tracked.price) || 0;
+            this._pushEcommerce('add_to_cart', price * tracked.quantity, [tracked]);
+            this._log('The add_to_cart push event was successfully executed', tracked);
+            return;
+        }
+
+        if (delta < 0 && this._flag('remove')) {
+            this._pushRemove(tracked);
+        }
+    }
+
+    _isQuantityForm(form) {
+        const action = form.getAttribute('action') || '';
+
+        return action.indexOf('/checkout/line-item/change-quantity') !== -1
+            || !!form.querySelector('.js-offcanvas-cart-change-quantity, .js-offcanvas-cart-change-quantity-number');
     }
 
     _onRemoveSubmit(event) {

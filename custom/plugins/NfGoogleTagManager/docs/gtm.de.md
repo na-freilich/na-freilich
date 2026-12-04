@@ -41,9 +41,9 @@ Der Platzhalter `G-XXXXXXXXXX` und `GTM-XXXXXXX` sind keine echten Konten. GTM e
 | `add_to_cart` | NF - GA4 - add_to_cart | Detailseite und Listing |
 | `remove_from_cart` | NF - GA4 - remove_from_cart | Offcanvas und Warenkorbseite |
 | `view_cart` | NF - GA4 - view_cart | Warenwert ohne Versand |
-| `begin_checkout` | NF - GA4 - begin_checkout | einmal beim Einstieg in den Checkout (Register setzt die Marke, Confirm bleibt still; ohne Marke feuert Confirm) |
-| `add_shipping_info` | NF - GA4 - add_shipping_info | `shipping_tier` |
-| `add_payment_info` | NF - GA4 - add_payment_info | `payment_type` |
+| `begin_checkout` | NF - GA4 - begin_checkout | einmal pro Warenkorb-Token (Gäste: Register, eingeloggt: Bestellübersicht; Reload setzt nicht erneut) |
+| `add_shipping_info` | NF - GA4 - add_shipping_info | `shipping_tier`, nur beim Klick |
+| `add_payment_info` | NF - GA4 - add_payment_info | `payment_type`, nur beim Klick |
 | `purchase` | NF - GA4 - purchase | `transaction_id`, `value`, `tax`, `shipping` |
 | `add_to_wishlist` | NF - GA4 - add_to_wishlist | Merkzettel |
 | `search` | NF - GA4 - search | `search_term`, ohne Ecommerce-Objekt |

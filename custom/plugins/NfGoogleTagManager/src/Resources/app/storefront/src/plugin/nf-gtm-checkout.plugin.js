@@ -6,58 +6,130 @@ export default class NfGtmCheckoutPlugin extends Plugin {
         this._checkoutValue = parseFloat(this.el.dataset.nfCheckoutValue || 0);
         this._currency = document.documentElement.dataset.nfCurrency || 'EUR';
 
+        this._maybeBeginCheckout();
         this._registerEvents();
     }
 
+    _maybeBeginCheckout() {
+        if (this.el.dataset.nfBeginCheckout !== '1') {
+            return;
+        }
+
+        const token = this.el.dataset.nfCartToken || '';
+        if (token === '') {
+            return;
+        }
+
+        const key = `nf_gtm_begin_checkout_${token}`;
+        try {
+            if (window.sessionStorage.getItem(key) === '1') {
+                return;
+            }
+            window.sessionStorage.setItem(key, '1');
+        } catch (e) {
+            if (this.el.dataset.nfGtmBeginSent === '1') {
+                return;
+            }
+            this.el.dataset.nfGtmBeginSent = '1';
+        }
+
+        this._pushToDataLayer('begin_checkout', {});
+    }
+
     _registerEvents() {
+        if (this.el.dataset.nfCheckoutSteps !== '1') {
+            return;
+        }
+
         const shippingForm = document.getElementById('changeShippingForm');
         if (shippingForm) {
-            shippingForm.addEventListener('change', this._onShippingChange.bind(this));
+            shippingForm.addEventListener('submit', this._onShippingSubmit.bind(this), true);
         }
 
         const paymentForm = document.getElementById('changePaymentForm');
         if (paymentForm) {
-            paymentForm.addEventListener('change', this._onPaymentChange.bind(this));
+            paymentForm.addEventListener('submit', this._onPaymentSubmit.bind(this), true);
         }
     }
 
-    _onShippingChange(event) {
-        const radio = event.target;
-        if (radio.type !== 'radio' || !radio.checked) return;
+    _onShippingSubmit(event) {
+        this._onCheckoutStepSubmit(event, 'add_shipping_info', {
+            shipping_tier: this._checkedLabel('changeShippingForm'),
+        }, 'nfGtmShippingSent');
+    }
 
-        const labelEl = radio.closest('.form-check').querySelector('.form-check-label');
-        const shippingName = labelEl ? labelEl.innerText.trim() : 'Unknown';
+    _onPaymentSubmit(event) {
+        this._onCheckoutStepSubmit(event, 'add_payment_info', {
+            payment_type: this._checkedLabel('changePaymentForm'),
+        }, 'nfGtmPaymentSent');
+    }
 
-        this._pushToDataLayer('add_shipping_info', {
-            shipping_tier: shippingName
+    _onCheckoutStepSubmit(event, eventName, additionalParams, sentFlag) {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement) || form.dataset[sentFlag] === '1') {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+        form.dataset[sentFlag] = '1';
+
+        this._pushToDataLayer(eventName, additionalParams, () => {
+            if (typeof form.requestSubmit === 'function') {
+                form.requestSubmit();
+                return;
+            }
+            form.submit();
         });
     }
 
-    _onPaymentChange(event) {
-        const radio = event.target;
-        if (radio.type !== 'radio' || !radio.checked) return;
+    _checkedLabel(formId) {
+        const form = document.getElementById(formId);
+        const radio = form ? form.querySelector('input[type="radio"]:checked') : null;
+        if (!radio) {
+            return 'Unknown';
+        }
 
-        const labelEl = radio.closest('.form-check').querySelector('.form-check-label');
-        const paymentName = labelEl ? labelEl.innerText.trim() : 'Unknown';
+        const group = radio.closest('.form-check');
+        const labelEl = group ? group.querySelector('.form-check-label') : null;
 
-        this._pushToDataLayer('add_payment_info', {
-            payment_type: paymentName
-        });
+        return labelEl ? labelEl.innerText.trim() : 'Unknown';
     }
 
-    _pushToDataLayer(eventName, additionalParams) {
+    _pushToDataLayer(eventName, additionalParams, done) {
+        const payload = {
+            event: eventName,
+            ecommerce: {
+                currency: this._currency,
+                value: this._checkoutValue,
+                items: this._checkoutItems,
+                ...additionalParams,
+            },
+        };
+
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ ecommerce: null });
-        window.dataLayer.push({
-            'event': eventName,
-            'ecommerce': {
-                'currency': this._currency,
-                'value': this._checkoutValue,
-                'items': this._checkoutItems,
-                ...additionalParams
-            }
-        });
 
+        if (typeof done === 'function') {
+            let finished = false;
+            const finish = () => {
+                if (finished) {
+                    return;
+                }
+                finished = true;
+                done();
+            };
+
+            if (window.google_tag_manager) {
+                payload.eventCallback = finish;
+                payload.eventTimeout = 1000;
+                window.setTimeout(finish, 1200);
+            } else {
+                window.setTimeout(finish, 0);
+            }
+        }
+
+        window.dataLayer.push(payload);
         this._log(`Event ${eventName} successfully sent`, additionalParams);
     }
 

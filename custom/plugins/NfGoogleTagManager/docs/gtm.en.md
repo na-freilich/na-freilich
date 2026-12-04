@@ -41,9 +41,9 @@ File: download it from the plugin settings, or `src/Resources/gtm/ga4-container.
 | `add_to_cart` | NF - GA4 - add_to_cart | Detail page and listing |
 | `remove_from_cart` | NF - GA4 - remove_from_cart | Offcanvas and cart page |
 | `view_cart` | NF - GA4 - view_cart | Goods value, shipping excluded |
-| `begin_checkout` | NF - GA4 - begin_checkout | once at checkout entry (register sets the mark, confirm stays silent; confirm fires when no mark is set) |
-| `add_shipping_info` | NF - GA4 - add_shipping_info | `shipping_tier` |
-| `add_payment_info` | NF - GA4 - add_payment_info | `payment_type` |
+| `begin_checkout` | NF - GA4 - begin_checkout | once per cart token (guests: register, logged-in: confirm; reload does not fire again) |
+| `add_shipping_info` | NF - GA4 - add_shipping_info | `shipping_tier`, click only |
+| `add_payment_info` | NF - GA4 - add_payment_info | `payment_type`, click only |
 | `purchase` | NF - GA4 - purchase | `transaction_id`, `value`, `tax`, `shipping` |
 | `add_to_wishlist` | NF - GA4 - add_to_wishlist | Wishlist |
 | `search` | NF - GA4 - search | `search_term`, no ecommerce object |

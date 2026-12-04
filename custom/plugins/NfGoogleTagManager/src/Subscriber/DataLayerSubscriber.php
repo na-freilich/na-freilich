@@ -31,7 +31,6 @@ use Shopware\Storefront\Page\Page;
 use Shopware\Storefront\Page\Product\ProductPageLoadedEvent;
 use Shopware\Storefront\Page\Search\SearchPageLoadedEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\HttpFoundation\Request;
 
 class DataLayerSubscriber implements EventSubscriberInterface
 {
@@ -261,10 +260,8 @@ class DataLayerSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $mapped['event'] = 'begin_checkout';
-        if ($this->shouldSendBeginCheckout($event->getRequest(), true)) {
-            $event->getPage()->addExtension('nfGtmDataLayer', new ArrayEntity($mapped));
-        }
+        $this->attachCartItems($event->getPage(), $mapped);
+        $this->attachBeginCheckout($event->getPage(), $event->getPage()->getCart(), $mapped);
     }
 
     public function onCheckoutConfirmLoaded(CheckoutConfirmPageLoadedEvent $event): void
@@ -287,31 +284,7 @@ class DataLayerSubscriber implements EventSubscriberInterface
         }
 
         $this->attachCartItems($page, $mapped);
-
-        if ($this->shouldSendBeginCheckout($event->getRequest(), false)) {
-            $page->addExtension('nfGtmDataLayer', new ArrayEntity([
-                'event' => 'begin_checkout',
-                'ecommerce' => $mapped['ecommerce'],
-            ]));
-        }
-
-        if (!$this->isEnabled('eventCheckoutSteps', $salesChannelId)) {
-            return;
-        }
-
-        $shippingEcommerce = $mapped['ecommerce'];
-        $shippingEcommerce['shipping_tier'] = $this->shippingMethodName($cart);
-        $page->addExtension('nfGtmShippingDataLayer', new ArrayEntity([
-            'event' => 'add_shipping_info',
-            'ecommerce' => $shippingEcommerce,
-        ]));
-
-        $paymentEcommerce = $mapped['ecommerce'];
-        $paymentEcommerce['payment_type'] = $this->paymentMethodName($context);
-        $page->addExtension('nfGtmPaymentDataLayer', new ArrayEntity([
-            'event' => 'add_payment_info',
-            'ecommerce' => $paymentEcommerce,
-        ]));
+        $this->attachBeginCheckout($page, $cart, $mapped);
     }
 
     /**
@@ -322,25 +295,29 @@ class DataLayerSubscriber implements EventSubscriberInterface
         return $this->itemPropertyMap->forSalesChannel($context->getSalesChannelId());
     }
 
-    private function shouldSendBeginCheckout(Request $request, bool $register): bool
-    {
-        if (!$request->hasSession()) {
-            return true;
-        }
-
-        $session = $request->getSession();
-
-        return $register
-            ? $this->beginCheckoutTracker->claimOnRegister($session)
-            : $this->beginCheckoutTracker->claimOnConfirm($session);
-    }
-
     /**
      * @param array<string, mixed> $mapped
      */
     private function attachCartItems(Page $page, array $mapped): void
     {
         $page->addExtension('nfGtmCartItems', new ArrayEntity($mapped));
+    }
+
+    /**
+     * @param array<string, mixed> $mapped
+     */
+    private function attachBeginCheckout(Page $page, Cart $cart, array $mapped): void
+    {
+        $ecommerce = $mapped['ecommerce'] ?? [];
+        if (!is_array($ecommerce)) {
+            $ecommerce = [];
+        }
+
+        $page->addExtension('nfGtmBeginCheckout', new ArrayEntity([
+            'token' => $cart->getToken(),
+            'value' => $ecommerce['value'] ?? 0,
+            'items' => $ecommerce['items'] ?? [],
+        ]));
     }
 
     /**
@@ -473,27 +450,6 @@ class DataLayerSubscriber implements EventSubscriberInterface
         }
 
         return [];
-    }
-
-    private function shippingMethodName(Cart $cart): string
-    {
-        $delivery = $cart->getDeliveries()->first();
-        $method = $delivery ? $delivery->getShippingMethod() : null;
-        if ($method === null) {
-            return 'Standard';
-        }
-
-        return (string) ($method->getTranslation('name') ?? $method->getName() ?? 'Standard');
-    }
-
-    private function paymentMethodName(SalesChannelContext $context): string
-    {
-        $method = $context->getPaymentMethod();
-        if ($method === null) {
-            return 'Standard';
-        }
-
-        return (string) ($method->getTranslation('name') ?? $method->getName() ?? 'Standard');
     }
 
     private function isActive(string $salesChannelId): bool

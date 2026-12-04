@@ -1,3 +1,8 @@
+# 1.0.4
+- `add_shipping_info` und `add_payment_info` nur noch beim Klick, nicht beim Laden der Bestellübersicht; der Submit wartet auf den dataLayer-Push
+- `begin_checkout` einmal pro Warenkorb-Token in sessionStorage: Gäste auf `/checkout/register` (Template `checkout/address`), eingeloggte Kunden auf der Bestellübersicht
+- Mengenänderung im Off-Canvas löst `add_to_cart` oder `remove_from_cart` aus, nicht nur `view_cart`
+
 # 1.0.3
 - `add_to_cart` feuert auch, wenn ein Theme die Produktkarte oder das Kauf-Formular ersetzt: Marker im Listing, Shopware-`data-product-information`, danach das `view_item`-Payload auf der Produktdetailseite
 

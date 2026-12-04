@@ -1,3 +1,8 @@
+# 1.0.4
+- `add_shipping_info` and `add_payment_info` only on click, not on confirm page load; submit waits for the dataLayer push
+- `begin_checkout` once per cart token in sessionStorage: guests on `/checkout/register` (`checkout/address` template), logged-in customers on the confirm page
+- Off-canvas quantity changes fire `add_to_cart` or `remove_from_cart`, not only `view_cart`
+
 # 1.0.3
 - `add_to_cart` still fires when a theme replaces the product card or buy form: listing marker, Shopware `data-product-information`, then the `view_item` payload on the product page
 
