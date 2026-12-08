@@ -1,0 +1,61 @@
+{% block sw_cms_element_order_survey_config %}
+    <div class="sw-cms-el-config-order-survey">
+        <sw-text-field
+            v-model="element.config.title.value"
+            :label="$tc('sw-cms.elements.order-survey.labels.title')"
+            :placeholder="$tc('sw-cms.elements.order-survey.placeholders.title')"
+        />
+
+        <sw-text-editor
+            v-model:value="element.config.description.value"
+            :label="$t('sw-cms.elements.order-survey.labels.description')"
+            :placeholder="$t('sw-cms.elements.order-survey.descriptionDefault')"
+            :allow-inline-data-mapping="true"
+            sanitize="true"
+        />
+
+        <sw-text-field
+            v-model="element.config.buttonText.value"
+            :label="$tc('sw-cms.elements.order-survey.labels.button')"
+            :placeholder="$tc('sw-cms.elements.order-survey.placeholders.button')"
+        />
+
+        <sw-text-field
+            v-model="element.config.successText.value"
+            :label="$tc('sw-cms.elements.order-survey.labels.success')"
+            :placeholder="$tc('sw-cms.elements.order-survey.successDefault')"
+        />
+
+        <div class="sw-cms-el-config-order-survey__questions">
+            <h4>{{ $tc('sw-cms.elements.order-survey.labels.questions') }}</h4>
+
+            <div
+                v-for="(question, index) in element.config.questions.value"
+                :key="question.id"
+                class="sw-cms-el-config-order-survey__question"
+            >
+                <sw-text-field
+                    v-model="question.text"
+                    :label="$tc('sw-cms.elements.order-survey.labels.questionText') + ' ' + (index + 1)"
+                    :placeholder="$tc('sw-cms.elements.order-survey.placeholders.question')"
+                />
+                <sw-text-field
+                    v-model="question.placeholder"
+                    :label="$tc('sw-cms.elements.order-survey.labels.placeholder')"
+                    :placeholder="$tc('sw-cms.elements.order-survey.placeholders.placeholder')"
+                />
+                <div class="sw-cms-el-config-order-survey__actions">
+                    <sw-button size="small" :disabled="index === 0" @click="moveQuestion(index, -1)">↑</sw-button>
+                    <sw-button size="small" :disabled="index === element.config.questions.value.length - 1" @click="moveQuestion(index, 1)">↓</sw-button>
+                    <sw-button size="small" variant="danger" @click="removeQuestion(index)">
+                        {{ $tc('sw-cms.elements.order-survey.labels.removeQuestion') }}
+                    </sw-button>
+                </div>
+            </div>
+
+            <sw-button variant="ghost" @click="addQuestion">
+                {{ $tc('sw-cms.elements.order-survey.labels.addQuestion') }}
+            </sw-button>
+        </div>
+    </div>
+{% endblock %}

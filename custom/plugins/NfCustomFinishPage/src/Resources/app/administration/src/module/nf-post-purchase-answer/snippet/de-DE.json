@@ -1,0 +1,22 @@
+{
+  "nf-post-purchase-answer": {
+    "general": {
+      "title": "Post Purchase Antworten",
+      "description": "Antworten der Umfrage auf der Danke-Seite",
+      "menu": "Post Purchase Antworten"
+    },
+    "list": {
+      "createdAt": "Datum",
+      "orderNumber": "Bestellung",
+      "customer": "Kunde",
+      "empty": "Noch keine Antworten",
+      "detail": "Antworten",
+      "close": "Schließen",
+      "delete": "Löschen",
+      "loadError": "Antworten konnten nicht geladen werden.",
+      "deleteConfirm": "Diese Antwort wirklich löschen?",
+      "deleteSuccess": "Die Antwort wurde gelöscht.",
+      "deleteError": "Die Antwort konnte nicht gelöscht werden."
+    }
+  }
+}

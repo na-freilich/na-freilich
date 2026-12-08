@@ -1,5 +1,5 @@
 {
-  "apps" :{
+  "apps": {
     "sw-cms": {
       "detail": {
         "label": {
@@ -13,20 +13,20 @@
   "sw-cms": {
     "elements": {
       "order-address": {
-        "label":  "Adressen & Informationen",
+        "label": "Adressen & Informationen",
         "noSettings": "Keine Einstellungen verfügbar",
         "deliveryLabel": "Lieferadresse",
         "billingLabel": "Rechnungsadresse",
         "infoLabel": "Informationen"
       },
       "order-items": {
-        "label":  "Bestellpositionen",
+        "label": "Bestellpositionen",
         "productLabel": "Produkt",
         "quantityLabel": "Anzahl",
         "totalLabel": "Summe"
       },
       "order-summary": {
-        "label":  "Zusammenfassung",
+        "label": "Zusammenfassung",
         "summaryLabel": "Zusammenfassung",
         "subtotalLabel": "Zwischensumme",
         "shippingCostsLabel": "Versandkosten",
@@ -36,10 +36,10 @@
         "noSettings": "Keine Einstellungen verfügbar"
       },
       "order-newsletter": {
-        "label":  "Newsletter",
-        "title":  "Immer informiert bleiben",
+        "label": "Newsletter",
+        "title": "Immer informiert bleiben",
         "description": "Keine Angebote verpassen — abonnieren Sie unseren Newsletter.",
-        "btnTitle":  "Anmelden",
+        "btnTitle": "Anmelden",
         "item1": "Rabattaktionen",
         "item2": "Neue Produkte",
         "item3": "Tipps",
@@ -53,7 +53,6 @@
           "button": "Schaltflächentext",
           "inputLabel": "Text über",
           "inputFooter": "Text unter"
-
         },
         "placeholders": {
           "title": "Titel eingeben...",
@@ -102,6 +101,33 @@
           "title": "Passend zu Ihrer Buchung...",
           "duration": "e.g. 30"
         }
+      },
+      "order-survey": {
+        "label": "Post Purchase Umfrage",
+        "titleDefault": "Kurze Frage nach Ihrem Einkauf",
+        "descriptionDefault": "Ihre Antworten helfen uns, den Shop zu verbessern.",
+        "buttonDefault": "Absenden",
+        "successDefault": "Vielen Dank für Ihr Feedback.",
+        "question1": "Gab es etwas, das Sie fast vom Kauf abgehalten hätte?",
+        "question2": "Warum haben Sie bei uns gekauft?",
+        "question3": "Wie sind Sie auf uns aufmerksam geworden?",
+        "labels": {
+          "title": "Titel",
+          "description": "Beschreibung",
+          "button": "Schaltflächentext",
+          "success": "Text nach dem Absenden",
+          "questions": "Fragen",
+          "questionText": "Fragetext",
+          "placeholder": "Platzhalter",
+          "addQuestion": "Frage hinzufügen",
+          "removeQuestion": "Entfernen"
+        },
+        "placeholders": {
+          "title": "Titel eingeben...",
+          "button": "Absenden",
+          "question": "Frage eingeben...",
+          "placeholder": "Ihre Antwort"
+        }
       }
     }
   },
@@ -127,6 +153,9 @@
       },
       "order-upselling-timer": {
         "label": "Upselling Timer"
+      },
+      "order-survey": {
+        "label": "Post Purchase Umfrage"
       }
     }
   }

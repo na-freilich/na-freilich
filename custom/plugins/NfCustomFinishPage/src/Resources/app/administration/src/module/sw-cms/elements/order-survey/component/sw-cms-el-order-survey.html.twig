@@ -1,0 +1,18 @@
+{% block sw_cms_el_order_survey %}
+    <div class="sw-cms-el-order-survey">
+        <h6>
+            {{ element.config.title.value ? element.config.title.value : $t('sw-cms.elements.order-survey.titleDefault') }}
+        </h6>
+        <p class="sw-cms-el-order-survey__description">
+            {{ element.config.description.value ? element.config.description.value : $t('sw-cms.elements.order-survey.descriptionDefault') }}
+        </p>
+        <ul class="sw-cms-el-order-survey__questions">
+            <li v-for="question in questions" :key="question.id">
+                {{ question.text }}
+            </li>
+        </ul>
+        <div class="sw-cms-el-order-survey__button">
+            {{ element.config.buttonText.value ? element.config.buttonText.value : $t('sw-cms.elements.order-survey.buttonDefault') }}
+        </div>
+    </div>
+{% endblock %}

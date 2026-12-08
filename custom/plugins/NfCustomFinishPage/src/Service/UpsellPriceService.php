@@ -6,48 +6,77 @@ use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\RangeFilter;
-use Shopware\Core\System\SalesChannel\SalesChannelContext;
-use Shopware\Core\Framework\Struct\ArrayEntity;
 use Shopware\Core\Framework\Struct\ArrayStruct;
+use Shopware\Core\System\SalesChannel\SalesChannelContext;
+
 class UpsellPriceService
 {
-    private array $cache = [];
+    public const CATALOG_PRICE_EXTENSION = 'nfUpsellCatalogPrice';
+
+    /**
+     * @var array<string, array<string, ArrayStruct|null>>
+     */
+    private array $discountByCustomer = [];
+
+    /**
+     * @var array<string, true>
+     */
+    private array $loadedCustomers = [];
 
     public function __construct(
         private readonly EntityRepository $nfTimerRepository
-    ) {}
+    ) {
+    }
 
     public function getActiveDiscount(string $productId, SalesChannelContext $context): ?ArrayStruct
     {
         $customer = $context->getCustomer();
-        if (!$customer) {
+        if ($customer === null) {
             return null;
         }
 
-        $cacheKey = $productId . '_' . $customer->getId();
-        if (array_key_exists($cacheKey, $this->cache)) {
-            return $this->cache[$cacheKey];
+        $this->warmup($customer->getId(), $context);
+
+        return $this->discountByCustomer[$customer->getId()][$productId] ?? null;
+    }
+
+    private function warmup(string $customerId, SalesChannelContext $context): void
+    {
+        if (isset($this->loadedCustomers[$customerId])) {
+            return;
         }
+
+        $this->loadedCustomers[$customerId] = true;
+        $this->discountByCustomer[$customerId] = [];
 
         $criteria = new Criteria();
-        $criteria->addFilter(new EqualsFilter('products.id', $productId));
-        $criteria->addFilter(new EqualsFilter('customerId', $customer->getId()));
+        $criteria->addAssociation('products');
+        $criteria->addFilter(new EqualsFilter('customerId', $customerId));
         $criteria->addFilter(new EqualsFilter('active', true));
         $criteria->addFilter(new RangeFilter('endedAt', [
-            RangeFilter::GT => (new \DateTime())->format(\Shopware\Core\Defaults::STORAGE_DATE_TIME_FORMAT)
+            RangeFilter::GT => (new \DateTime())->format(\Shopware\Core\Defaults::STORAGE_DATE_TIME_FORMAT),
         ]));
 
-        /** @var ArrayEntity|null $timer */
-        $timer = $this->nfTimerRepository->search($criteria, $context->getContext())->first();
-
-        $result = null;
-        if ($timer) {
-            $result = new ArrayStruct([
-                'amount' => (float)$timer->get('discountAmount'),
-                'endedAt' => $timer->get('endedAt')
+        foreach ($this->nfTimerRepository->search($criteria, $context->getContext()) as $timer) {
+            $amount = (float) $timer->get('discountAmount');
+            $endedAt = $timer->get('endedAt');
+            $discount = new ArrayStruct([
+                'amount' => $amount,
+                'endedAt' => $endedAt,
             ]);
-        }
 
-        return $this->cache[$cacheKey] = $result;
+            $products = $timer->get('products');
+            if ($products === null) {
+                continue;
+            }
+
+            foreach ($products as $product) {
+                $id = \is_object($product) && method_exists($product, 'getId') ? $product->getId() : null;
+                if (!\is_string($id) || $id === '') {
+                    continue;
+                }
+                $this->discountByCustomer[$customerId][$id] = $discount;
+            }
+        }
     }
 }

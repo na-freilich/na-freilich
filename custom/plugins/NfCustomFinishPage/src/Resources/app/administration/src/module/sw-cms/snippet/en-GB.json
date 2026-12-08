@@ -96,6 +96,33 @@
           "title": "Matching your booking...",
           "duration": "e.g. 30"
         }
+      },
+      "order-survey": {
+        "label": "Post purchase survey",
+        "titleDefault": "A short question after your purchase",
+        "descriptionDefault": "Your answers help us improve the shop.",
+        "buttonDefault": "Submit",
+        "successDefault": "Thank you for your feedback.",
+        "question1": "Was there anything that almost stopped you from buying?",
+        "question2": "Why did you buy from us?",
+        "question3": "How did you hear about us?",
+        "labels": {
+          "title": "Title",
+          "description": "Description",
+          "button": "Button text",
+          "success": "Text after submit",
+          "questions": "Questions",
+          "questionText": "Question",
+          "placeholder": "Placeholder",
+          "addQuestion": "Add question",
+          "removeQuestion": "Remove"
+        },
+        "placeholders": {
+          "title": "Enter title...",
+          "button": "Submit",
+          "question": "Enter question...",
+          "placeholder": "Your answer"
+        }
       }
     }
   },
@@ -121,6 +148,9 @@
       },
       "order-upselling-timer": {
         "label": "Upselling timer"
+      },
+      "order-survey": {
+        "label": "Post purchase survey"
       }
     }
   }

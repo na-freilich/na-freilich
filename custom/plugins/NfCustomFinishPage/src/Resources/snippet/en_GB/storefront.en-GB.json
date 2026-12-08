@@ -1,9 +1,9 @@
 {
   "nf-custom-finish-page": {
     "newsletter": {
-      "title": "Immer informiert bleiben",
-      "buttonTitle": "Anmelden",
-      "placeholder": "Geben Sie Ihre E-Mail-Adresse ein"
+      "title": "Stay up to date",
+      "buttonTitle": "Subscribe",
+      "placeholder": "Enter your email address"
     },
     "progress": {
       "step1": "Order",
@@ -14,12 +14,29 @@
     "promotion": {
       "copy": "Copy",
       "copied": "Code copied"
+    },
+    "survey": {
+      "submit": "Submit",
+      "success": "Thank you for your feedback.",
+      "error": "The survey could not be sent. Please try again.",
+      "duplicate": "You have already answered this survey.",
+      "placeholder": "Your answer"
+    }
+  },
+  "nfCustomFinishPage": {
+    "finishPage": {
+      "noOrderFound": "No order was found for this page."
     }
   },
   "nf-upsell-timer": {
     "product": {
       "title": "Special Price for Your Order!",
       "remaining": "Only:"
+    }
+  },
+  "nfUpselling": {
+    "timer": {
+      "expired": "Offer expired"
     }
   }
 }

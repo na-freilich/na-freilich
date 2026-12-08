@@ -46,12 +46,22 @@ export default class NfUpsellingTimerPlugin extends Plugin {
     }
 
     _renderTime(distance) {
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        const totalSeconds = Math.max(0, Math.floor(distance / 1000));
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
 
-        if (this._display) {
-            this._display.innerHTML =
-                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        if (!this._display) {
+            return;
+        }
+
+        const mm = minutes.toString().padStart(2, '0');
+        const ss = seconds.toString().padStart(2, '0');
+
+        if (hours > 0) {
+            this._display.textContent = `${hours}:${mm}:${ss}`;
+        } else {
+            this._display.textContent = `${mm}:${ss}`;
         }
     }
 
@@ -75,14 +85,13 @@ export default class NfUpsellingTimerPlugin extends Plugin {
 
         if (parent) {
             parent.style.display = 'none';
-        }else {
+        } else {
             window.location.reload();
         }
 
         if (this._display) {
-            this._display.innerHTML = this.options.expirationText;
+            this._display.textContent = this.options.expirationText;
         }
-
     }
 
     destroy() {

@@ -1,18 +1,20 @@
 {% block cms_element_order_summary %}
     {% set config = element.config %}
     {% set order = page.order %}
-    {% if order %}
+    {% set friendCode = element.data.referralCodeFriend|default('') %}
+    {% set ownerCode = element.data.referralCodeOwner|default('') %}
+    {% if order and friendCode and ownerCode %}
         <div class="cms-order-promotion-wrapper" data-order-promotion-plugin="true">
             <div class="referral-card">
-                <h3 class="referral-title">{{ config.title.value }}</h3>
-                <p class="referral-text">{{ config.description.value }}</p>
+                <h3 class="referral-title">{{ config.title.value|sw_sanitize }}</h3>
+                <p class="referral-text">{{ config.description.value|sw_sanitize }}</p>
 
                 <div class="referral-codes-grid">
                     <div class="code-box">
-                        <span class="code-label">{{ config.labelFriend.value }}</span>
+                        <span class="code-label">{{ config.labelFriend.value|sw_sanitize }}</span>
                         <div class="code-value-wrapper">
                             <span class="code-value" id="code-friend-{{ element.id }}">
-                                {{ element.data.referralCodeFriend|default('FLTSCH-FRIEND') }}
+                                {{ friendCode }}
                             </span>
                             <button class="btn-copy"
                                     data-target="code-friend-{{ element.id }}"
@@ -24,10 +26,10 @@
                     </div>
 
                     <div class="code-box">
-                        <span class="code-label">{{ config.labelOwner.value }}</span>
+                        <span class="code-label">{{ config.labelOwner.value|sw_sanitize }}</span>
                         <div class="code-value-wrapper">
                             <span class="code-value" id="code-owner-{{ element.id }}">
-                                {{ element.data.referralCodeOwner|default('FLTSCH-KUNDE') }}
+                                {{ ownerCode }}
                             </span>
                             <button class="btn-copy"
                                     data-target="code-owner-{{ element.id }}"

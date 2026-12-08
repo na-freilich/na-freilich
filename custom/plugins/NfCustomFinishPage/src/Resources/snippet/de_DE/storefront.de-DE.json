@@ -14,12 +14,29 @@
     "promotion": {
       "copy": "Kopieren",
       "copied": "Code kopiert"
+    },
+    "survey": {
+      "submit": "Absenden",
+      "success": "Vielen Dank für Ihr Feedback.",
+      "error": "Die Umfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+      "duplicate": "Sie haben diese Umfrage bereits beantwortet.",
+      "placeholder": "Ihre Antwort"
     }
   },
   "nf-upsell-timer": {
     "product": {
       "title": "Sonderpreis für Ihre Bestellung!",
       "remaining": "Nur noch:"
+    }
+  },
+  "nfCustomFinishPage": {
+    "finishPage": {
+      "noOrderFound": "Für diese Seite wurde keine Bestellung gefunden."
+    }
+  },
+  "nfUpselling": {
+    "timer": {
+      "expired": "Angebot abgelaufen"
     }
   }
 }

@@ -1,0 +1,69 @@
+{% block cms_element_order_survey %}
+    {% set order = page.order %}
+    {% set config = element.config %}
+    {% set questions = config.questions.value|default([]) %}
+    {% set alreadySubmitted = element.data.alreadySubmitted|default(false) %}
+
+    {% if order and questions is iterable and questions|length > 0 %}
+        <div class="cms-element-order-survey mt-4 mb-4"
+             data-post-purchase-survey-plugin="true"
+             data-post-purchase-survey-plugin-options='{{ {
+                 submitUrl: path("frontend.nf.custom_finish_page.post_purchase_survey")
+             }|json_encode|e("html_attr") }}'>
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    {% if config.title.value %}
+                        <h3 class="h4 mb-2">{{ config.title.value|trans }}</h3>
+                    {% endif %}
+
+                    {% if config.description.value %}
+                        <div class="text-muted mb-3">{{ config.description.value|trans|sw_sanitize }}</div>
+                    {% endif %}
+
+                    {% if alreadySubmitted %}
+                        <p class="mb-0 js-survey-success">
+                            {{ config.successText.value ? config.successText.value|trans : "nf-custom-finish-page.survey.success"|trans }}
+                        </p>
+                    {% else %}
+                        <form class="js-post-purchase-survey-form"
+                              method="post"
+                              action="{{ path('frontend.nf.custom_finish_page.post_purchase_survey') }}"
+                              data-error-message="{{ "nf-custom-finish-page.survey.error"|trans|e("html_attr") }}"
+                              data-duplicate-message="{{ "nf-custom-finish-page.survey.duplicate"|trans|e("html_attr") }}">
+                            <input type="hidden" name="orderId" value="{{ order.id }}">
+                            <input type="hidden" name="deepLinkCode" value="{{ order.deepLinkCode }}">
+
+                            {% for question in questions %}
+                                {% if question.text %}
+                                    <div class="mb-3">
+                                        <label class="form-label" for="survey-{{ question.id }}">
+                                            {{ question.text|trans }}
+                                        </label>
+                                        <input type="hidden" name="answers[{{ loop.index0 }}][id]" value="{{ question.id }}">
+                                        <input type="hidden" name="answers[{{ loop.index0 }}][question]" value="{{ question.text|trans }}">
+                                        <textarea
+                                            id="survey-{{ question.id }}"
+                                            class="form-control"
+                                            name="answers[{{ loop.index0 }}][answer]"
+                                            rows="3"
+                                            placeholder="{{ question.placeholder ? question.placeholder|trans : "nf-custom-finish-page.survey.placeholder"|trans }}"
+                                        ></textarea>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+
+                            <button type="submit" class="btn btn-primary js-survey-submit">
+                                {{ config.buttonText.value ? config.buttonText.value|trans : "nf-custom-finish-page.survey.submit"|trans }}
+                            </button>
+                            <p class="text-danger mt-2 mb-0 d-none js-survey-error"></p>
+                        </form>
+
+                        <p class="mb-0 d-none js-survey-success">
+                            {{ config.successText.value ? config.successText.value|trans : "nf-custom-finish-page.survey.success"|trans }}
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

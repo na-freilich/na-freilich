@@ -12,14 +12,14 @@
                      data-nf-upselling-timer="true"
                      data-expires-at="{{ element.data.endedAt|date('c') }}"
                      data-nf-upselling-timer-plugin-options='{
-        "expirationText": "{{ "nfUpselling.timer.expired"|trans|sw_sanitize }}",
-        "parentSelector": ".cms-el-upselling-timer"
+        "expirationText": "{{ "nfUpselling.timer.expired"|trans|e("js") }}",
+        "parentSelector": ".cms-el-upselling-timer",
         "criticalTime": 60
      }'>
                     <span class="timer-text h5 mb-0">
                         {% sw_icon 'clock' style { 'size': '20', 'pack': 'solid', 'class': 'mr-2 text-warning' } %}
-                        {% set timeHtml = '<span class="js-timer-display font-weight-bold">28:45</span>' %}
-                        {{ config.timerText.value|replace({'%time%': timeHtml})|raw }}
+                        {% set timeHtml = '<span class="js-timer-display font-weight-bold">00:00:00</span>' %}
+                        {{ config.timerText.value|replace({'%time%': timeHtml})|sw_sanitize }}
                     </span>
                 </div>
             </div>

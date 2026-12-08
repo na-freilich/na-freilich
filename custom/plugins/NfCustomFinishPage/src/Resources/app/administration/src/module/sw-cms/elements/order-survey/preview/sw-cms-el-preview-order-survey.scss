@@ -1,0 +1,14 @@
+.sw-cms-el-preview-order-survey {
+    padding: 8px;
+
+    .preview-line {
+        height: 8px;
+        background: #d1d9e0;
+        margin-bottom: 6px;
+        border-radius: 2px;
+
+        &.short {
+            width: 60%;
+        }
+    }
+}

@@ -1,11 +1,23 @@
 {
   "main.js": {
-    "file": "assets/nf-custom-finish-page-B-sItnmz.js",
+    "file": "assets/nf-custom-finish-page-DACOfek1.js",
     "name": "nf-custom-finish-page",
     "src": "main.js",
     "isEntry": true,
+    "dynamicImports": [
+      "module/nf-post-purchase-answer/page/nf-post-purchase-answer-list/index.js"
+    ],
     "css": [
-      "assets/nf-custom-finish-page-Bmck2Wpn.css"
+      "assets/nf-custom-finish-page-Z1K0IX_I.css"
+    ]
+  },
+  "module/nf-post-purchase-answer/page/nf-post-purchase-answer-list/index.js": {
+    "file": "assets/index-C97So-ce.js",
+    "name": "index",
+    "src": "module/nf-post-purchase-answer/page/nf-post-purchase-answer-list/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-B-HGQf5X.css"
     ]
   }
 }

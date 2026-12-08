@@ -1,0 +1,125 @@
+{% block nf_post_purchase_answer_list %}
+<sw-page class="nf-post-purchase-answer">
+    <template #smart-bar-header>
+        <h2>{{ $t('nf-post-purchase-answer.general.title') }}</h2>
+    </template>
+
+    <template #content>
+        <sw-card-view>
+            <mt-card
+                position-identifier="nf-post-purchase-answer-list"
+                :is-loading="isLoading"
+            >
+                <sw-empty-state
+                    v-if="!isLoading && items.length === 0"
+                    class="nf-post-purchase-answer__empty"
+                    :absolute="false"
+                    auto-height
+                    :title="$t('nf-post-purchase-answer.list.empty')"
+                    icon="regular-comments"
+                />
+
+                <sw-data-grid
+                    v-else
+                    :data-source="items"
+                    :columns="columns"
+                    :is-loading="isLoading"
+                    :show-selection="false"
+                    :show-settings="false"
+                    :show-actions="true"
+                    :allow-inline-edit="false"
+                    @row-click="openDetail"
+                >
+                    <template #column-createdAt="{ item }">
+                        <a href="#" class="nf-post-purchase-answer__open" @click.prevent="openDetail(item)">
+                            {{ item.createdAt ? dateFilter(item.createdAt) : '' }}
+                        </a>
+                    </template>
+
+                    <template #column-order.orderNumber="{ item }">
+                        <router-link v-if="orderRoute(item)" :to="orderRoute(item)">
+                            {{ item.order ? item.order.orderNumber : item.orderId }}
+                        </router-link>
+                    </template>
+
+                    <template #column-customer.customerNumber="{ item }">
+                        <router-link v-if="customerRoute(item)" :to="customerRoute(item)">
+                            {{ item.customer ? (item.customer.customerNumber || item.customer.email) : item.customerId }}
+                        </router-link>
+                        <span v-else>
+                            {{ item.customer ? (item.customer.customerNumber || item.customer.email) : '' }}
+                        </span>
+                    </template>
+
+                    <template #actions="{ item }">
+                        <sw-context-menu-item @click="openDetail(item)">
+                            {{ $t('nf-post-purchase-answer.list.detail') }}
+                        </sw-context-menu-item>
+                        <sw-context-menu-item
+                            variant="danger"
+                            :disabled="!canDelete"
+                            @click="askDelete(item)"
+                        >
+                            {{ $t('nf-post-purchase-answer.list.delete') }}
+                        </sw-context-menu-item>
+                    </template>
+
+                    <template #pagination>
+                        <sw-pagination
+                            :page="page"
+                            :limit="limit"
+                            :total="total"
+                            :total-visible="7"
+                            @page-change="onPageChange"
+                        />
+                    </template>
+                </sw-data-grid>
+            </mt-card>
+        </sw-card-view>
+
+        <sw-modal
+            v-if="selected"
+            :title="$t('nf-post-purchase-answer.list.detail')"
+            @modal-close="closeDetail"
+        >
+            <dl class="nf-post-purchase-answer__detail">
+                <template v-for="(row, index) in (selected.answers || [])" :key="row.id || index">
+                    <dt>{{ row.question }}</dt>
+                    <dd>{{ row.answer }}</dd>
+                </template>
+            </dl>
+
+            <template #modal-footer>
+                <mt-button variant="secondary" @click="closeDetail">
+                    {{ $t('nf-post-purchase-answer.list.close') }}
+                </mt-button>
+                <mt-button
+                    v-if="canDelete"
+                    variant="critical"
+                    @click="askDelete(selected)"
+                >
+                    {{ $t('nf-post-purchase-answer.list.delete') }}
+                </mt-button>
+            </template>
+        </sw-modal>
+
+        <sw-modal
+            v-if="itemToDelete"
+            :title="$t('nf-post-purchase-answer.list.delete')"
+            variant="small"
+            @modal-close="cancelDelete"
+        >
+            <p>{{ $t('nf-post-purchase-answer.list.deleteConfirm') }}</p>
+
+            <template #modal-footer>
+                <mt-button variant="secondary" :disabled="isDeleting" @click="cancelDelete">
+                    {{ $t('nf-post-purchase-answer.list.close') }}
+                </mt-button>
+                <mt-button variant="critical" :is-loading="isDeleting" @click="confirmDelete">
+                    {{ $t('nf-post-purchase-answer.list.delete') }}
+                </mt-button>
+            </template>
+        </sw-modal>
+    </template>
+</sw-page>
+{% endblock %}

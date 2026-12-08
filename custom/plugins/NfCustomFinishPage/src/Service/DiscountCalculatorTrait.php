@@ -5,31 +5,45 @@ namespace Nf\CustomFinishPage\Service;
 use Shopware\Core\Checkout\Cart\Price\Struct\CalculatedPrice;
 use Shopware\Core\Checkout\Cart\Price\Struct\ListPrice;
 use Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity;
+use Shopware\Core\Framework\Struct\ArrayStruct;
 
 trait DiscountCalculatorTrait
 {
     public function applyDiscount(SalesChannelProductEntity $product, float $discountPercent, \DateTimeInterface $endedAt): void
     {
         $discountFactor = 1 - ($discountPercent / 100);
+        $mainPrice = $product->getCalculatedPrice();
 
-        $newPrice = $this->calculateNewPrice($product->getCalculatedPrice(), $discountFactor);
-        $product->setCalculatedPrice($newPrice);
+        if (!$product->hasExtension(UpsellPriceService::CATALOG_PRICE_EXTENSION)) {
+            $product->addExtension(UpsellPriceService::CATALOG_PRICE_EXTENSION, new ArrayStruct([
+                'unitPrice' => $mainPrice->getUnitPrice(),
+            ]));
+        }
+
+        $extension = $product->getExtension(UpsellPriceService::CATALOG_PRICE_EXTENSION);
+        $regularUnit = $mainPrice->getUnitPrice();
+        if ($extension instanceof ArrayStruct && \is_numeric($extension->get('unitPrice'))) {
+            $regularUnit = (float) $extension->get('unitPrice');
+        }
+
+        $product->setCalculatedPrice($this->calculateNewPrice($mainPrice, $discountFactor, $regularUnit));
 
         $prices = $product->getCalculatedPrices();
         foreach ($prices as $key => $price) {
-            $prices->set($key, $this->calculateNewPrice($price, $discountFactor));
+            $prices->set($key, $this->calculateNewPrice($price, $discountFactor, $price->getUnitPrice()));
         }
 
-        $product->addExtension('upsell_active', new \Shopware\Core\Framework\Struct\ArrayStruct([
+        $product->addExtension('upsell_active', new ArrayStruct([
             'discount' => $discountPercent,
-            'endedAt' => $endedAt
+            'endedAt' => $endedAt,
         ]));
     }
 
-    private function calculateNewPrice(CalculatedPrice $price, float $discountFactor): CalculatedPrice
+    private function calculateNewPrice(CalculatedPrice $price, float $discountFactor, float $regularUnitPrice): CalculatedPrice
     {
-        $originalPrice = $price->getUnitPrice();
-        $newUnitPrice = round($originalPrice * $discountFactor, 2);
+        $newUnitPrice = round($regularUnitPrice * $discountFactor, 2);
+        $existingList = $price->getListPrice();
+        $listPrice = $existingList ?? ListPrice::createFromUnitPrice($newUnitPrice, $regularUnitPrice);
 
         return new CalculatedPrice(
             $newUnitPrice,
@@ -38,7 +52,7 @@ trait DiscountCalculatorTrait
             $price->getTaxRules(),
             $price->getQuantity(),
             null,
-            ListPrice::createFromUnitPrice($newUnitPrice, $originalPrice)
+            $listPrice
         );
     }
 }

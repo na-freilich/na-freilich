@@ -15,6 +15,9 @@ import './elements/order-newsletter';
 import './elements/order-progress';
 import './elements/order-promotion';
 import './elements/order-upselling-timer';
+import './blocks/finish-page/order-survey';
+import './elements/order-survey';
+import './page/sw-cms-list';
 
 Shopware.Module.register('sw-cms-finish-page-extension', {
 

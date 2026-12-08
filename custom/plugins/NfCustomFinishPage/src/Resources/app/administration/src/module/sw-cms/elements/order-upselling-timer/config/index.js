@@ -27,7 +27,7 @@ Shopware.Component.register('sw-cms-el-config-order-upselling-timer', {
 
     methods: {
         createdComponent() {
-            this.initElementConfig('upselling-timer');
+            this.initElementConfig('order-upselling-timer');
 
             this.loadUniqueGroupNames();
         },

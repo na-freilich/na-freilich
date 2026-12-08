@@ -4,23 +4,38 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
     <services>
-        <!-- Subscribers  -->
+        <service id="Nf\CustomFinishPage\Service\ReferralCodeIssuer">
+            <argument type="service" id="promotion.repository"/>
+            <argument type="service" id="promotion_individual_code.repository"/>
+            <argument type="service" id="Shopware\Core\Checkout\Promotion\Util\PromotionCodeService"/>
+            <argument type="service" id="nf_promotion_order_code.repository"/>
+            <argument type="service" id="order.repository"/>
+        </service>
+
+        <service id="Nf\CustomFinishPage\Service\UpsellingTimerIssuer">
+            <argument type="service" id="order.repository"/>
+            <argument type="service" id="sales_channel.product.repository"/>
+            <argument type="service" id="nf_upselling_order_timer.repository"/>
+        </service>
+
         <service id="Nf\CustomFinishPage\Storefront\Subscriber\CheckoutFinishSubscriber">
             <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
             <argument type="service" id="Shopware\Core\Content\Cms\SalesChannel\SalesChannelCmsPageLoader"/>
             <argument type="service" id="newsletter_recipient.repository"/>
-
+            <argument type="service" id="cms_slot.repository"/>
+            <argument type="service" id="Nf\CustomFinishPage\Service\ReferralCodeIssuer"/>
+            <argument type="service" id="Nf\CustomFinishPage\Service\UpsellingTimerIssuer"/>
             <tag name="kernel.event_subscriber"/>
         </service>
 
         <service id="Nf\CustomFinishPage\Storefront\Subscriber\ProductPriceSubscriber">
             <argument type="service" id="Nf\CustomFinishPage\Service\UpsellPriceService"/>
+            <argument type="service" id="Shopware\Core\Checkout\Cart\Price\QuantityPriceCalculator"/>
             <tag name="kernel.event_subscriber"/>
         </service>
 
-        <!-- Definitions  -->
         <service id="Nf\CustomFinishPage\Core\Content\PromotionOrderCode\PromotionOrderCodeDefinition">
-            <tag name="shopware.entity.definition" entity="referral_order_codes" />
+            <tag name="shopware.entity.definition" entity="nf_promotion_order_code" />
         </service>
 
         <service id="Nf\CustomFinishPage\Core\Content\NfUpsellingTimer\NfUpsellingTimerDefinition">
@@ -31,38 +46,62 @@
             <tag name="shopware.entity.definition" entity="nf_upselling_order_timer_product"/>
         </service>
 
-        <!-- Resolvers  -->
         <service id="Nf\CustomFinishPage\Core\Content\Cms\SalesChannel\OrderProgressResolver">
             <argument type="service" id="order.repository"/>
             <tag name="shopware.cms.data_resolver"/>
         </service>
 
         <service id="Nf\CustomFinishPage\Core\Content\Cms\SalesChannel\OrderPromotionResolver">
-            <argument type="service" id="promotion.repository"/>
-            <argument type="service" id="promotion_individual_code.repository"/>
-            <argument type="service" id="Shopware\Core\Checkout\Promotion\Util\PromotionCodeService"/>
-            <argument type="service" id="nf_promotion_order_code.repository"/>
+            <argument type="service" id="Nf\CustomFinishPage\Service\ReferralCodeIssuer"/>
             <tag name="shopware.cms.data_resolver"/>
         </service>
 
         <service id="Nf\CustomFinishPage\Core\Content\Cms\SalesChannel\OrderUpsellingTimerResolver">
-            <argument type="service" id="order.repository"/>
             <argument type="service" id="sales_channel.product.repository"/>
             <argument type="service" id="nf_upselling_order_timer.repository"/>
             <tag name="shopware.cms.data_resolver"/>
         </service>
 
-        <!-- CartProcessors  -->
         <service id="Nf\CustomFinishPage\Core\Checkout\Cart\NfUpsellCartProcessor">
             <argument type="service" id="Shopware\Core\Checkout\Cart\Price\QuantityPriceCalculator"/>
             <argument type="service" id="Nf\CustomFinishPage\Service\UpsellPriceService"/>
-            <tag name="shopware.cart.processor" priority="4500"/>
+            <tag name="shopware.cart.processor" priority="4950"/>
         </service>
 
-        <!-- Services  -->
         <service id="Nf\CustomFinishPage\Service\UpsellPriceService">
             <argument type="service" id="nf_upselling_order_timer.repository"/>
         </service>
 
+        <service id="Nf\CustomFinishPage\Core\Content\PostPurchaseAnswer\PostPurchaseAnswerDefinition">
+            <tag name="shopware.entity.definition" entity="nf_post_purchase_answer"/>
+        </service>
+
+        <service id="Nf\CustomFinishPage\Core\Content\Cms\SalesChannel\OrderSurveyResolver">
+            <argument type="service" id="nf_post_purchase_answer.repository"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <service id="Nf\CustomFinishPage\Service\PostPurchaseSurveySubmitter">
+            <argument type="service" id="order.repository"/>
+            <argument type="service" id="nf_post_purchase_answer.repository"/>
+        </service>
+
+        <service id="Nf\CustomFinishPage\Storefront\Controller\PostPurchaseSurveyController" public="true">
+            <argument type="service" id="Nf\CustomFinishPage\Service\PostPurchaseSurveySubmitter"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
+        <service id="Nf\CustomFinishPage\ScheduledTask\ExpiredUpsellTimerCleanupTask">
+            <tag name="shopware.scheduled.task"/>
+        </service>
+
+        <service id="Nf\CustomFinishPage\ScheduledTask\ExpiredUpsellTimerCleanupTaskHandler">
+            <argument type="service" id="scheduled_task.repository"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="nf_upselling_order_timer.repository"/>
+            <tag name="messenger.message_handler" handles="Nf\CustomFinishPage\ScheduledTask\ExpiredUpsellTimerCleanupTask"/>
+        </service>
     </services>
 </container>

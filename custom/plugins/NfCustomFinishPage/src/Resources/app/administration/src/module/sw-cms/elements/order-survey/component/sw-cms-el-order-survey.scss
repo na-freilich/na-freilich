@@ -1,0 +1,25 @@
+.sw-cms-el-order-survey {
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 4px;
+
+    &__description {
+        color: #52667a;
+        font-size: 12px;
+    }
+
+    &__questions {
+        padding-left: 16px;
+        margin: 8px 0;
+        font-size: 12px;
+    }
+
+    &__button {
+        display: inline-block;
+        background: #189eff;
+        color: #fff;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+    }
+}

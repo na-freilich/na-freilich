@@ -2,25 +2,20 @@
 
 namespace Nf\CustomFinishPage\Core\Content\Cms\SalesChannel;
 
+use Nf\CustomFinishPage\Service\ReferralCodeIssuer;
 use Shopware\Core\Content\Cms\Aggregate\CmsSlot\CmsSlotEntity;
+use Shopware\Core\Content\Cms\DataResolver\CriteriaCollection;
+use Shopware\Core\Content\Cms\DataResolver\Element\AbstractCmsElementResolver;
 use Shopware\Core\Content\Cms\DataResolver\Element\ElementDataCollection;
 use Shopware\Core\Content\Cms\DataResolver\ResolverContext\ResolverContext;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\Struct\ArrayStruct;
-use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
-use Shopware\Core\Checkout\Promotion\PromotionEntity;
-use Shopware\Core\Checkout\Promotion\Util\PromotionCodeService;
-use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\Uuid\Uuid;
 
-readonly class OrderPromotionResolver
+class OrderPromotionResolver extends AbstractCmsElementResolver
 {
     public function __construct(
-        private EntityRepository $promotionRepository,
-        private EntityRepository $individualCodeRepository,
-        private PromotionCodeService $codeService,
-        private EntityRepository $promotionOrderCodeRepository)
-    {
+        private readonly ReferralCodeIssuer $referralCodeIssuer,
+    ) {
     }
 
     public function getType(): string
@@ -28,105 +23,41 @@ readonly class OrderPromotionResolver
         return 'order-promotion';
     }
 
-    public function collect(CmsSlotEntity $slot, ResolverContext $resolverContext): ?ElementDataCollection
+    public function collect(CmsSlotEntity $slot, ResolverContext $resolverContext): ?CriteriaCollection
     {
         return null;
     }
 
     public function enrich(CmsSlotEntity $slot, ResolverContext $resolverContext, ElementDataCollection $result): void
     {
-        $request = $resolverContext->getRequest();
-        $context = $resolverContext->getSalesChannelContext()->getContext();
+        $orderId = $this->resolveOrderId($resolverContext);
+        if ($orderId === null || !Uuid::isValid($orderId)) {
+            return;
+        }
 
+        $existingCodes = $this->referralCodeIssuer->findForOrder(
+            $orderId,
+            $resolverContext->getSalesChannelContext()->getContext()
+        );
+        if ($existingCodes === null) {
+            return;
+        }
+
+        $slot->setData(new ArrayStruct($existingCodes));
+    }
+
+    private function resolveOrderId(ResolverContext $resolverContext): ?string
+    {
+        $request = $resolverContext->getRequest();
         $orderId = $request->get('orderId')
             ?? $request->attributes->get('orderId')
             ?? $request->query->get('orderId');
 
-        $customerId = $resolverContext->getSalesChannelContext()->getCustomerId();
-
-        if (!$orderId or !$customerId)
-            return;
-
-        $existingCodes = $this->getExistingCodes($orderId, $context);
-        if ($existingCodes) {
-            $friendCode = $existingCodes['friendCode'];
-            $ownerCode  = $existingCodes['ownerCode'];
-        }
-        else{
-            $friendPromo = $this->getPromotionByTechnicalTag('friend_promo', $context);
-            $ownerPromo = $this->getPromotionByTechnicalTag('owner_promo', $context);
-
-            if (!$friendPromo || !$ownerPromo) {
-                return;
-            }
-
-            $friendCode =  $this->generateCode($friendPromo, $context);
-            $ownerCode = $this->generateCode($ownerPromo, $context);
-
-            $this->promotionOrderCodeRepository->create([
-                [
-                    'orderId' => $orderId,
-                    'customerId' => $customerId,
-                    'friendCode' => $friendCode,
-                    'ownerCode' => $ownerCode,
-                ]
-            ], $context);
+        if (!\is_string($orderId) || $orderId === '') {
+            $params = $request->attributes->get('_route_params');
+            $orderId = \is_array($params) ? ($params['orderId'] ?? null) : null;
         }
 
-        $slot->setData(new ArrayStruct([
-            'referralCodeFriend' => $friendCode,
-            'referralCodeOwner' => $ownerCode
-        ]));
+        return \is_string($orderId) && $orderId !== '' ? $orderId : null;
     }
-
-    private function getExistingCodes(string $orderId, Context $context): ?array
-    {
-        $criteria = new Criteria();
-        $criteria->addFilter(new EqualsFilter('orderId', $orderId));
-        $criteria->setLimit(1);
-
-        $result = $this->promotionOrderCodeRepository->search($criteria, $context)->first();
-
-        if (!$result) {
-            return null;
-        }
-
-        return [
-            'friendCode' => $result->get('friendCode'),
-            'ownerCode' => $result->get('ownerCode'),
-        ];
-    }
-    private function generateCode(PromotionEntity $promotion, Context $context): string
-    {
-
-        $pattern = $promotion->getIndividualCodePattern();
-
-        try {
-            $codes = $this->codeService->generateIndividualCodes($pattern, 1);
-            $newCode = $codes[0];
-
-            $this->individualCodeRepository->create([
-                [
-                    'promotionId' => $promotion->getId(),
-                    'code' => $newCode,
-                ]
-            ], $context);
-
-            return $newCode;
-
-        } catch (\Exception $e) {
-            return 'GENERATION-FAILED';
-        }
-    }
-    private function getPromotionByTechnicalTag(string $tag, Context $context): ?PromotionEntity
-    {
-        $criteria = new Criteria();
-        $criteria->addFilter(new EqualsFilter('customFields.referral_type', $tag));
-        $criteria->setLimit(1);
-
-        return $this->promotionRepository
-            ->search($criteria, $context)
-            ->first();
-    }
-
 }

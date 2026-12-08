@@ -1,0 +1,22 @@
+{
+  "nf-post-purchase-answer": {
+    "general": {
+      "title": "Post purchase answers",
+      "description": "Answers from the thank-you page survey",
+      "menu": "Post purchase answers"
+    },
+    "list": {
+      "createdAt": "Date",
+      "orderNumber": "Order",
+      "customer": "Customer",
+      "empty": "No answers yet",
+      "detail": "Answers",
+      "close": "Close",
+      "delete": "Delete",
+      "loadError": "Answers could not be loaded.",
+      "deleteConfirm": "Delete this answer?",
+      "deleteSuccess": "The answer was deleted.",
+      "deleteError": "The answer could not be deleted."
+    }
+  }
+}

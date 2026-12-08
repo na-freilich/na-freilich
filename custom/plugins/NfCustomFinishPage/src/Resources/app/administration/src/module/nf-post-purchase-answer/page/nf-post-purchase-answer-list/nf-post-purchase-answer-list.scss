@@ -1,0 +1,27 @@
+.nf-post-purchase-answer {
+    &__empty {
+        position: relative;
+    }
+
+    &__detail {
+        dt {
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        dd {
+            margin-left: 0;
+            white-space: pre-wrap;
+        }
+    }
+
+    &__open {
+        color: var(--color-interactive-primary-default, #189eff);
+        text-decoration: none;
+        font-weight: 600;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

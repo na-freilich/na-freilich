@@ -77,7 +77,7 @@
                                                        required>
 
                                                 <label class="custom-control-label small" for="{{ formPrefix }}-agb">
-                                                    {{ config.checkboxLabel.value|trans|raw }}
+                                                    {{ config.checkboxLabel.value|trans|sw_sanitize }}
                                                 </label>
                                                 <div id="{{ formPrefix }}-agb-feedback"
                                                      class="form-field-feedback"></div>
@@ -89,7 +89,7 @@
 
                                     <p class="form-text text-muted small mt-2 mb-0">
                                         {% if config.inputFooter.value %}
-                                            {{ config.inputFooter.value|trans|raw }}
+                                            {{ config.inputFooter.value|trans|sw_sanitize }}
                                         {% endif %}
                                     </p>
                                 </div>

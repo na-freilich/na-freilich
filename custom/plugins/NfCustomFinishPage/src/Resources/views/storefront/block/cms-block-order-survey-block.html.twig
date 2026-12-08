@@ -1,0 +1,10 @@
+{% block cms_block_order_survey %}
+    <div class="cms-block-order-survey">
+        {% set element = block.slots.getSlot('surveyContent') %}
+        {% if element %}
+            {% sw_include "@Storefront/storefront/element/cms-element-" ~ element.type ~ ".html.twig" with {
+                element: element
+            } %}
+        {% endif %}
+    </div>
+{% endblock %}

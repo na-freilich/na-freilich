@@ -3,11 +3,13 @@
   "entryPoints": {
     "nf-custom-finish-page": {
       "css": [
-        "/bundles/nfcustomfinishpage/administration/assets/nf-custom-finish-page-Bmck2Wpn.css"
+        "/bundles/nfcustomfinishpage/administration/assets/nf-custom-finish-page-Z1K0IX_I.css"
       ],
-      "dynamic": [],
+      "dynamic": [
+        "/bundles/nfcustomfinishpage/administration/assets/index-C97So-ce.js"
+      ],
       "js": [
-        "/bundles/nfcustomfinishpage/administration/assets/nf-custom-finish-page-B-sItnmz.js"
+        "/bundles/nfcustomfinishpage/administration/assets/nf-custom-finish-page-DACOfek1.js"
       ],
       "legacy": false,
       "preload": []
