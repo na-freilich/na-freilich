@@ -1,3 +1,6 @@
+# 1.0.2
+- Fatal error on Shopware 6.7: MailRecipientStruct lives under EventData
+
 # 1.0.1
 - The mail preview can resolve the productReviewLinks variable
 - The mail template uses productReviewLinks|default([])

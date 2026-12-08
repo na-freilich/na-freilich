@@ -1,3 +1,6 @@
+# 1.0.2
+- Fatal Error auf Shopware 6.7: MailRecipientStruct kommt aus EventData
+
 # 1.0.1
 - Die Mailvorschau findet die Variable productReviewLinks
 - Die Mailvorlage nutzt productReviewLinks|default([])
