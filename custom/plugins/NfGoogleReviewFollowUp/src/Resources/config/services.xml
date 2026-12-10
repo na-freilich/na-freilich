@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <service id="Nf\GoogleReviewFollowUp\Core\Content\GoogleReviewFollowUp\GoogleReviewFollowUpDefinition">
+            <tag name="shopware.entity.definition"/>
+        </service>
+
+        <service id="Nf\GoogleReviewFollowUp\Service\CheckoutConsentReader">
+            <argument type="service" id="request_stack"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+
+        <service id="Nf\GoogleReviewFollowUp\Service\FollowUpScheduleService">
+            <argument type="service" id="nf_google_review_follow_up.repository"/>
+            <argument type="service" id="order_delivery.repository"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Psr\Clock\ClockInterface"/>
+            <argument type="service" id="logger"/>
+        </service>
+
+        <service id="Nf\GoogleReviewFollowUp\Service\OrderReviewConsentService">
+            <argument type="service" id="Nf\GoogleReviewFollowUp\Service\CheckoutConsentReader"/>
+            <argument type="service" id="Nf\GoogleReviewFollowUp\Service\FollowUpScheduleService"/>
+            <argument type="service" id="order.repository"/>
+            <argument type="service" id="logger"/>
+        </service>
+
+        <service id="Nf\GoogleReviewFollowUp\Subscriber\OrderSubscriber">
+            <argument type="service" id="Nf\GoogleReviewFollowUp\Service\OrderReviewConsentService"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="Nf\GoogleReviewFollowUp\Subscriber\DeliveryStateSubscriber">
+            <argument type="service" id="Nf\GoogleReviewFollowUp\Service\FollowUpScheduleService"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="Nf\GoogleReviewFollowUp\Core\Flow\Dispatching\Storer\GoogleReviewUrlStorer">
+            <tag name="flow.storer"/>
+        </service>
+
+        <service id="Nf\GoogleReviewFollowUp\ScheduledTask\GoogleReviewFollowUpTask">
+            <tag name="shopware.scheduled.task"/>
+        </service>
+
+        <service id="Nf\GoogleReviewFollowUp\ScheduledTask\GoogleReviewFollowUpTaskHandler">
+            <argument type="service" id="scheduled_task.repository"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="nf_google_review_follow_up.repository"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="event_dispatcher"/>
+            <tag name="messenger.message_handler" handles="Nf\GoogleReviewFollowUp\ScheduledTask\GoogleReviewFollowUpTask"/>
+        </service>
+    </services>
+</container>

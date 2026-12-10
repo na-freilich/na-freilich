@@ -1,0 +1,8 @@
+{
+    "sw-flow": {
+        "triggers": {
+            "nfGoogleReviewFollowUp": "Google-Bewertungsnachfassen",
+            "reviewDue": "Bewertung fällig"
+        }
+    }
+}

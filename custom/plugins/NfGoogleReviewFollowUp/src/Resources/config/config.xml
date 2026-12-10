@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <title>Google review follow-up</title>
+        <title lang="de-DE">Google-Bewertungsmail</title>
+
+        <input-field type="bool">
+            <name>active</name>
+            <label>Send review mails</label>
+            <label lang="de-DE">Bewertungsmails versenden</label>
+            <helpText>When disabled, due follow-ups stay in the queue. Due rows dispatch the flow trigger "Google review follow-up / Review due".</helpText>
+            <helpText lang="de-DE">Wenn deaktiviert, bleiben fällige Nachfassen in der Warteschlange. Fällige Einträge lösen den Flow-Trigger „Google-Bewertungsnachfassen / Bewertung fällig“ aus.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>delayDays</name>
+            <label>Days after the shipping status</label>
+            <label lang="de-DE">Tage nach dem Versandstatus</label>
+            <helpText>The Flow is triggered this many days after the delivery reaches the selected status.</helpText>
+            <helpText lang="de-DE">Der Flow wird so viele Tage nach Erreichen des gewählten Versandstatus ausgelöst.</helpText>
+            <defaultValue>7</defaultValue>
+            <min>0</min>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>deliveryState</name>
+            <label>Shipping status</label>
+            <label lang="de-DE">Versandstatus</label>
+            <helpText>The waiting time starts the first time the delivery enters this status.</helpText>
+            <helpText lang="de-DE">Die Wartezeit startet, wenn die Lieferung diesen Status zum ersten Mal erreicht.</helpText>
+            <defaultValue>shipped</defaultValue>
+            <options>
+                <option>
+                    <id>open</id>
+                    <name>Open</name>
+                    <name lang="de-DE">Offen</name>
+                </option>
+                <option>
+                    <id>shipped_partially</id>
+                    <name>Partially shipped</name>
+                    <name lang="de-DE">Teilweise versendet</name>
+                </option>
+                <option>
+                    <id>shipped</id>
+                    <name>Shipped</name>
+                    <name lang="de-DE">Versendet</name>
+                </option>
+                <option>
+                    <id>returned_partially</id>
+                    <name>Partially returned</name>
+                    <name lang="de-DE">Teilweise retourniert</name>
+                </option>
+                <option>
+                    <id>returned</id>
+                    <name>Returned</name>
+                    <name lang="de-DE">Retourniert</name>
+                </option>
+                <option>
+                    <id>cancelled</id>
+                    <name>Cancelled</name>
+                    <name lang="de-DE">Abgebrochen</name>
+                </option>
+            </options>
+        </input-field>
+
+        <input-field type="text">
+            <name>googleReviewUrl</name>
+            <label>Google review URL</label>
+            <label lang="de-DE">Google-Bewertungslink</label>
+            <helpText>Public Google review link inserted into the follow-up mail.</helpText>
+            <helpText lang="de-DE">Öffentlicher Google-Bewertungslink, der in die Nachfass-Mail eingesetzt wird.</helpText>
+            <placeholder>https://g.page/r/...</placeholder>
+            <placeholder lang="de-DE">https://g.page/r/...</placeholder>
+        </input-field>
+    </card>
+</config>

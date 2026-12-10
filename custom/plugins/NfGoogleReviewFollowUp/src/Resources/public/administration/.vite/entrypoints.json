@@ -1,0 +1,23 @@
+{
+  "base": "/bundles/nfgooglereviewfollowup/administration/",
+  "entryPoints": {
+    "nf-google-review-follow-up": {
+      "css": [],
+      "dynamic": [],
+      "js": [
+        "/bundles/nfgooglereviewfollowup/administration/assets/nf-google-review-follow-up-B8Dge4YL.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

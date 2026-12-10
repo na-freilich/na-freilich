@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<custom-fields xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="../../../../../../vendor/shopware/core/System/CustomField/Schema/custom-fields-1.0.xsd">
+    <custom-field-set>
+        <name>nf_google_review_follow_up</name>
+        <label lang="en-GB">Google review follow-up</label>
+        <label lang="de-DE">Google-Bewertungsmail</label>
+        <related-entities>
+            <order/>
+        </related-entities>
+        <fields>
+            <bool name="custom_tos_accepted">
+                <position>1</position>
+                <label lang="en-GB">Terms accepted</label>
+                <label lang="de-DE">AGB akzeptiert</label>
+                <help-text lang="en-GB">Customer accepted the terms and conditions on the order confirmation page.</help-text>
+                <help-text lang="de-DE">Kunde hat die AGB auf der Bestellabschluss-Seite akzeptiert.</help-text>
+            </bool>
+            <bool name="custom_newsletter_subscribed">
+                <position>2</position>
+                <label lang="en-GB">Newsletter selected</label>
+                <label lang="de-DE">Newsletter ausgewählt</label>
+                <help-text lang="en-GB">Customer selected the optional newsletter checkbox on the order confirmation page.</help-text>
+                <help-text lang="de-DE">Kunde hat die optionale Newsletter-Checkbox auf der Bestellabschluss-Seite ausgewählt.</help-text>
+            </bool>
+            <bool name="custom_review_eligible">
+                <position>3</position>
+                <label lang="en-GB">Eligible for product review</label>
+                <label lang="de-DE">Für Produktbewertung berechtigt</label>
+                <help-text lang="en-GB">True when the terms were accepted. The newsletter choice is stored separately.</help-text>
+                <help-text lang="de-DE">Wahr, wenn die AGB akzeptiert wurden. Die Newsletter-Auswahl wird getrennt gespeichert.</help-text>
+            </bool>
+            <bool name="custom_product_review_sent">
+                <position>4</position>
+                <label lang="en-GB">Product review mail sent</label>
+                <label lang="de-DE">Produktbewertungsmail gesendet</label>
+                <help-text lang="en-GB">Set when the Google review follow-up mail was sent.</help-text>
+                <help-text lang="de-DE">Gesetzt, wenn die Google-Bewertungsmail versendet wurde.</help-text>
+            </bool>
+        </fields>
+    </custom-field-set>
+</custom-fields>
