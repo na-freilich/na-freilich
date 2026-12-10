@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title>Price on request</title>
+        <title lang="de-DE">Preis auf Anfrage</title>
+
+        <input-field type="bool">
+            <name>zeroPriceIsOnRequest</name>
+            <label>Treat a unit price of 0 as price on request</label>
+            <label lang="de-DE">Preis 0 als Preis auf Anfrage behandeln</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="textarea">
+            <name>recipients</name>
+            <label>Shop notification recipients</label>
+            <label lang="de-DE">Empfänger der Shop-Benachrichtigung</label>
+            <helpText>Comma-separated email addresses. Empty uses the shop email from basic information.</helpText>
+            <helpText lang="de-DE">E-Mail-Adressen, kommagetrennt. Leer = Shop-E-Mail aus den Grundeinstellungen.</helpText>
+        </input-field>
+
+        <input-field type="textarea">
+            <name>bccRecipients</name>
+            <label>BCC recipients</label>
+            <label lang="de-DE">BCC-Empfänger</label>
+            <helpText>Optional, comma-separated.</helpText>
+            <helpText lang="de-DE">Optional, kommagetrennt.</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>sendCustomerConfirmation</name>
+            <label>Send confirmation email to the customer</label>
+            <label lang="de-DE">Bestätigungsmail an den Kunden senden</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+    </card>
+</config>

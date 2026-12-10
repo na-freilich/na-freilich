@@ -1,0 +1,13 @@
+{% sw_extends '@Storefront/storefront/layout/header/search-suggest.html.twig' %}
+
+{% block layout_search_suggest_result_price %}
+    {% if is_price_on_request(product) %}
+        <div class="col-auto search-suggest-product-price">
+            <span class="search-suggest-product-price">
+                {{ 'nfPriceOnRequest.label'|trans|sw_sanitize }}
+            </span>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

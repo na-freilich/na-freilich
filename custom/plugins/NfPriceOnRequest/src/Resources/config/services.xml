@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services https://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <defaults autowire="true" autoconfigure="true" public="false"/>
+
+        <service id="Nf\PriceOnRequest\Service\PriceOnRequestDetector"/>
+
+        <service id="Nf\PriceOnRequest\Service\InquiryMailSender">
+            <argument type="service" id="Shopware\Core\Content\Mail\Service\MailService"/>
+            <argument type="service" id="mail_template.repository"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+
+        <service id="Nf\PriceOnRequest\Twig\PriceOnRequestTwigExtension"/>
+
+        <service id="Nf\PriceOnRequest\Controller\PriceOnRequestFormController" public="true">
+            <argument type="service" id="sales_channel.product.repository"/>
+            <argument type="service" id="Nf\PriceOnRequest\Service\PriceOnRequestDetector"/>
+            <argument type="service" id="Nf\PriceOnRequest\Service\InquiryMailSender"/>
+            <argument type="service" id="Shopware\Core\Framework\Validation\DataValidator"/>
+            <argument type="service" id="logger"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+            <tag name="controller.service_arguments"/>
+        </service>
+
+        <service id="Nf\PriceOnRequest\Cart\PriceOnRequestCartProcessor" autoconfigure="false">
+            <argument type="service" id="Nf\PriceOnRequest\Service\PriceOnRequestDetector"/>
+            <tag name="shopware.cart.processor" priority="4950"/>
+        </service>
+    </services>
+</container>

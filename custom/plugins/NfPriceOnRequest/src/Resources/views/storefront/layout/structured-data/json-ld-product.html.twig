@@ -1,0 +1,19 @@
+{% sw_extends '@Storefront/storefront/layout/structured-data/json-ld-product.html.twig' %}
+
+{% block page_product_detail_json_ld %}
+    {% if is_price_on_request(page.product) %}
+        {% set productUrl = seoUrl('frontend.detail.page', { productId: page.product.id }) %}
+        {% set productData = {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            '@id': productUrl ~ '#product',
+            name: page.product.translated.name,
+            sku: page.product.productNumber,
+            productID: page.product.id,
+            url: productUrl
+        } %}
+        <script type="application/ld+json">{{ productData|json_encode|raw }}</script>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{
+    "nfPriceOnRequest": {
+        "label": "Preis auf Anfrage",
+        "formTitle": "Preis anfragen",
+        "firstName": "Vorname",
+        "lastName": "Nachname",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "company": "Firma",
+        "comment": "Nachricht",
+        "privacy": "Ich habe die Datenschutzerklärung gelesen und akzeptiere sie.",
+        "submit": "Anfrage senden",
+        "success": "Ihre Preisanfrage wurde gesendet.",
+        "error": "Die Preisanfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+        "validationError": "Bitte prüfen Sie Ihre Angaben.",
+        "honeypot": "Bitte leer lassen",
+        "button": "Preis anfragen",
+        "product": "Produkt"
+    },
+    "error": {
+        "price-on-request": "„%name%“ ist nur auf Anfrage erhältlich und wurde aus dem Warenkorb entfernt."
+    }
+}

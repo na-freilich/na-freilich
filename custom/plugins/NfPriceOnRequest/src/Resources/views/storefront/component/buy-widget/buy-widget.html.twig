@@ -1,0 +1,58 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget.html.twig' %}
+
+{% block buy_widget_data_rich_snippet_price_range %}
+    {% if not is_price_on_request(product) %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block buy_widget_data_rich_snippet_price_currency %}
+    {% if not is_price_on_request(product) %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block buy_widget_price %}
+    {% if is_price_on_request(product) %}
+        <div class="product-detail-price-container">
+            <p class="product-detail-price nf-price-on-request-label">
+                {{ 'nfPriceOnRequest.label'|trans|sw_sanitize }}
+            </p>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block buy_widget_tax %}
+    {% if not is_price_on_request(product) %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block buy_widget_price_unit %}
+    {% if not is_price_on_request(product) %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block buy_widget_buy_form %}
+    {% if is_price_on_request(product) %}
+        {% set nfPriceOnRequestModalId = 'nf-price-on-request-modal-' ~ product.id %}
+        <div class="product-detail-form-container nf-price-on-request-cta">
+            <div class="d-grid">
+                <button type="button"
+                        class="btn btn-buy"
+                        data-bs-toggle="modal"
+                        data-bs-target="#{{ nfPriceOnRequestModalId }}">
+                    {{ 'nfPriceOnRequest.button'|trans|sw_sanitize }}
+                </button>
+            </div>
+        </div>
+        {% sw_include '@NfPriceOnRequest/storefront/component/price-on-request/form.html.twig' with {
+            nfPriceOnRequestModalId: nfPriceOnRequestModalId
+        } %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

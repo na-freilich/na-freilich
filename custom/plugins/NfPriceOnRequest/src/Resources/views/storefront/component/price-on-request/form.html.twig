@@ -1,0 +1,169 @@
+{% block nf_price_on_request_form %}
+    {% set customer = context.customer %}
+    {% set submitted = app.request.session.get('nfPriceOnRequest.form') %}
+    {% set openModal = submitted is iterable and submitted.productId is defined and submitted.productId == product.id %}
+    {% if not openModal %}
+        {% set submitted = {
+            firstName: customer.firstName ?? '',
+            lastName: customer.lastName ?? '',
+            email: customer.email ?? '',
+            phone: customer.defaultBillingAddress.phoneNumber ?? '',
+            company: customer.company ?? customer.defaultBillingAddress.company ?? '',
+            comment: ''
+        } %}
+    {% endif %}
+    {% set nfPriceOnRequestModalId = nfPriceOnRequestModalId|default('nf-price-on-request-modal-' ~ product.id) %}
+
+    <div class="modal fade nf-price-on-request-modal"
+         id="{{ nfPriceOnRequestModalId }}"
+         tabindex="-1"
+         aria-labelledby="{{ nfPriceOnRequestModalId }}-title"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="{{ nfPriceOnRequestModalId }}-title">
+                        {{ 'nfPriceOnRequest.formTitle'|trans|sw_sanitize }}
+                    </h2>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="{{ 'global.default.close'|trans|striptags }}">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ path('frontend.nf.price-on-request.send') }}"
+                          method="post"
+                          class="nf-price-on-request-form js-label-floating-prevent">
+                        <input type="hidden" name="productId" value="{{ product.id }}">
+                        <input type="hidden" name="productNumber" value="{{ product.productNumber }}">
+                        <input type="hidden" name="productName" value="{{ product.translated.name }}">
+
+                        <div class="mb-3 nf-price-on-request-field">
+                            <div class="nf-price-on-request-field-label text-muted small">
+                                {{ 'nfPriceOnRequest.product'|trans|sw_sanitize }}
+                            </div>
+                            <div class="nf-price-on-request-field-value">
+                                {{ product.translated.name }} ({{ product.productNumber }})
+                            </div>
+                        </div>
+
+                        <div class="d-none" aria-hidden="true">
+                            <label for="nfHp-{{ product.id }}">{{ 'nfPriceOnRequest.honeypot'|trans|sw_sanitize }}</label>
+                            <input type="text" name="nfHp" id="nfHp-{{ product.id }}" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="nf-price-on-request-field">
+                                    <label class="nf-price-on-request-field-label text-muted small" for="nfFirstName-{{ product.id }}">
+                                        {{ 'nfPriceOnRequest.firstName'|trans|sw_sanitize }} *
+                                    </label>
+                                    <input type="text"
+                                           class="form-control"
+                                           id="nfFirstName-{{ product.id }}"
+                                           name="firstName"
+                                           required
+                                           autocomplete="given-name"
+                                           value="{{ submitted.firstName ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="nf-price-on-request-field">
+                                    <label class="nf-price-on-request-field-label text-muted small" for="nfLastName-{{ product.id }}">
+                                        {{ 'nfPriceOnRequest.lastName'|trans|sw_sanitize }} *
+                                    </label>
+                                    <input type="text"
+                                           class="form-control"
+                                           id="nfLastName-{{ product.id }}"
+                                           name="lastName"
+                                           required
+                                           autocomplete="family-name"
+                                           value="{{ submitted.lastName ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="nf-price-on-request-field">
+                                    <label class="nf-price-on-request-field-label text-muted small" for="nfEmail-{{ product.id }}">
+                                        {{ 'nfPriceOnRequest.email'|trans|sw_sanitize }} *
+                                    </label>
+                                    <input type="email"
+                                           class="form-control"
+                                           id="nfEmail-{{ product.id }}"
+                                           name="email"
+                                           required
+                                           autocomplete="email"
+                                           value="{{ submitted.email ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="nf-price-on-request-field">
+                                    <label class="nf-price-on-request-field-label text-muted small" for="nfPhone-{{ product.id }}">
+                                        {{ 'nfPriceOnRequest.phone'|trans|sw_sanitize }}
+                                    </label>
+                                    <input type="tel"
+                                           class="form-control"
+                                           id="nfPhone-{{ product.id }}"
+                                           name="phone"
+                                           autocomplete="tel"
+                                           value="{{ submitted.phone ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="nf-price-on-request-field">
+                                    <label class="nf-price-on-request-field-label text-muted small" for="nfCompany-{{ product.id }}">
+                                        {{ 'nfPriceOnRequest.company'|trans|sw_sanitize }}
+                                    </label>
+                                    <input type="text"
+                                           class="form-control"
+                                           id="nfCompany-{{ product.id }}"
+                                           name="company"
+                                           autocomplete="organization"
+                                           value="{{ submitted.company ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="nf-price-on-request-field">
+                                    <label class="nf-price-on-request-field-label text-muted small" for="nfComment-{{ product.id }}">
+                                        {{ 'nfPriceOnRequest.comment'|trans|sw_sanitize }}
+                                    </label>
+                                    <textarea class="form-control"
+                                              id="nfComment-{{ product.id }}"
+                                              name="comment"
+                                              rows="4">{{ submitted.comment ?? '' }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-check my-3">
+                            <input type="checkbox" class="form-check-input" id="nfPrivacy-{{ product.id }}" name="privacy" value="1" required>
+                            <label class="form-check-label" for="nfPrivacy-{{ product.id }}">
+                                {{ 'nfPriceOnRequest.privacy'|trans|sw_sanitize }}
+                            </label>
+                        </div>
+
+                        {% sw_include '@Storefront/storefront/component/captcha/base.html.twig' %}
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                {{ 'nfPriceOnRequest.submit'|trans|sw_sanitize }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if openModal %}
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var el = document.getElementById({{ nfPriceOnRequestModalId|json_encode|raw }});
+                if (!el || typeof bootstrap === 'undefined' || !bootstrap.Modal) {
+                    return;
+                }
+                bootstrap.Modal.getOrCreateInstance(el).show();
+            });
+        </script>
+    {% endif %}
+{% endblock %}

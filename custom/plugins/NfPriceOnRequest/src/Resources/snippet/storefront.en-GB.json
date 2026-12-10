@@ -1,0 +1,23 @@
+{
+    "nfPriceOnRequest": {
+        "label": "Price on request",
+        "formTitle": "Request a price",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "phone": "Phone",
+        "company": "Company",
+        "comment": "Message",
+        "privacy": "I have read and accept the privacy policy.",
+        "submit": "Send inquiry",
+        "success": "Your price inquiry has been sent.",
+        "error": "The price inquiry could not be sent. Please try again later.",
+        "validationError": "Please check your input.",
+        "honeypot": "Leave this field empty",
+        "button": "Request price",
+        "product": "Product"
+    },
+    "error": {
+        "price-on-request": "\"%name%\" is only available on request and was removed from the shopping cart."
+    }
+}

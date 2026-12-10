@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/component/product/card/action.html.twig' %}
+
+{% block component_product_box_action_inner %}
+    {% if is_price_on_request(product) %}
+        <div class="product-action">
+            <div class="d-grid">
+                <a href="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}"
+                   class="btn btn-light btn-detail">
+                    {{ 'listing.boxProductDetails'|trans|sw_sanitize }}
+                </a>
+            </div>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

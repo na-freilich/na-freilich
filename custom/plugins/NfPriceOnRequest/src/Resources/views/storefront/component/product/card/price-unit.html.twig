@@ -1,0 +1,15 @@
+{% sw_extends '@Storefront/storefront/component/product/card/price-unit.html.twig' %}
+
+{% block component_product_box_price_info %}
+    {% if is_price_on_request(product) %}
+        <div class="product-price-info">
+            <div class="product-price-wrapper">
+                <span class="product-price nf-price-on-request-label">
+                    {{ 'nfPriceOnRequest.label'|trans|sw_sanitize }}
+                </span>
+            </div>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{
+    "name": "nf/price-on-request",
+    "description": "Hide product prices and the add-to-cart button; customers can request a quote by email.",
+    "version": "1.0.0",
+    "type": "shopware-platform-plugin",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "na freilich GmbH",
+            "homepage": "https://www.na-freilich.de/"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.7.3 <6.8.0",
+        "shopware/storefront": "~6.7.3 <6.8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nf\\PriceOnRequest\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nf\\PriceOnRequest\\Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "extra": {
+        "shopware-plugin-class": "Nf\\PriceOnRequest\\NfPriceOnRequest",
+        "label": {
+            "de-DE": "Preis auf Anfrage",
+            "en-GB": "Price on request"
+        },
+        "description": {
+            "de-DE": "Ersetzt Preis und Warenkorb-Button durch eine Preisanfrage per E-Mail.",
+            "en-GB": "Replaces the price and add-to-cart button with an email price inquiry."
+        }
+    }
+}
