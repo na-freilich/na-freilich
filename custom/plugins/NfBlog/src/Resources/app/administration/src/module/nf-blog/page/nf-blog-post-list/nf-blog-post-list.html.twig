@@ -1,0 +1,127 @@
+{% block nf_blog_post_list %}
+<sw-page class="nf-blog-post-list">
+
+    {% block nf_blog_post_list_search_bar %}
+    <template #search-bar>
+        <sw-search-bar
+            initial-search-type="nf_blog_post"
+            :placeholder="$tc('nf-blog.post.list.placeholderSearchBar')"
+            :initial-search="term"
+            @search="onSearch"
+        />
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_post_list_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>
+            {{ $tc('nf-blog.post.list.textHeadline') }}
+            <span
+                v-if="!isLoading"
+                class="sw-page__smart-bar-amount"
+            >
+                ({{ total }})
+            </span>
+        </h2>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_post_list_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            v-tooltip.bottom="{
+                message: $tc('sw-privileges.tooltip.warning'),
+                disabled: acl.can('nf_blog.creator'),
+                showOnDisabledElements: true
+            }"
+            class="nf-blog-post-list__add"
+            variant="primary"
+            size="default"
+            :disabled="!acl.can('nf_blog.creator') || undefined"
+            @click="$router.push({ name: 'nf.blog.post.create' })"
+        >
+            {{ $tc('nf-blog.post.list.buttonAdd') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_post_list_language_switch %}
+    <template #language-switch>
+        <sw-language-switch @on-change="onChangeLanguage" />
+    </template>
+    {% endblock %}
+
+    <template #content>
+        {% block nf_blog_post_list_content %}
+        <div class="nf-blog-post-list__content">
+            <nf-blog-navigation-tabs active="post" />
+
+            {% block nf_blog_post_list_grid %}
+            <sw-entity-listing
+                v-if="entitySearchable"
+                class="nf-blog-post-list__grid"
+                identifier="nf-blog-post-list"
+                detail-route="nf.blog.post.detail"
+                :is-loading="isLoading"
+                :columns="postColumns"
+                :repository="postRepository"
+                :items="posts"
+                :criteria-limit="limit"
+                :sort-by="currentSortBy"
+                :sort-direction="sortDirection"
+                :disable-data-fetching="true"
+                :allow-edit="acl.can('nf_blog.editor') || undefined"
+                :allow-view="acl.can('nf_blog.viewer') || undefined"
+                :allow-inline-edit="acl.can('nf_blog.editor') || undefined"
+                :allow-delete="acl.can('nf_blog.deleter') || undefined"
+                :show-selections="acl.can('nf_blog.deleter') || undefined"
+                @update-records="updateTotal"
+                @page-change="onPageChange"
+                @column-sort="onSortColumn"
+                @items-delete-finish="getList"
+            >
+                {% block nf_blog_post_list_grid_column_published_at %}
+                <template #column-publishedAt="{ item }">
+                    {{ formatDate(item.publishedAt) }}
+                </template>
+                {% endblock %}
+
+                {% block nf_blog_post_list_grid_column_main_category %}
+                <template #column-mainCategory.name="{ item }">
+                    {{ item.mainCategory?.translated?.name || item.mainCategory?.name || '–' }}
+                </template>
+                {% endblock %}
+
+                {% block nf_blog_post_list_grid_column_author %}
+                <template #column-author.name="{ item }">
+                    {{ item.author?.translated?.name || item.author?.name || '–' }}
+                </template>
+                {% endblock %}
+
+                {% block nf_blog_post_list_grid_more_actions %}
+                <template #more-actions="{ item }">
+                    <sw-context-menu-item
+                        :disabled="!acl.can('nf_blog.creator') || undefined"
+                        @click="onDuplicate(item)"
+                    >
+                        {{ $tc('nf-blog.post.list.actionDuplicate') }}
+                    </sw-context-menu-item>
+                </template>
+                {% endblock %}
+            </sw-entity-listing>
+            {% endblock %}
+
+            {% block nf_blog_post_list_empty_state %}
+            <sw-empty-state
+                v-if="!isLoading && !total"
+                :title="$tc('nf-blog.post.list.emptyTitle')"
+                :subline="$tc('nf-blog.post.list.emptySubline')"
+                icon="regular-content"
+                :absolute="false"
+            />
+            {% endblock %}
+        </div>
+        {% endblock %}
+    </template>
+</sw-page>
+{% endblock %}

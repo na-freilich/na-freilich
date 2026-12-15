@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/nf-blog-aqq6goe3.js",
+    "name": "nf-blog",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/nf-blog-Cu3W3PiL.css"
+    ]
+  }
+}

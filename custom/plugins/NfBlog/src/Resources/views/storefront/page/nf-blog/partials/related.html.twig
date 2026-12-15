@@ -1,0 +1,42 @@
+{#
+    NfBlog – related posts
+    Options (opts):
+      posts         PostCollection (required)
+      limit         int, default 3
+      headingLevel  section heading, default 'h2' (card headings are one level deeper)
+      columns       default 3
+      class
+#}
+{% block nf_blog_partial_related %}
+    {% set o = opts ?? {} %}
+    {% set nfPosts = o.posts ?? null %}
+    {% set nfLimit = (o.limit ?? 3)|abs %}
+    {% if nfLimit < 1 %}
+        {% set nfLimit = 3 %}
+    {% endif %}
+    {% set nfHeading = o.headingLevel ?? 'h2' %}
+    {% set nfLevels = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
+    {% if nfHeading not in nfLevels %}
+        {% set nfHeading = 'h2' %}
+    {% endif %}
+    {% set nfCardHeading = nfHeading == 'h6' ? 'h6' : nfLevels[(nfHeading|slice(1, 1)) * 1] %}
+    {% set nfColumns = o.columns ?? 3 %}
+
+    {% if nfPosts and nfPosts|length > 0 %}
+        <section class="nf-blog-related{% if o.class ?? false %} {{ o.class }}{% endif %}">
+            <{{ nfHeading }} class="nf-blog-related-title">{{ 'nfBlog.detail.relatedTitle'|trans|sw_sanitize }}</{{ nfHeading }}>
+            <div class="nf-blog-grid" style="--nf-blog-columns: {{ nfColumns }};" role="list">
+                {% for relatedPost in nfPosts %}
+                    {% if loop.index <= nfLimit %}
+                        <div class="nf-blog-grid-item" role="listitem">
+                            {% sw_include '@Storefront/storefront/page/nf-blog/partials/post-card.html.twig' with {
+                                post: relatedPost,
+                                opts: { variant: 'grid', headingLevel: nfCardHeading, showTeaser: true, showMeta: true }
+                            } %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

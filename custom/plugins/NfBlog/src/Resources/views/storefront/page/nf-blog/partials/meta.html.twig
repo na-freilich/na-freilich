@@ -1,0 +1,97 @@
+{#
+    NfBlog – meta line (date, author, categories, tags, reading time)
+    Expects: post (PostEntity)
+    Options (opts): showDate, showAuthor, showCategories, showTags, showReadingTime (bool, default true; showTags default false), class
+#}
+{% block nf_blog_partial_meta %}
+    {% set o = opts ?? {} %}
+    {% set nfShowDate = o.showDate ?? true %}
+    {% set nfShowAuthor = o.showAuthor ?? true %}
+    {% set nfShowCategories = o.showCategories ?? true %}
+    {% set nfShowTags = o.showTags ?? false %}
+    {% set nfShowReadingTime = o.showReadingTime ?? true %}
+
+    {% if post %}
+        {# Collect categories: main category first, then the additional ones (unique) #}
+        {% set nfCategories = [] %}
+        {% set nfCategoryIds = [] %}
+        {% if nfShowCategories %}
+            {% if post.mainCategory %}
+                {% set nfCategories = nfCategories|merge([post.mainCategory]) %}
+                {% set nfCategoryIds = nfCategoryIds|merge([post.mainCategory.id]) %}
+            {% endif %}
+            {% for nfCategory in post.categories ?? [] %}
+                {% if nfCategory.id not in nfCategoryIds %}
+                    {% set nfCategories = nfCategories|merge([nfCategory]) %}
+                    {% set nfCategoryIds = nfCategoryIds|merge([nfCategory.id]) %}
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        {# Reading time: words / 200, rounded up, at least 1 minute #}
+        {% set nfReadingMinutes = 0 %}
+        {% if nfShowReadingTime %}
+            {% set nfText = (post.translated.content ?? '') ~ ' ' ~ (post.translated.extraContent ?? '') %}
+            {% for nfSection in post.sections ?? [] %}
+                {% set nfText = nfText ~ ' ' ~ (nfSection.translated.title ?? '') ~ ' ' ~ (nfSection.translated.content ?? '') %}
+            {% endfor %}
+            {% set nfWords = nfText
+                |replace({'<': ' <', '&nbsp;': ' '})
+                |striptags
+                |replace({"\n": ' ', "\r": ' ', "\t": ' '})
+                |split(' ')
+                |filter(w => w|trim is not empty)
+                |length %}
+            {% set nfReadingMinutes = max(1, (nfWords / 200)|round(0, 'ceil')) %}
+        {% endif %}
+
+        <ul class="nf-blog-meta{% if o.class ?? false %} {{ o.class }}{% endif %}">
+            {% block nf_blog_partial_meta_date %}
+                {% if nfShowDate and post.publishedAt %}
+                    <li class="nf-blog-meta-item nf-blog-meta-date">
+                        <span class="visually-hidden">{{ 'nfBlog.meta.publishedAt'|trans|sw_sanitize }}</span>
+                        <time datetime="{{ post.publishedAt|date('c') }}">{{ post.publishedAt|format_date('long', locale=app.request.locale) }}</time>
+                    </li>
+                {% endif %}
+            {% endblock %}
+
+            {% block nf_blog_partial_meta_author %}
+                {% if nfShowAuthor and post.author %}
+                    <li class="nf-blog-meta-item nf-blog-meta-author">
+                        {{ 'nfBlog.meta.by'|trans|sw_sanitize }} <span class="nf-blog-meta-author-name">{{ post.author.translated.name }}</span>
+                    </li>
+                {% endif %}
+            {% endblock %}
+
+            {% block nf_blog_partial_meta_categories %}
+                {% if nfCategories|length > 0 %}
+                    <li class="nf-blog-meta-item nf-blog-meta-categories">
+                        <span class="visually-hidden">{{ 'nfBlog.meta.categories'|trans|sw_sanitize }}</span>
+                        {% for nfCategory in nfCategories %}
+                            <span class="nf-blog-meta-category">{{ nfCategory.translated.name }}</span>{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </li>
+                {% endif %}
+            {% endblock %}
+
+            {% block nf_blog_partial_meta_tags %}
+                {% if nfShowTags and post.tags and post.tags|length > 0 %}
+                    <li class="nf-blog-meta-item nf-blog-meta-tags">
+                        <span class="visually-hidden">{{ 'nfBlog.meta.tags'|trans|sw_sanitize }}</span>
+                        {% for nfTag in post.tags %}
+                            <span class="nf-blog-meta-tag">#{{ nfTag.name }}</span>{% if not loop.last %} {% endif %}
+                        {% endfor %}
+                    </li>
+                {% endif %}
+            {% endblock %}
+
+            {% block nf_blog_partial_meta_reading_time %}
+                {% if nfShowReadingTime and nfReadingMinutes > 0 %}
+                    <li class="nf-blog-meta-item nf-blog-meta-reading-time">
+                        {{ 'nfBlog.detail.readingTime'|trans({'%minutes%': nfReadingMinutes})|sw_sanitize }}
+                    </li>
+                {% endif %}
+            {% endblock %}
+        </ul>
+    {% endif %}
+{% endblock %}

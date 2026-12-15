@@ -1,0 +1,197 @@
+{% block sw_cms_element_nf_blog_post_part %}
+<div
+    class="sw-cms-el-nf-blog-post-part"
+    :class="`is--part-${part}`"
+>
+    {% block sw_cms_element_nf_blog_post_part_badge %}
+    <span class="sw-cms-el-nf-blog-post-part__badge">
+        {{ $tc('sw-cms.elements.nf-blog-post-part.preview.badge') }}: {{ partLabel }}
+    </span>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_title %}
+    <component
+        :is="headingTag"
+        v-if="part === 'title'"
+        class="sw-cms-el-nf-blog-post-part__title"
+    >
+        {{ $tc('sw-cms.elements.nf-blog-post-part.preview.title') }}
+    </component>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_teaser %}
+    <p
+        v-else-if="part === 'teaser'"
+        class="sw-cms-el-nf-blog-post-part__teaser"
+    >
+        {{ $tc('sw-cms.elements.nf-blog-post-part.preview.teaser') }}
+    </p>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_image %}
+    <div
+        v-else-if="part === 'image'"
+        class="sw-cms-el-nf-blog-post-part__image"
+        :class="`is--${config.imageDisplay?.value}`"
+        :style="imageStyle"
+    >
+        <mt-icon
+            name="regular-image"
+            size="32px"
+        />
+        <span>
+            {{ $tc(`sw-cms.elements.nf-blog-post-part.config.imageSourceOptions.${config.imageSource?.value || 'cover'}`) }}
+        </span>
+    </div>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_meta %}
+    <div
+        v-else-if="part === 'meta'"
+        class="sw-cms-el-nf-blog-post-part__meta"
+    >
+        <span
+            v-for="item in metaItems"
+            :key="item"
+        >{{ item }}</span>
+    </div>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_text %}
+    <div
+        v-else-if="part === 'content' || part === 'extraContent'"
+        class="sw-cms-el-nf-blog-post-part__text"
+    >
+        <p>{{ $tc('sw-cms.elements.nf-blog-post-part.preview.paragraph') }}</p>
+        <p>{{ $tc('sw-cms.elements.nf-blog-post-part.preview.paragraph') }}</p>
+    </div>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_sections %}
+    <div
+        v-else-if="part === 'sections'"
+        class="sw-cms-el-nf-blog-post-part__sections"
+    >
+        <div
+            v-for="index in 2"
+            :key="index"
+            class="sw-cms-el-nf-blog-post-part__section"
+        >
+            <div class="sw-cms-el-nf-blog-post-part__thumb">
+                <mt-icon
+                    name="regular-image"
+                    size="20px"
+                />
+            </div>
+            <div>
+                <strong>{{ $tc('sw-cms.elements.nf-blog-post-part.preview.sectionTitle', 0, { number: index }) }}</strong>
+                <p>{{ $tc('sw-cms.elements.nf-blog-post-part.preview.paragraph') }}</p>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_gallery %}
+    <div
+        v-else-if="part === 'gallery'"
+        class="sw-cms-el-nf-blog-post-part__gallery"
+        :style="galleryStyle"
+    >
+        <figure
+            v-for="index in Number(config.galleryColumns?.value || 4)"
+            :key="index"
+        >
+            <div class="sw-cms-el-nf-blog-post-part__thumb">
+                <mt-icon
+                    name="regular-image"
+                    size="20px"
+                />
+            </div>
+            <figcaption v-if="config.galleryShowCaptions?.value">
+                {{ $tc('sw-cms.elements.nf-blog-post-part.preview.caption') }}
+            </figcaption>
+        </figure>
+    </div>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_products %}
+    <div
+        v-else-if="part === 'products'"
+        class="sw-cms-el-nf-blog-post-part__products"
+        :style="productStyle"
+    >
+        <div
+            v-for="index in 3"
+            :key="index"
+            class="sw-cms-el-nf-blog-post-part__product"
+        >
+            <div
+                class="sw-cms-el-nf-blog-post-part__thumb"
+                :class="`is--${config.productDisplayMode?.value}`"
+            >
+                <mt-icon
+                    name="regular-products"
+                    size="20px"
+                />
+            </div>
+            <strong>{{ $tc('sw-cms.elements.nf-blog-post-part.preview.productName') }}</strong>
+            <span v-if="config.productBoxLayout?.value !== 'minimal'">19,99 €*</span>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_author %}
+    <div
+        v-else-if="part === 'author'"
+        class="sw-cms-el-nf-blog-post-part__author"
+    >
+        <div
+            v-if="config.authorShowAvatar?.value"
+            class="sw-cms-el-nf-blog-post-part__avatar"
+        ></div>
+        <div>
+            <strong>{{ $tc('sw-cms.elements.nf-blog-post-part.preview.authorName') }}</strong>
+            <p v-if="config.authorShowBio?.value">
+                {{ $tc('sw-cms.elements.nf-blog-post-part.preview.authorBio') }}
+            </p>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_share %}
+    <div
+        v-else-if="part === 'share'"
+        class="sw-cms-el-nf-blog-post-part__share"
+    >
+        <span>{{ $tc('sw-cms.elements.nf-blog-post-part.preview.share') }}</span>
+        <span
+            v-for="index in 4"
+            :key="index"
+            class="sw-cms-el-nf-blog-post-part__share-icon"
+        ></span>
+    </div>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_related %}
+    <div
+        v-else-if="part === 'related'"
+        class="sw-cms-el-nf-blog-post-part__related"
+        :style="{ gridTemplateColumns: `repeat(${relatedCount}, minmax(0, 1fr))` }"
+    >
+        <div
+            v-for="index in relatedCount"
+            :key="index"
+            class="sw-cms-el-nf-blog-post-part__related-card"
+        >
+            <div class="sw-cms-el-nf-blog-post-part__thumb">
+                <mt-icon
+                    name="regular-image"
+                    size="20px"
+                />
+            </div>
+            <strong>{{ $tc('sw-cms.elements.nf-blog-post-part.preview.relatedTitle') }}</strong>
+        </div>
+    </div>
+    {% endblock %}
+</div>
+{% endblock %}

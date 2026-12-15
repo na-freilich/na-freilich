@@ -1,0 +1,104 @@
+{% block nf_blog_category_list %}
+<sw-page class="nf-blog-category-list">
+
+    {% block nf_blog_category_list_search_bar %}
+    <template #search-bar>
+        <sw-search-bar
+            initial-search-type="nf_blog_category"
+            :placeholder="$tc('nf-blog.category.list.placeholderSearchBar')"
+            :initial-search="term"
+            @search="onSearch"
+        />
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_category_list_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>
+            {{ $tc('nf-blog.category.list.textHeadline') }}
+            <span
+                v-if="!isLoading"
+                class="sw-page__smart-bar-amount"
+            >
+                ({{ total }})
+            </span>
+        </h2>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_category_list_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            v-tooltip.bottom="{
+                message: $tc('sw-privileges.tooltip.warning'),
+                disabled: acl.can('nf_blog.creator'),
+                showOnDisabledElements: true
+            }"
+            variant="primary"
+            size="default"
+            :disabled="!acl.can('nf_blog.creator') || undefined"
+            @click="$router.push({ name: 'nf.blog.category.create' })"
+        >
+            {{ $tc('nf-blog.category.list.buttonAdd') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_category_list_language_switch %}
+    <template #language-switch>
+        <sw-language-switch @on-change="onChangeLanguage" />
+    </template>
+    {% endblock %}
+
+    <template #content>
+        {% block nf_blog_category_list_content %}
+        <div class="nf-blog-category-list__content">
+            <nf-blog-navigation-tabs active="category" />
+
+            {% block nf_blog_category_list_grid %}
+            <sw-entity-listing
+                class="nf-blog-category-list__grid"
+                identifier="nf-blog-category-list"
+                detail-route="nf.blog.category.detail"
+                :is-loading="isLoading"
+                :columns="categoryColumns"
+                :repository="categoryRepository"
+                :items="categories"
+                :criteria-limit="limit"
+                :sort-by="sortBy"
+                :sort-direction="sortDirection"
+                :disable-data-fetching="true"
+                :allow-edit="acl.can('nf_blog.editor') || undefined"
+                :allow-view="acl.can('nf_blog.viewer') || undefined"
+                :allow-inline-edit="acl.can('nf_blog.editor') || undefined"
+                :allow-delete="acl.can('nf_blog.deleter') || undefined"
+                :show-selections="acl.can('nf_blog.deleter') || undefined"
+                @update-records="updateTotal"
+                @page-change="onPageChange"
+                @column-sort="onSortColumn"
+                @items-delete-finish="getList"
+            >
+                <template #column-salesChannel.name="{ item }">
+                    {{ item.salesChannel?.translated?.name || item.salesChannel?.name || $tc('nf-blog.general.all') }}
+                </template>
+
+                <template #column-customerGroup.name="{ item }">
+                    {{ item.customerGroup?.translated?.name || item.customerGroup?.name || $tc('nf-blog.general.all') }}
+                </template>
+            </sw-entity-listing>
+            {% endblock %}
+
+            {% block nf_blog_category_list_empty_state %}
+            <sw-empty-state
+                v-if="!isLoading && !total"
+                :title="$tc('nf-blog.category.list.emptyTitle')"
+                :subline="$tc('nf-blog.category.list.emptySubline')"
+                icon="regular-content"
+                :absolute="false"
+            />
+            {% endblock %}
+        </div>
+        {% endblock %}
+    </template>
+</sw-page>
+{% endblock %}

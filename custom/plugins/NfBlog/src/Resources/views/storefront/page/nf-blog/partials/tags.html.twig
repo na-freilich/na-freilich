@@ -1,0 +1,18 @@
+{#
+    NfBlog – tag list
+    Expects: post (PostEntity, association tags)
+    Options (opts): class
+#}
+{% block nf_blog_partial_tags %}
+    {% set o = opts ?? {} %}
+    {% if post and post.tags and post.tags|length > 0 %}
+        <div class="nf-blog-tags{% if o.class ?? false %} {{ o.class }}{% endif %}">
+            <span class="nf-blog-tags-label">{{ 'nfBlog.detail.tagsTitle'|trans|sw_sanitize }}</span>
+            <ul class="nf-blog-tags-list list-unstyled">
+                {% for tag in post.tags %}
+                    <li class="nf-blog-tag">{{ tag.name }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+{% endblock %}

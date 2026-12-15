@@ -19,6 +19,8 @@
 !/custom/plugins/NfAgeVerification
 !/custom/plugins/NfMonitoring
 !/custom/plugins/NfWishlistAnalysis
+!/custom/plugins/NfPriceOnRequest
+!custom/plugins/NfBlog
 
 ###> phpunit/phpunit ###
 /phpunit.xml

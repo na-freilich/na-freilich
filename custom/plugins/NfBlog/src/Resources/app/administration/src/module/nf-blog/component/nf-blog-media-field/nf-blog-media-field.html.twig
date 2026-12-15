@@ -1,0 +1,35 @@
+{% block nf_blog_media_field %}
+<div class="nf-blog-media-field">
+    <sw-upload-listener
+        :upload-tag="uploadTag"
+        auto-upload
+        @media-upload-finish="onUploadFinish"
+    />
+
+    {% block nf_blog_media_field_upload %}
+    <sw-media-upload-v2
+        variant="regular"
+        :source="mediaId"
+        :upload-tag="uploadTag"
+        :label="label"
+        :help-text="helpText || undefined"
+        :default-folder="defaultFolder"
+        :allow-multi-select="false"
+        :disabled="disabled || undefined"
+        @media-drop="onMediaDrop"
+        @media-upload-sidebar-open="onOpenMediaModal"
+        @media-upload-remove-image="onRemove"
+    />
+    {% endblock %}
+
+    {% block nf_blog_media_field_modal %}
+    <sw-media-modal-v2
+        v-if="showMediaModal"
+        :allow-multi-select="false"
+        :entity-context="defaultFolder"
+        @media-modal-selection-change="onMediaSelection"
+        @modal-close="onCloseMediaModal"
+    />
+    {% endblock %}
+</div>
+{% endblock %}

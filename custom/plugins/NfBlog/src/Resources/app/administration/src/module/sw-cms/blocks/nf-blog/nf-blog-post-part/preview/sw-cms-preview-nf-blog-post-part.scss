@@ -1,0 +1,39 @@
+.sw-cms-preview-nf-blog-post-part {
+    position: relative;
+    padding: 12px 12px 24px;
+    background: #fff;
+
+    &__title {
+        width: 65%;
+        height: 10px;
+        margin-bottom: 8px;
+        border-radius: 2px;
+        background: #52667a;
+    }
+
+    &__image {
+        height: 56px;
+        margin-bottom: 8px;
+        border-radius: 3px;
+        background: #d1d9e0;
+    }
+
+    &__line {
+        height: 4px;
+        margin-bottom: 4px;
+        border-radius: 2px;
+        background: #e9edf0;
+
+        &.is--short {
+            width: 55%;
+        }
+    }
+
+    &__label {
+        position: absolute;
+        right: 12px;
+        bottom: 6px;
+        font-size: 11px;
+        color: #52667a;
+    }
+}

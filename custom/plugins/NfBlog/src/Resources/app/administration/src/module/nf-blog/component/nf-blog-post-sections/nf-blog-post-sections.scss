@@ -1,0 +1,36 @@
+.nf-blog-post-sections {
+    &__empty {
+        margin-bottom: 16px;
+        color: var(--color-text-secondary-default, #52667a);
+    }
+
+    &__item {
+        border: 1px solid var(--color-border-primary-default, #d1d9e0);
+        border-radius: 4px;
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    &__item-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    &__item-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    &__item-body {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+        gap: 24px;
+
+        @media (max-width: 960px) {
+            grid-template-columns: 1fr;
+        }
+    }
+}

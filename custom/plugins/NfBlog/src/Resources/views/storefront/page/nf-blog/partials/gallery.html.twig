@@ -1,0 +1,75 @@
+{#
+    NfBlog – image gallery with lightbox (JS: data-nf-blog-lightbox)
+    Expects: post (PostEntity, association gallery.media, sorted by position)
+    Options (opts): columns (2..6, default 4), showCaptions (bool, default true), headingLevel (default 'h2'), showTitle (bool, default false), class
+#}
+{% block nf_blog_partial_gallery %}
+    {% set o = opts ?? {} %}
+    {% set nfColumns = (o.columns ?? 4)|abs %}
+    {% if nfColumns < 2 or nfColumns > 6 %}
+        {% set nfColumns = 4 %}
+    {% endif %}
+    {% set nfShowCaptions = o.showCaptions ?? true %}
+    {% set nfHeading = o.headingLevel ?? 'h2' %}
+    {% if nfHeading not in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
+        {% set nfHeading = 'h2' %}
+    {% endif %}
+
+    {% set nfImages = [] %}
+    {% for nfItem in post.gallery ?? [] %}
+        {% if nfItem.media and nfItem.media.url %}
+            {% set nfImages = nfImages|merge([nfItem.media]) %}
+        {% endif %}
+    {% endfor %}
+
+    {% if nfImages|length > 0 %}
+        {% set nfLightboxLabels = {
+            dialog: 'nfBlog.lightbox.dialog'|trans|striptags,
+            close: 'nfBlog.lightbox.close'|trans|striptags,
+            prev: 'nfBlog.lightbox.prev'|trans|striptags,
+            next: 'nfBlog.lightbox.next'|trans|striptags,
+            counter: 'nfBlog.lightbox.counter'|trans|striptags
+        } %}
+
+        <div class="nf-blog-gallery{% if o.class ?? false %} {{ o.class }}{% endif %}"
+             style="--nf-blog-gallery-columns: {{ nfColumns }}; --nf-blog-gallery-columns-md: {{ min(nfColumns, 3) }};"
+             data-nf-blog-lightbox
+             data-nf-blog-lightbox-labels="{{ nfLightboxLabels|json_encode }}">
+            {% if o.showTitle ?? false %}
+                <{{ nfHeading }} class="nf-blog-gallery-title">{{ 'nfBlog.detail.galleryTitle'|trans|sw_sanitize }}</{{ nfHeading }}>
+            {% endif %}
+
+            <ul class="nf-blog-gallery-list list-unstyled">
+                {% for nfMedia in nfImages %}
+                    {% set nfCaption = nfMedia.translated.title ?: nfMedia.translated.alt %}
+                    {% set nfAlt = nfMedia.translated.alt ?: (nfMedia.translated.title ?: '') %}
+                    {% block nf_blog_partial_gallery_item %}
+                        <li class="nf-blog-gallery-item">
+                            <figure class="nf-blog-gallery-figure">
+                                <a href="{{ nfMedia.url }}"
+                                   class="nf-blog-gallery-link"
+                                   data-nf-blog-lightbox-item
+                                   data-caption="{{ nfCaption|striptags }}"
+                                   data-alt="{{ nfAlt|striptags }}"
+                                   aria-label="{{ 'nfBlog.lightbox.open'|trans({'%index%': loop.index, '%total%': nfImages|length})|striptags }}{% if nfCaption %}: {{ nfCaption|striptags }}{% endif %}">
+                                    {% sw_thumbnails 'nf-blog-gallery-thumbnails' with {
+                                        media: nfMedia,
+                                        sizes: { default: '(min-width: 992px) ' ~ (100 / nfColumns)|round(0, 'ceil') ~ 'vw, 50vw' },
+                                        attributes: {
+                                            class: 'nf-blog-gallery-image',
+                                            alt: nfAlt,
+                                            loading: 'lazy'
+                                        }
+                                    } %}
+                                </a>
+                                {% if nfShowCaptions and nfCaption %}
+                                    <figcaption class="nf-blog-gallery-caption">{{ nfCaption }}</figcaption>
+                                {% endif %}
+                            </figure>
+                        </li>
+                    {% endblock %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+{% endblock %}

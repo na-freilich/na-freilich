@@ -1,0 +1,74 @@
+{#
+    NfBlog – privacy-friendly share links (plain links, no third-party scripts, no tracking)
+    Expects: post (PostEntity)
+    Options (opts): url (absolute URL to share; default: canonical URL of the current request or the technical post URL), class
+#}
+{% block nf_blog_partial_share %}
+    {% set o = opts ?? {} %}
+
+    {% if post %}
+        {#
+            seoUrl() returns a placeholder that is replaced after rendering – it must not be url-encoded.
+            Therefore we use the resolved canonical link of the current request (set by Shopware's
+            RequestTransformer for SEO URLs) when we are on this post's page, else the absolute technical URL.
+        #}
+        {% set nfShareUrl = o.url ?? null %}
+        {% if not nfShareUrl %}
+            {% set nfRouteParams = app.request.attributes.get('_route_params') ?? {} %}
+            {% if app.request.attributes.get('_route') == 'frontend.nf_blog.post'
+                and (nfRouteParams.postId ?? null) == post.id
+                and app.request.attributes.get('sw-canonical-link') %}
+                {% set nfShareUrl = app.request.attributes.get('sw-canonical-link') %}
+            {% else %}
+                {% set nfShareUrl = url('frontend.nf_blog.post', { postId: post.id }) %}
+            {% endif %}
+        {% endif %}
+
+        {% set nfShareTitle = post.translated.title %}
+        {% set nfUrlEnc = nfShareUrl|url_encode %}
+        {% set nfTitleEnc = nfShareTitle|url_encode %}
+        {% set nfCover = post.cover and post.cover.url ? post.cover.url : null %}
+
+        {% set nfLinks = [
+            { key: 'mail', label: 'nfBlog.share.mail', href: 'mailto:?subject=' ~ nfTitleEnc ~ '&body=' ~ (nfShareTitle ~ "\n" ~ nfShareUrl)|url_encode, external: false },
+            { key: 'linkedin', label: 'nfBlog.share.linkedin', href: 'https://www.linkedin.com/sharing/share-offsite/?url=' ~ nfUrlEnc, external: true },
+            { key: 'facebook', label: 'nfBlog.share.facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' ~ nfUrlEnc, external: true },
+            { key: 'x', label: 'nfBlog.share.x', href: 'https://x.com/intent/tweet?url=' ~ nfUrlEnc ~ '&text=' ~ nfTitleEnc, external: true },
+            { key: 'whatsapp', label: 'nfBlog.share.whatsapp', href: 'https://wa.me/?text=' ~ (nfShareTitle ~ ' ' ~ nfShareUrl)|url_encode, external: true }
+        ] %}
+        {% if nfCover %}
+            {% set nfLinks = nfLinks|merge([
+                { key: 'pinterest', label: 'nfBlog.share.pinterest', href: 'https://www.pinterest.com/pin/create/button/?url=' ~ nfUrlEnc ~ '&media=' ~ nfCover|url_encode ~ '&description=' ~ nfTitleEnc, external: true }
+            ]) %}
+        {% endif %}
+
+        <div class="nf-blog-share{% if o.class ?? false %} {{ o.class }}{% endif %}" data-nf-blog-share>
+            <span class="nf-blog-share-label" id="nf-blog-share-label-{{ post.id }}">{{ 'nfBlog.share.title'|trans|sw_sanitize }}</span>
+            <ul class="nf-blog-share-list list-unstyled" aria-labelledby="nf-blog-share-label-{{ post.id }}">
+                {% for nfLink in nfLinks %}
+                    <li class="nf-blog-share-item">
+                        <a class="nf-blog-share-link nf-blog-share-link--{{ nfLink.key }}"
+                           href="{{ nfLink.href }}"
+                           {% if nfLink.external %}target="_blank" rel="noopener noreferrer nofollow"{% endif %}>
+                            {{ nfLink.label|trans|sw_sanitize }}
+                            {% if nfLink.external %}<span class="visually-hidden">{{ 'nfBlog.general.newWindow'|trans|sw_sanitize }}</span>{% endif %}
+                        </a>
+                    </li>
+                {% endfor %}
+                <li class="nf-blog-share-item">
+                    {# Hidden until the JS is active (progressive enhancement) #}
+                    <button type="button"
+                            class="nf-blog-share-link nf-blog-share-link--copy"
+                            data-nf-blog-copy
+                            data-nf-blog-copy-url="{{ nfShareUrl }}"
+                            data-nf-blog-copy-success="{{ 'nfBlog.share.copied'|trans|striptags }}"
+                            data-nf-blog-copy-error="{{ 'nfBlog.share.copyFailed'|trans|striptags }}"
+                            hidden>
+                        {{ 'nfBlog.share.copy'|trans|sw_sanitize }}
+                    </button>
+                    <span class="visually-hidden" role="status" aria-live="polite" data-nf-blog-copy-status></span>
+                </li>
+            </ul>
+        </div>
+    {% endif %}
+{% endblock %}

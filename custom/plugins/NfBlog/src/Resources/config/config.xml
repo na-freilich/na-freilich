@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <title>Detail page</title>
+        <title lang="de-DE">Beitragsseite</title>
+
+        <component name="sw-entity-single-select">
+            <name>detailCmsPageId</name>
+            <entity>cms_page</entity>
+            <label>Shopping experience layout for posts</label>
+            <label lang="de-DE">Erlebniswelten-Layout für Beiträge</label>
+            <helpText>Optional. Build the layout from "Blog: post part" blocks. A layout set on the post's main category takes precedence. Leave empty to use the built-in template.</helpText>
+            <helpText lang="de-DE">Optional. Layout aus Blöcken „Blog: Beitragsteil“ aufbauen. Ein an der Hauptkategorie des Beitrags hinterlegtes Layout hat Vorrang. Leer lassen für das eingebaute Template.</helpText>
+        </component>
+
+        <input-field type="single-select">
+            <name>detailLayout</name>
+            <label>Built-in template</label>
+            <label lang="de-DE">Eingebautes Template</label>
+            <defaultValue>hero</defaultValue>
+            <options>
+                <option>
+                    <id>hero</id>
+                    <name>Hero image with title overlay</name>
+                    <name lang="de-DE">Großes Titelbild mit Überschrift</name>
+                </option>
+                <option>
+                    <id>boxed</id>
+                    <name>Title above image (boxed)</name>
+                    <name lang="de-DE">Überschrift über dem Bild (Container)</name>
+                </option>
+                <option>
+                    <id>split</id>
+                    <name>Image and intro side by side</name>
+                    <name lang="de-DE">Bild und Einleitung nebeneinander</name>
+                </option>
+            </options>
+        </input-field>
+
+        <component name="sw-entity-single-select">
+            <name>breadcrumbCategoryId</name>
+            <entity>category</entity>
+            <label>Category for breadcrumb</label>
+            <label lang="de-DE">Kategorie für die Breadcrumb</label>
+            <helpText>Usually the category that contains your blog listing. Can be overridden per blog category.</helpText>
+            <helpText lang="de-DE">In der Regel die Kategorie mit dem Blog-Listing. Kann je Blog-Kategorie überschrieben werden.</helpText>
+        </component>
+
+        <input-field type="bool">
+            <name>showMeta</name>
+            <label>Show date and categories</label>
+            <label lang="de-DE">Datum und Kategorien anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showReadingTime</name>
+            <label>Show reading time</label>
+            <label lang="de-DE">Lesezeit anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showTags</name>
+            <label>Show tags</label>
+            <label lang="de-DE">Tags anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showAuthor</name>
+            <label>Show author box</label>
+            <label lang="de-DE">Autorenbox anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showShare</name>
+            <label>Show share links</label>
+            <label lang="de-DE">Teilen-Links anzeigen</label>
+            <helpText>Plain links without external scripts or tracking.</helpText>
+            <helpText lang="de-DE">Einfache Links ohne externe Skripte oder Tracking.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showRelated</name>
+            <label>Show related posts</label>
+            <label lang="de-DE">Weitere Beiträge anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>relatedLimit</name>
+            <label>Number of related posts</label>
+            <label lang="de-DE">Anzahl weiterer Beiträge</label>
+            <defaultValue>3</defaultValue>
+            <min>1</min>
+            <max>12</max>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Integration</title>
+        <title lang="de-DE">Einbindung im Shop</title>
+
+        <input-field type="bool">
+            <name>showOnProductPage</name>
+            <label>Show related posts on product pages</label>
+            <label lang="de-DE">Zugeordnete Beiträge auf der Produktseite anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>includeInSearch</name>
+            <label>Include posts in storefront search</label>
+            <label lang="de-DE">Beiträge in der Shop-Suche anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>searchLimit</name>
+            <label>Max. posts on the search page</label>
+            <label lang="de-DE">Max. Beiträge auf der Suchergebnisseite</label>
+            <defaultValue>6</defaultValue>
+            <min>1</min>
+            <max>24</max>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Feed &amp; sitemap</title>
+        <title lang="de-DE">Feed &amp; Sitemap</title>
+
+        <input-field type="bool">
+            <name>feedEnabled</name>
+            <label>Enable RSS feed (/nf-blog/feed.xml)</label>
+            <label lang="de-DE">RSS-Feed aktivieren (/nf-blog/feed.xml)</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>feedLimit</name>
+            <label>Posts in feed</label>
+            <label lang="de-DE">Beiträge im Feed</label>
+            <defaultValue>30</defaultValue>
+            <min>1</min>
+            <max>200</max>
+        </input-field>
+
+        <input-field type="bool">
+            <name>excludeFromSitemap</name>
+            <label>Exclude posts from sitemap</label>
+            <label lang="de-DE">Beiträge nicht in die Sitemap aufnehmen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+</config>

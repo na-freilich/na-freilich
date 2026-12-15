@@ -1,0 +1,61 @@
+{#
+    NfBlog – author box
+    Expects: post (PostEntity, association author.avatar)
+    Options (opts): showAvatar (default true), showBio (default true), headingLevel (default 'h2'), class
+#}
+{% block nf_blog_partial_author %}
+    {% set o = opts ?? {} %}
+    {% set nfAuthor = o.author ?? (post ? post.author : null) %}
+    {% set nfShowAvatar = o.showAvatar ?? true %}
+    {% set nfShowBio = o.showBio ?? true %}
+    {% set nfHeading = o.headingLevel ?? 'h2' %}
+    {% if nfHeading not in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
+        {% set nfHeading = 'h2' %}
+    {% endif %}
+
+    {% if nfAuthor %}
+        {% set nfAuthorName = nfAuthor.translated.name %}
+        {% set nfWebsite = (nfAuthor.translated.websiteUrl ?? '')|trim %}
+        <aside class="nf-blog-author{% if o.class ?? false %} {{ o.class }}{% endif %}"
+               aria-label="{{ 'nfBlog.author.label'|trans|striptags }}">
+            {% if nfShowAvatar and nfAuthor.avatar and nfAuthor.avatar.url %}
+                <div class="nf-blog-author-avatar">
+                    {% sw_thumbnails 'nf-blog-author-avatar-thumbnails' with {
+                        media: nfAuthor.avatar,
+                        sizes: { default: '96px' },
+                        attributes: {
+                            class: 'nf-blog-author-avatar-image',
+                            alt: nfAuthor.avatar.translated.alt ?: nfAuthorName,
+                            loading: 'lazy'
+                        }
+                    } %}
+                </div>
+            {% endif %}
+
+            <div class="nf-blog-author-body">
+                <p class="nf-blog-author-eyebrow">{{ 'nfBlog.author.title'|trans|sw_sanitize }}</p>
+                <{{ nfHeading }} class="nf-blog-author-name">{{ nfAuthorName }}</{{ nfHeading }}>
+
+                {% if nfAuthor.translated.jobTitle %}
+                    <p class="nf-blog-author-job">{{ nfAuthor.translated.jobTitle }}</p>
+                {% endif %}
+
+                {% if nfShowBio and (nfAuthor.translated.bio ?? '')|striptags|trim is not empty %}
+                    <div class="nf-blog-author-bio nf-blog-content">
+                        {{ nfAuthor.translated.bio|sw_sanitize }}
+                    </div>
+                {% endif %}
+
+                {% if nfWebsite starts with 'http://' or nfWebsite starts with 'https://' %}
+                    <a class="nf-blog-author-website"
+                       href="{{ nfWebsite }}"
+                       target="_blank"
+                       rel="noopener">
+                        {{ 'nfBlog.author.website'|trans|sw_sanitize }}
+                        <span class="visually-hidden">{{ 'nfBlog.general.newWindow'|trans|sw_sanitize }}</span>
+                    </a>
+                {% endif %}
+            </div>
+        </aside>
+    {% endif %}
+{% endblock %}

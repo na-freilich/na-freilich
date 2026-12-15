@@ -1,0 +1,109 @@
+{#
+    NfBlog – CMS element "nf-blog-post-part"
+    element.data = PostPartStruct: post (PostEntity|null – null in the Shopping Experiences editor), related (PostCollection, only for part=related)
+    Uses the same partials as the default detail template, so both paths render identically.
+#}
+{% block element_nf_blog_post_part %}
+    {% set config = element.fieldConfig.elements %}
+    {% set post = element.data.post ?? null %}
+
+    {% set nfPart = config.part.value ?? 'title' %}
+    {% set nfHeadingConfig = config.headingLevel.value ?? 'h1' %}
+    {% if nfHeadingConfig not in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
+        {% set nfHeadingConfig = 'h1' %}
+    {% endif %}
+    {# The configured heading level applies to the part's own heading. For parts other than "title"
+       the default "h1" would be wrong, so they fall back to "h2" unless the editor chose another level. #}
+    {% set nfSubHeading = nfHeadingConfig == 'h1' ? 'h2' : nfHeadingConfig %}
+
+    {% set nfPartialBase = '@Storefront/storefront/page/nf-blog/partials/' %}
+
+    {% if post %}
+        <div class="cms-element-{{ element.type }} nf-blog-post-part nf-blog-post-part--{{ nfPart|lower }}">
+            {% block element_nf_blog_post_part_inner %}
+                {% if nfPart == 'title' %}
+                    {% sw_include nfPartialBase ~ 'title.html.twig' with {
+                        opts: { headingLevel: nfHeadingConfig }
+                    } %}
+
+                {% elseif nfPart == 'teaser' %}
+                    {% sw_include nfPartialBase ~ 'teaser.html.twig' with { opts: {} } %}
+
+                {% elseif nfPart == 'image' %}
+                    {% sw_include nfPartialBase ~ 'image.html.twig' with {
+                        opts: {
+                            source: config.imageSource.value ?? 'cover',
+                            display: config.imageDisplay.value ?? 'cover',
+                            minHeight: config.imageMinHeight.value ?? 360,
+                            sizes: '100vw',
+                            loading: 'eager'
+                        }
+                    } %}
+
+                {% elseif nfPart == 'meta' %}
+                    {% sw_include nfPartialBase ~ 'meta.html.twig' with {
+                        opts: {
+                            showDate: config.metaShowDate.value ?? true,
+                            showAuthor: config.metaShowAuthor.value ?? true,
+                            showCategories: config.metaShowCategories.value ?? true,
+                            showTags: config.metaShowTags.value ?? true,
+                            showReadingTime: config.metaShowReadingTime.value ?? true
+                        }
+                    } %}
+
+                {% elseif nfPart == 'content' %}
+                    {% sw_include nfPartialBase ~ 'content.html.twig' with { opts: { field: 'content' } } %}
+
+                {% elseif nfPart == 'extraContent' %}
+                    {% sw_include nfPartialBase ~ 'content.html.twig' with { opts: { field: 'extraContent' } } %}
+
+                {% elseif nfPart == 'sections' %}
+                    {% sw_include nfPartialBase ~ 'sections.html.twig' with { opts: { headingLevel: nfSubHeading } } %}
+
+                {% elseif nfPart == 'gallery' %}
+                    {% sw_include nfPartialBase ~ 'gallery.html.twig' with {
+                        opts: {
+                            columns: config.galleryColumns.value ?? 4,
+                            showCaptions: config.galleryShowCaptions.value ?? true
+                        }
+                    } %}
+
+                {% elseif nfPart == 'products' %}
+                    {% sw_include nfPartialBase ~ 'products.html.twig' with {
+                        opts: {
+                            headingLevel: nfSubHeading,
+                            boxLayout: config.productBoxLayout.value ?? 'standard',
+                            displayMode: config.productDisplayMode.value ?? 'standard',
+                            minWidth: config.productMinWidth.value ?? 260
+                        }
+                    } %}
+
+                {% elseif nfPart == 'author' %}
+                    {% sw_include nfPartialBase ~ 'author.html.twig' with {
+                        opts: {
+                            headingLevel: nfSubHeading,
+                            showAvatar: config.authorShowAvatar.value ?? true,
+                            showBio: config.authorShowBio.value ?? true
+                        }
+                    } %}
+
+                {% elseif nfPart == 'tags' %}
+                    {% sw_include nfPartialBase ~ 'tags.html.twig' with { opts: {} } %}
+
+                {% elseif nfPart == 'share' %}
+                    {% sw_include nfPartialBase ~ 'share.html.twig' with { opts: {} } %}
+
+                {% elseif nfPart == 'related' %}
+                    {% sw_include nfPartialBase ~ 'related.html.twig' with {
+                        opts: {
+                            posts: element.data.related ?? null,
+                            limit: config.relatedLimit.value ?? 3,
+                            headingLevel: nfSubHeading,
+                            columns: 3
+                        }
+                    } %}
+                {% endif %}
+            {% endblock %}
+        </div>
+    {% endif %}
+{% endblock %}

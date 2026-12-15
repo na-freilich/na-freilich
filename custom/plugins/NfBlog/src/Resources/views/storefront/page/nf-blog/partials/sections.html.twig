@@ -1,0 +1,48 @@
+{#
+    NfBlog – additional content sections (sorted by position on the PHP side)
+    Expects: post (PostEntity, association sections.media)
+    Options (opts): headingLevel (default 'h2'), class
+#}
+{% block nf_blog_partial_sections %}
+    {% set o = opts ?? {} %}
+    {% set nfHeading = o.headingLevel ?? 'h2' %}
+    {% if nfHeading not in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
+        {% set nfHeading = 'h2' %}
+    {% endif %}
+
+    {% if post and post.sections and post.sections|length > 0 %}
+        <div class="nf-blog-sections{% if o.class ?? false %} {{ o.class }}{% endif %}">
+            {% for section in post.sections %}
+                {% set nfHasMedia = section.media and section.media.url %}
+                {% block nf_blog_partial_sections_item %}
+                    <section class="nf-blog-section{% if nfHasMedia %} has-media nf-blog-section--media-{{ loop.index is odd ? 'start' : 'end' }}{% endif %}">
+                        {% if nfHasMedia %}
+                            <figure class="nf-blog-section-media">
+                                {% sw_thumbnails 'nf-blog-section-thumbnails' with {
+                                    media: section.media,
+                                    sizes: { default: '(min-width: 768px) 40vw, 100vw' },
+                                    attributes: {
+                                        class: 'nf-blog-section-image',
+                                        alt: section.media.translated.alt ?: (section.translated.title ?: ''),
+                                        loading: 'lazy'
+                                    }
+                                } %}
+                            </figure>
+                        {% endif %}
+
+                        <div class="nf-blog-section-body">
+                            {% if section.translated.title %}
+                                <{{ nfHeading }} class="nf-blog-section-title">{{ section.translated.title }}</{{ nfHeading }}>
+                            {% endif %}
+                            {% if (section.translated.content ?? '')|trim is not empty %}
+                                <div class="nf-blog-content nf-blog-section-content">
+                                    {{ section.translated.content|sw_sanitize }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </section>
+                {% endblock %}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

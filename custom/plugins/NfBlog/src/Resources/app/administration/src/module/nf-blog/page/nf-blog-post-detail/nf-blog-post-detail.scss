@@ -1,0 +1,30 @@
+.nf-blog-post-detail {
+    &__tabs {
+        margin-bottom: 32px;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 0 30px;
+    }
+
+    &__product-number {
+        color: var(--color-text-secondary-default, #52667a);
+    }
+
+    &__seo-hint {
+        margin-bottom: 24px;
+    }
+
+    &__counter {
+        margin: -16px 0 24px;
+        font-size: 12px;
+        text-align: right;
+        color: var(--color-text-secondary-default, #52667a);
+
+        &.is--exceeded {
+            color: var(--color-text-critical-default, #de294c);
+        }
+    }
+}

@@ -1,0 +1,102 @@
+{% block sw_cms_element_nf_blog_listing %}
+<div
+    class="sw-cms-el-nf-blog-listing"
+    :class="`is--layout-${layout}`"
+>
+    {% block sw_cms_element_nf_blog_listing_filters %}
+    <div
+        v-if="hasFilters"
+        class="sw-cms-el-nf-blog-listing__filters"
+    >
+        <span
+            v-if="config.filterCategories?.value"
+            class="sw-cms-el-nf-blog-listing__chip"
+        >
+            {{ $tc('sw-cms.elements.nf-blog-listing.preview.filterCategories') }}
+        </span>
+        <span
+            v-if="config.filterTags?.value"
+            class="sw-cms-el-nf-blog-listing__chip"
+        >
+            {{ $tc('sw-cms.elements.nf-blog-listing.preview.filterTags') }}
+        </span>
+        <span
+            v-if="config.filterAuthors?.value"
+            class="sw-cms-el-nf-blog-listing__chip"
+        >
+            {{ $tc('sw-cms.elements.nf-blog-listing.preview.filterAuthors') }}
+        </span>
+    </div>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_listing_custom_hint %}
+    <p
+        v-if="layout === 'custom'"
+        class="sw-cms-el-nf-blog-listing__hint"
+    >
+        {{ $tc('sw-cms.elements.nf-blog-listing.preview.customTemplate') }}
+        <code>{{ config.customTemplate?.value || '–' }}</code>
+    </p>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_listing_cards %}
+    <div
+        class="sw-cms-el-nf-blog-listing__cards"
+        :style="gridStyle"
+    >
+        <div
+            v-for="index in mockCount"
+            :key="index"
+            class="sw-cms-el-nf-blog-listing__card"
+        >
+            <div
+                v-if="showImage"
+                class="sw-cms-el-nf-blog-listing__image"
+                :class="`is--${config.imageDisplay?.value}`"
+            >
+                <mt-icon
+                    name="regular-image"
+                    size="24px"
+                />
+            </div>
+
+            <div class="sw-cms-el-nf-blog-listing__body">
+                <div
+                    v-if="config.showMeta?.value"
+                    class="sw-cms-el-nf-blog-listing__meta"
+                >
+                    {{ $tc('sw-cms.elements.nf-blog-listing.preview.meta') }}
+                </div>
+
+                <component
+                    :is="headingTag"
+                    class="sw-cms-el-nf-blog-listing__title"
+                >
+                    {{ $tc('sw-cms.elements.nf-blog-listing.preview.title') }}
+                </component>
+
+                <p
+                    v-if="config.showTeaser?.value"
+                    class="sw-cms-el-nf-blog-listing__teaser"
+                >
+                    {{ $tc('sw-cms.elements.nf-blog-listing.preview.teaser') }}
+                </p>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_listing_pagination %}
+    <div
+        v-if="config.pagination?.value && layout !== 'slider'"
+        class="sw-cms-el-nf-blog-listing__pagination"
+    >
+        <span>‹</span>
+        <span class="is--active">1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>›</span>
+    </div>
+    {% endblock %}
+</div>
+{% endblock %}

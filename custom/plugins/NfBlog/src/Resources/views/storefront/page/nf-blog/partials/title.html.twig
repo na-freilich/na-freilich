@@ -1,0 +1,18 @@
+{#
+    NfBlog – post title
+    Expects: post (PostEntity)
+    Options (opts): headingLevel ('h1'..'h6', default 'h1'), class (string)
+#}
+{% block nf_blog_partial_title %}
+    {% set o = opts ?? {} %}
+    {% set nfHeading = o.headingLevel ?? 'h1' %}
+    {% if nfHeading not in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
+        {% set nfHeading = 'h1' %}
+    {% endif %}
+
+    {% if post and post.translated.title %}
+        <{{ nfHeading }} class="nf-blog-title{% if o.class ?? false %} {{ o.class }}{% endif %}">
+            {{- post.translated.title -}}
+        </{{ nfHeading }}>
+    {% endif %}
+{% endblock %}

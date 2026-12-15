@@ -1,0 +1,49 @@
+{#
+    NfBlog – assigned products, rendered with the core product box
+    Expects: post (PostEntity, association products = SalesChannelProductCollection incl. cover)
+    Options (opts):
+      products     collection override (default post.products)
+      boxLayout    'standard' | 'image' | 'minimal'    default 'standard'
+      displayMode  'standard' | 'cover' | 'contain'    default 'standard'
+      minWidth     int px                              default 260
+      headingLevel default 'h2'
+      showTitle    bool                                default true
+      class
+#}
+{% block nf_blog_partial_products %}
+    {% set o = opts ?? {} %}
+    {% set nfProducts = o.products ?? (post ? post.products : null) %}
+    {% set nfBoxLayout = o.boxLayout ?? 'standard' %}
+    {% set nfDisplayMode = o.displayMode ?? 'standard' %}
+    {% set nfMinWidth = (o.minWidth ?? 260)|abs %}
+    {% if nfMinWidth < 120 %}
+        {% set nfMinWidth = 260 %}
+    {% endif %}
+    {% set nfHeading = o.headingLevel ?? 'h2' %}
+    {% if nfHeading not in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
+        {% set nfHeading = 'h2' %}
+    {% endif %}
+
+    {% if nfProducts and nfProducts|length > 0 %}
+        <section class="nf-blog-products{% if o.class ?? false %} {{ o.class }}{% endif %}"
+                 style="--nf-blog-product-min-width: {{ nfMinWidth }}px;">
+            {% if o.showTitle ?? true %}
+                <{{ nfHeading }} class="nf-blog-products-title">{{ 'nfBlog.detail.productsTitle'|trans|sw_sanitize }}</{{ nfHeading }}>
+            {% endif %}
+
+            <div class="nf-blog-products-grid" role="list">
+                {% for product in nfProducts %}
+                    {% block nf_blog_partial_products_item %}
+                        <div class="nf-blog-products-item" role="listitem">
+                            {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {
+                                product: product,
+                                layout: nfBoxLayout,
+                                displayMode: nfDisplayMode
+                            } %}
+                        </div>
+                    {% endblock %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

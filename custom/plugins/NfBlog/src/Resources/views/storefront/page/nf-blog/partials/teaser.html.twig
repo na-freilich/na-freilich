@@ -1,0 +1,13 @@
+{#
+    NfBlog – teaser / lead paragraph (plain text)
+    Expects: post (PostEntity)
+    Options (opts): class
+#}
+{% block nf_blog_partial_teaser %}
+    {% set o = opts ?? {} %}
+    {% if post and (post.translated.teaser ?? '')|trim is not empty %}
+        <p class="nf-blog-teaser lead{% if o.class ?? false %} {{ o.class }}{% endif %}">
+            {{- (post.translated.teaser ?? '')|striptags|trim|nl2br -}}
+        </p>
+    {% endif %}
+{% endblock %}

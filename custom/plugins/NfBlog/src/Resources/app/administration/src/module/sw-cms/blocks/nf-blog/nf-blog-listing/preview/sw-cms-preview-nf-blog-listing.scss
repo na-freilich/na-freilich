@@ -1,0 +1,48 @@
+.sw-cms-preview-nf-blog-listing {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px 12px 24px;
+    background: #fff;
+
+    &__card {
+        border: 1px solid #d1d9e0;
+        border-radius: 3px;
+        padding: 4px;
+    }
+
+    &__image {
+        height: 40px;
+        margin-bottom: 6px;
+        border-radius: 2px;
+        background: #d1d9e0;
+    }
+
+    &__title {
+        width: 80%;
+        height: 6px;
+        margin-bottom: 4px;
+        border-radius: 2px;
+        background: #52667a;
+    }
+
+    &__line {
+        height: 4px;
+        margin-bottom: 4px;
+        border-radius: 2px;
+        background: #e9edf0;
+
+        &.is--short {
+            width: 50%;
+        }
+    }
+
+    &__label {
+        position: absolute;
+        right: 12px;
+        bottom: 6px;
+        font-size: 11px;
+        color: #52667a;
+    }
+}

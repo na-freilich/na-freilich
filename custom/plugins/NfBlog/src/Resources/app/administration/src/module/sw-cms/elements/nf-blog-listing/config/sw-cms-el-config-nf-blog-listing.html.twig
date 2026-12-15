@@ -1,0 +1,132 @@
+{% block sw_cms_element_nf_blog_listing_config %}
+<div class="sw-cms-el-config-nf-blog-listing">
+
+    {% block sw_cms_element_nf_blog_listing_config_layout %}
+    <h3 class="sw-cms-el-config-nf-blog-listing__headline">
+        {{ $tc('sw-cms.elements.nf-blog-listing.config.headlineLayout') }}
+    </h3>
+
+    <mt-select
+        v-model="element.config.layout.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelLayout')"
+        :options="layoutOptions"
+    />
+
+    <mt-text-field
+        v-if="isCustomLayout"
+        v-model="element.config.customTemplate.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelCustomTemplate')"
+        :help-text="$tc('sw-cms.elements.nf-blog-listing.config.helpTextCustomTemplate')"
+        placeholder="@MeinTheme/storefront/nf-blog/card.html.twig"
+    />
+
+    <mt-select
+        v-if="element.config.layout.value !== 'list'"
+        v-model="element.config.columns.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelColumns')"
+        :options="columnOptions"
+    />
+
+    <mt-select
+        v-model="element.config.imageDisplay.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelImageDisplay')"
+        :options="imageDisplayOptions"
+    />
+
+    <mt-select
+        v-model="element.config.headingLevel.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelHeadingLevel')"
+        :options="headingLevelOptions"
+    />
+
+    <mt-switch
+        v-model="element.config.showTeaser.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelShowTeaser')"
+    />
+
+    <mt-switch
+        v-model="element.config.showMeta.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelShowMeta')"
+    />
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_listing_config_selection %}
+    <h3 class="sw-cms-el-config-nf-blog-listing__headline">
+        {{ $tc('sw-cms.elements.nf-blog-listing.config.headlineSelection') }}
+    </h3>
+
+    <mt-number-field
+        v-model="element.config.limit.value"
+        number-type="int"
+        :min="0"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelLimit')"
+        :help-text="$tc('sw-cms.elements.nf-blog-listing.config.helpTextLimit')"
+    />
+
+    <mt-switch
+        v-model="element.config.pagination.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelPagination')"
+    />
+
+    <mt-select
+        v-model="element.config.sorting.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelSorting')"
+        :options="sortingOptions"
+    />
+
+    <sw-entity-single-select
+        v-model:value="element.config.categoryId.value"
+        entity="nf_blog_category"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelCategory')"
+        :placeholder="$tc('sw-cms.elements.nf-blog-listing.config.placeholderAll')"
+    />
+
+    <sw-entity-single-select
+        v-model:value="element.config.authorId.value"
+        entity="nf_blog_author"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelAuthor')"
+        :placeholder="$tc('sw-cms.elements.nf-blog-listing.config.placeholderAll')"
+    />
+
+    <sw-entity-multi-id-select
+        :value="idsValue('tagIds')"
+        :repository="tagRepository"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelTags')"
+        :placeholder="$tc('sw-cms.elements.nf-blog-listing.config.placeholderAll')"
+        @update:value="onIdsChange('tagIds', $event)"
+    />
+
+    <sw-entity-multi-id-select
+        :value="idsValue('postIds')"
+        :repository="postRepository"
+        :criteria="postCriteria"
+        label-property="title"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelPosts')"
+        :help-text="$tc('sw-cms.elements.nf-blog-listing.config.helpTextPosts')"
+        :placeholder="$tc('sw-cms.elements.nf-blog-listing.config.placeholderPosts')"
+        @update:value="onIdsChange('postIds', $event)"
+    />
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_listing_config_filter %}
+    <h3 class="sw-cms-el-config-nf-blog-listing__headline">
+        {{ $tc('sw-cms.elements.nf-blog-listing.config.headlineFilter') }}
+    </h3>
+
+    <mt-switch
+        v-model="element.config.filterCategories.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelFilterCategories')"
+    />
+
+    <mt-switch
+        v-model="element.config.filterTags.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelFilterTags')"
+    />
+
+    <mt-switch
+        v-model="element.config.filterAuthors.value"
+        :label="$tc('sw-cms.elements.nf-blog-listing.config.labelFilterAuthors')"
+    />
+    {% endblock %}
+</div>
+{% endblock %}

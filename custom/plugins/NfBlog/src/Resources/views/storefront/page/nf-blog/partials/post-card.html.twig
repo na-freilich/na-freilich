@@ -1,0 +1,85 @@
+{#
+    NfBlog – post card (used by listing, related posts, search, product tab)
+    Expects: post (PostEntity, associations teaserMedia, cover, mainCategory)
+    Options (opts):
+      variant       'grid' | 'list' | 'slider' | 'compact'   default 'grid'
+      imageDisplay  'cover' | 'contain' | 'none'              default 'cover'
+      headingLevel  'h2'..'h6'                                default 'h3'
+      showTeaser    bool                                      default true
+      showMeta      bool                                      default true
+      sizes         img sizes attribute                       default by variant
+#}
+{% block nf_blog_partial_post_card %}
+    {% set o = opts ?? {} %}
+    {% set nfVariant = o.variant ?? 'grid' %}
+    {% set nfImageDisplay = o.imageDisplay ?? 'cover' %}
+    {% if nfImageDisplay not in ['cover', 'contain', 'none'] %}
+        {% set nfImageDisplay = 'cover' %}
+    {% endif %}
+    {% set nfHeading = o.headingLevel ?? 'h3' %}
+    {% if nfHeading not in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
+        {% set nfHeading = 'h3' %}
+    {% endif %}
+    {% set nfShowTeaser = o.showTeaser ?? true %}
+    {% set nfShowMeta = o.showMeta ?? true %}
+
+    {% if post %}
+        {% set nfUrl = seoUrl('frontend.nf_blog.post', { postId: post.id }) %}
+        {% set nfMedia = post.teaserMedia ?: post.cover %}
+        {% set nfDefaultSizes = nfVariant == 'list' ? '(min-width: 768px) 33vw, 100vw' : (nfVariant == 'compact' ? '160px' : '(min-width: 1200px) 400px, (min-width: 768px) 50vw, 100vw') %}
+
+        <article class="nf-blog-card nf-blog-card--{{ nfVariant }}{% if post.sticky %} is-sticky{% endif %}">
+            {% block nf_blog_partial_post_card_image %}
+                {% if nfImageDisplay != 'none' %}
+                    <div class="nf-blog-card-media nf-blog-card-media--{{ nfImageDisplay }}">
+                        {% if nfMedia and nfMedia.url %}
+                            {% sw_thumbnails 'nf-blog-card-thumbnails' with {
+                                media: nfMedia,
+                                sizes: { default: o.sizes ?? nfDefaultSizes },
+                                attributes: {
+                                    class: 'nf-blog-card-image',
+                                    alt: '',
+                                    loading: 'lazy'
+                                }
+                            } %}
+                        {% else %}
+                            <span class="nf-blog-card-placeholder" aria-hidden="true"></span>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endblock %}
+
+            {% block nf_blog_partial_post_card_body %}
+                <div class="nf-blog-card-body">
+                    {% if post.sticky %}
+                        <span class="nf-blog-badge-sticky badge">{{ 'nfBlog.listing.sticky'|trans|sw_sanitize }}</span>
+                    {% endif %}
+
+                    <{{ nfHeading }} class="nf-blog-card-title">
+                        <a href="{{ nfUrl }}" class="nf-blog-card-link stretched-link">{{ post.translated.title }}</a>
+                    </{{ nfHeading }}>
+
+                    {% if nfShowMeta %}
+                        <p class="nf-blog-card-meta">
+                            {% if post.publishedAt %}
+                                <time datetime="{{ post.publishedAt|date('c') }}">{{ post.publishedAt|format_date('medium', locale=app.request.locale) }}</time>
+                            {% endif %}
+                            {% if post.mainCategory %}
+                                {% if post.publishedAt %}<span class="nf-blog-card-meta-sep" aria-hidden="true">·</span>{% endif %}
+                                <span class="nf-blog-card-category">{{ post.mainCategory.translated.name }}</span>
+                            {% endif %}
+                        </p>
+                    {% endif %}
+
+                    {% if nfShowTeaser and (post.translated.teaser ?? '')|trim is not empty %}
+                        <p class="nf-blog-card-teaser">{{ (post.translated.teaser ?? '')|striptags|trim|u.truncate(nfVariant == 'compact' ? 120 : 220, '…') }}</p>
+                    {% endif %}
+
+                    {% if nfVariant != 'compact' %}
+                        <span class="nf-blog-card-more" aria-hidden="true">{{ 'nfBlog.listing.readMore'|trans|sw_sanitize }}</span>
+                    {% endif %}
+                </div>
+            {% endblock %}
+        </article>
+    {% endif %}
+{% endblock %}

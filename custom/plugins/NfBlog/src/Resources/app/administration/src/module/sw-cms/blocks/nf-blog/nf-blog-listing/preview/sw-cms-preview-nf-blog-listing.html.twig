@@ -1,0 +1,17 @@
+{% block sw_cms_block_nf_blog_listing_preview %}
+<div class="sw-cms-preview-nf-blog-listing">
+    <div
+        v-for="index in 3"
+        :key="index"
+        class="sw-cms-preview-nf-blog-listing__card"
+    >
+        <div class="sw-cms-preview-nf-blog-listing__image"></div>
+        <div class="sw-cms-preview-nf-blog-listing__title"></div>
+        <div class="sw-cms-preview-nf-blog-listing__line"></div>
+        <div class="sw-cms-preview-nf-blog-listing__line is--short"></div>
+    </div>
+    <span class="sw-cms-preview-nf-blog-listing__label">
+        {{ $tc('sw-cms.blocks.nf-blog-listing.previewLabel') }}
+    </span>
+</div>
+{% endblock %}

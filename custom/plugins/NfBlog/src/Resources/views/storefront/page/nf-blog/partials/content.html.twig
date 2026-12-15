@@ -1,0 +1,20 @@
+{#
+    NfBlog – rich text (admin-authored HTML, sanitized)
+    Expects: post (PostEntity)
+    Options (opts): field ('content' | 'extraContent', default 'content'), class
+#}
+{% block nf_blog_partial_content %}
+    {% set o = opts ?? {} %}
+    {% set nfField = o.field ?? 'content' %}
+    {% if nfField not in ['content', 'extraContent'] %}
+        {% set nfField = 'content' %}
+    {% endif %}
+
+    {% set nfHtml = post ? (post.translated[nfField] ?? '') : '' %}
+
+    {% if nfHtml|striptags('<img><iframe><video><figure>')|trim is not empty %}
+        <div class="nf-blog-content nf-blog-content--{{ nfField|lower }}{% if o.class ?? false %} {{ o.class }}{% endif %}">
+            {{ nfHtml|sw_sanitize }}
+        </div>
+    {% endif %}
+{% endblock %}

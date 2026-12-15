@@ -1,0 +1,188 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{#
+    NfBlog – post detail page
+    @var page \NaFreilich\Blog\Storefront\Page\BlogPostPage
+      page.post, page.cmsPage, page.navigationCategory, page.relatedPosts, page.metaInformation
+
+    Meta tags (canonical, OpenGraph, JSON-LD) live in page/nf-blog/meta.html.twig, because
+    layout/meta.html.twig is included (not extended) by base.html.twig – same pattern as the
+    core product detail page (page/product-detail/meta.html.twig).
+#}
+
+{% block base_head %}
+    {% sw_include '@Storefront/storefront/page/nf-blog/meta.html.twig' %}
+{% endblock %}
+
+{% block base_body_classes %}{{ parent() }} is-nf-blog-detail{% endblock %}
+
+{% block base_main_inner %}
+    {% set post = page.post %}
+
+    {% set nfLayout = config('NfBlog.config.detailLayout') ?: 'hero' %}
+    {% if nfLayout not in ['hero', 'boxed', 'split'] %}
+        {% set nfLayout = 'hero' %}
+    {% endif %}
+
+    {% set nfShowMeta = config('NfBlog.config.showMeta') ?? true %}
+    {% set nfShowReadingTime = config('NfBlog.config.showReadingTime') ?? true %}
+    {% set nfShowTags = config('NfBlog.config.showTags') ?? true %}
+    {% set nfShowAuthor = config('NfBlog.config.showAuthor') ?? true %}
+    {% set nfShowShare = config('NfBlog.config.showShare') ?? true %}
+    {% set nfShowRelated = config('NfBlog.config.showRelated') ?? true %}
+    {% set nfRelatedLimit = config('NfBlog.config.relatedLimit') ?: 3 %}
+
+    {% set nfMetaOpts = {
+        showDate: true,
+        showAuthor: nfShowAuthor,
+        showCategories: true,
+        showTags: false,
+        showReadingTime: nfShowReadingTime
+    } %}
+
+    <div class="container-main nf-blog-detail{% if not page.cmsPage %} nf-blog-detail--{{ nfLayout }}{% endif %}">
+        <div class="cms-breadcrumb container">
+            {% block base_breadcrumb %}
+                {% sw_include '@Storefront/storefront/page/nf-blog/partials/breadcrumb.html.twig' with {
+                    post: post,
+                    navigationCategory: page.navigationCategory,
+                    context: context
+                } %}
+            {% endblock %}
+        </div>
+
+        {% if page.cmsPage %}
+            {% block nf_blog_detail_cms %}
+                {% set cmsPage = page.cmsPage %}
+                {% set cmsPageClasses = ('cms-page nf-blog-cms-page ' ~ cmsPage.cssClass|striptags)|trim %}
+                <div class="{{ cmsPageClasses }}">
+                    {% block nf_blog_detail_cms_blocks %}
+                        {% sw_include '@Storefront/storefront/page/content/detail.html.twig' with { cmsPage: cmsPage } %}
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        {% elseif post %}
+            {% block nf_blog_detail_default %}
+                <article class="nf-blog-post nf-blog-post--{{ nfLayout }}">
+                    {% block nf_blog_detail_header %}
+                        {% if nfLayout == 'hero' %}
+                            {% set nfHasCover = post.cover and post.cover.url %}
+                            <header class="nf-blog-hero{% if not nfHasCover %} nf-blog-hero--no-image{% endif %}">
+                                {% if nfHasCover %}
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/image.html.twig' with {
+                                        opts: { source: 'cover', display: 'cover', sizes: '100vw', loading: 'eager', class: 'nf-blog-hero-image' }
+                                    } %}
+                                {% endif %}
+                                <div class="nf-blog-hero-overlay">
+                                    <div class="container">
+                                        <div class="nf-blog-hero-content">
+                                            {% sw_include '@Storefront/storefront/page/nf-blog/partials/title.html.twig' with {
+                                                opts: { headingLevel: 'h1' }
+                                            } %}
+                                            {% if nfShowMeta %}
+                                                {% sw_include '@Storefront/storefront/page/nf-blog/partials/meta.html.twig' with { opts: nfMetaOpts } %}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </header>
+                        {% elseif nfLayout == 'split' %}
+                            <div class="container">
+                                <header class="nf-blog-split">
+                                    <div class="nf-blog-split-media">
+                                        {% sw_include '@Storefront/storefront/page/nf-blog/partials/image.html.twig' with {
+                                            opts: { source: 'cover', display: 'cover', sizes: '(min-width: 768px) 50vw, 100vw', loading: 'eager' }
+                                        } %}
+                                    </div>
+                                    <div class="nf-blog-split-intro">
+                                        {% sw_include '@Storefront/storefront/page/nf-blog/partials/title.html.twig' with {
+                                            opts: { headingLevel: 'h1' }
+                                        } %}
+                                        {% if nfShowMeta %}
+                                            {% sw_include '@Storefront/storefront/page/nf-blog/partials/meta.html.twig' with { opts: nfMetaOpts } %}
+                                        {% endif %}
+                                        {% sw_include '@Storefront/storefront/page/nf-blog/partials/teaser.html.twig' with { opts: {} } %}
+                                    </div>
+                                </header>
+                            </div>
+                        {% else %}
+                            <div class="container">
+                                <header class="nf-blog-boxed-header">
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/title.html.twig' with {
+                                        opts: { headingLevel: 'h1' }
+                                    } %}
+                                    {% if nfShowMeta %}
+                                        {% sw_include '@Storefront/storefront/page/nf-blog/partials/meta.html.twig' with { opts: nfMetaOpts } %}
+                                    {% endif %}
+                                </header>
+                                {% sw_include '@Storefront/storefront/page/nf-blog/partials/image.html.twig' with {
+                                    opts: { source: 'cover', display: 'natural', sizes: '(min-width: 1200px) 1140px, 100vw', loading: 'eager', class: 'nf-blog-boxed-image', caption: true }
+                                } %}
+                            </div>
+                        {% endif %}
+                    {% endblock %}
+
+                    <div class="container">
+                        {% block nf_blog_detail_body %}
+                            <div class="nf-blog-body">
+                                {% block nf_blog_detail_teaser %}
+                                    {% if nfLayout != 'split' %}
+                                        {% sw_include '@Storefront/storefront/page/nf-blog/partials/teaser.html.twig' with { opts: {} } %}
+                                    {% endif %}
+                                {% endblock %}
+
+                                {% block nf_blog_detail_content %}
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/content.html.twig' with { opts: { field: 'content' } } %}
+                                {% endblock %}
+
+                                {% block nf_blog_detail_sections %}
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/sections.html.twig' with { opts: { headingLevel: 'h2' } } %}
+                                {% endblock %}
+
+                                {% block nf_blog_detail_gallery %}
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/gallery.html.twig' with { opts: { columns: 3, showCaptions: true } } %}
+                                {% endblock %}
+
+                                {% block nf_blog_detail_extra_content %}
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/content.html.twig' with { opts: { field: 'extraContent' } } %}
+                                {% endblock %}
+                            </div>
+                        {% endblock %}
+
+                        {% block nf_blog_detail_products %}
+                            {% sw_include '@Storefront/storefront/page/nf-blog/partials/products.html.twig' with {
+                                opts: { headingLevel: 'h2', boxLayout: 'standard', displayMode: 'standard', minWidth: 260 }
+                            } %}
+                        {% endblock %}
+
+                        {% block nf_blog_detail_footer %}
+                            <footer class="nf-blog-body nf-blog-footer">
+                                {% if nfShowTags %}
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/tags.html.twig' with { opts: {} } %}
+                                {% endif %}
+
+                                {% if nfShowShare %}
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/share.html.twig' with { opts: {} } %}
+                                {% endif %}
+
+                                {% if nfShowAuthor %}
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/author.html.twig' with {
+                                        opts: { showAvatar: true, showBio: true, headingLevel: 'h2' }
+                                    } %}
+                                {% endif %}
+                            </footer>
+                        {% endblock %}
+
+                        {% block nf_blog_detail_related %}
+                            {% if nfShowRelated %}
+                                {% sw_include '@Storefront/storefront/page/nf-blog/partials/related.html.twig' with {
+                                    opts: { posts: page.relatedPosts, limit: nfRelatedLimit, headingLevel: 'h2', columns: 3 }
+                                } %}
+                            {% endif %}
+                        {% endblock %}
+                    </div>
+                </article>
+            {% endblock %}
+        {% endif %}
+    </div>
+{% endblock %}

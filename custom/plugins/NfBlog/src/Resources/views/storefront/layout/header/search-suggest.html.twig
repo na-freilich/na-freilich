@@ -1,0 +1,58 @@
+{% sw_extends '@Storefront/storefront/layout/header/search-suggest.html.twig' %}
+
+{#
+    NfBlog – up to 3 blog hits in the search suggest dropdown (page.extensions.nfBlogSuggest).
+    Markup mirrors the core product suggest items so the core keyboard navigation (.js-result) works.
+#}
+
+{% block layout_search_suggest_results %}
+    {{ parent() }}
+
+    {% set nfBlogSuggest = page.extensions.nfBlogSuggest ?? null %}
+    {% if nfBlogSuggest and nfBlogSuggest|length > 0 %}
+        {% for nfPost in nfBlogSuggest %}
+            {% if loop.index <= 3 %}
+                {% block layout_search_suggest_result_nf_blog %}
+                    {% set nfMedia = nfPost.teaserMedia ?: nfPost.cover %}
+                    <li class="search-suggest-product js-result nf-blog-suggest-item" role="option">
+                        <a href="{{ seoUrl('frontend.nf_blog.post', { postId: nfPost.id }) }}"
+                           title="{{ nfPost.translated.title }}"
+                           class="search-suggest-product-link">
+                            <div class="row align-items-center g-0">
+                                <div class="col-auto search-suggest-product-image-container">
+                                    {% if nfMedia and nfMedia.url %}
+                                        {% sw_thumbnails 'search-suggest-product-image-thumbnails' with {
+                                            media: nfMedia,
+                                            sizes: { default: '100px' },
+                                            attributes: {
+                                                class: 'search-suggest-product-image',
+                                                alt: nfMedia.translated.alt ?: '',
+                                                title: nfMedia.translated.title ?: ''
+                                            }
+                                        } %}
+                                    {% else %}
+                                        {% sw_icon 'placeholder' style { size: 'lg' } %}
+                                    {% endif %}
+                                </div>
+                                <div class="col search-suggest-product-name">
+                                    {{ nfPost.translated.title }}
+                                </div>
+                                <div class="col-auto nf-blog-suggest-badge">
+                                    <span class="badge">{{ 'nfBlog.search.suggestBadge'|trans|sw_sanitize }}</span>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                {% endblock %}
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endblock %}
+
+{% block layout_search_suggest_no_result %}
+    {# Hide "no results" when at least blog posts were found #}
+    {% set nfBlogSuggest = page.extensions.nfBlogSuggest ?? null %}
+    {% if not (nfBlogSuggest and nfBlogSuggest|length > 0) %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

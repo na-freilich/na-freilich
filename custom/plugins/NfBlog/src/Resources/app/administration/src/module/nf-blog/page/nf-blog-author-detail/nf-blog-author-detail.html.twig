@@ -1,0 +1,130 @@
+{% block nf_blog_author_detail %}
+<sw-page class="nf-blog-author-detail">
+
+    {% block nf_blog_author_detail_header %}
+    <template #smart-bar-header>
+        <h2>{{ placeholder(author, 'name', $tc('nf-blog.author.detail.textHeadlineNew')) }}</h2>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_author_detail_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            v-tooltip.bottom="tooltipCancel"
+            variant="secondary"
+            size="default"
+            :disabled="isAuthorLoading || undefined"
+            @click="onCancel"
+        >
+            {{ $tc('global.default.cancel') }}
+        </mt-button>
+
+        <sw-button-process
+            v-model:process-success="isSaveSuccessful"
+            v-tooltip.bottom="tooltipSave"
+            variant="primary"
+            :is-loading="isLoading"
+            :disabled="isAuthorLoading || !canEdit || undefined"
+            @click.prevent="onSave"
+        >
+            {{ $tc('global.default.save') }}
+        </sw-button-process>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_author_detail_language_switch %}
+    <template #language-switch>
+        <sw-language-switch
+            :disabled="isCreateMode || undefined"
+            :save-changes-function="saveOnLanguageChange"
+            :abort-change-function="abortOnLanguageChange"
+            @on-change="onChangeLanguage"
+        />
+    </template>
+    {% endblock %}
+
+    <template #content>
+        <sw-card-view>
+            <template v-if="isAuthorLoading">
+                <sw-skeleton variant="detail-bold" />
+                <sw-skeleton />
+            </template>
+
+            <template v-else>
+                <sw-language-info
+                    :entity-description="placeholder(author, 'name', $tc('nf-blog.author.detail.textHeadlineNew'))"
+                    :is-new-entity="isCreateMode"
+                />
+
+                {% block nf_blog_author_detail_card_general %}
+                <mt-card
+                    position-identifier="nf-blog-author-detail-general"
+                    :title="$tc('nf-blog.author.detail.cardGeneral')"
+                >
+                    <div class="nf-blog-author-detail__grid">
+                        <div>
+                            <mt-text-field
+                                v-model="author.name"
+                                name="name"
+                                required
+                                :label="$tc('nf-blog.author.detail.labelName')"
+                                :placeholder="placeholder(author, 'name', $tc('nf-blog.author.detail.placeholderName'))"
+                                :error="authorNameError"
+                                :disabled="!canEdit || undefined"
+                            />
+
+                            <mt-text-field
+                                v-model="author.jobTitle"
+                                name="jobTitle"
+                                :label="$tc('nf-blog.author.detail.labelJobTitle')"
+                                :placeholder="placeholder(author, 'jobTitle')"
+                                :disabled="!canEdit || undefined"
+                            />
+
+                            <mt-text-field
+                                v-model="author.websiteUrl"
+                                name="websiteUrl"
+                                :label="$tc('nf-blog.author.detail.labelWebsiteUrl')"
+                                :placeholder="placeholder(author, 'websiteUrl', 'https://')"
+                                :disabled="!canEdit || undefined"
+                            />
+                        </div>
+
+                        <nf-blog-media-field
+                            v-model:media-id="author.avatarMediaId"
+                            :upload-tag="uploadTag()"
+                            :label="$tc('nf-blog.author.detail.labelAvatar')"
+                            :disabled="!canEdit"
+                        />
+                    </div>
+
+                    <mt-text-editor
+                        v-model="author.bio"
+                        name="bio"
+                        :label="$tc('nf-blog.author.detail.labelBio')"
+                        :placeholder="placeholder(author, 'bio')"
+                        sanitize-input
+                        sanitize-field-name="nf_blog_author_translation.bio"
+                        :disabled="!canEdit || undefined"
+                    />
+                </mt-card>
+                {% endblock %}
+
+                {% block nf_blog_author_detail_card_custom_fields %}
+                <mt-card
+                    v-if="customFieldSets.length > 0"
+                    position-identifier="nf-blog-author-detail-custom-fields"
+                    :title="$tc('nf-blog.general.cardCustomFields')"
+                >
+                    <sw-custom-field-set-renderer
+                        :entity="author"
+                        :sets="customFieldSets"
+                        :disabled="!canEdit || undefined"
+                    />
+                </mt-card>
+                {% endblock %}
+            </template>
+        </sw-card-view>
+    </template>
+</sw-page>
+{% endblock %}

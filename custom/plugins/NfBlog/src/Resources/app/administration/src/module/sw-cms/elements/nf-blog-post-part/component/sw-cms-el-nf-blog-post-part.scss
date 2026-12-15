@@ -1,0 +1,134 @@
+.sw-cms-el-nf-blog-post-part {
+    position: relative;
+    width: 100%;
+    padding-top: 22px;
+    font-size: 13px;
+    color: #52667a;
+
+    &__badge {
+        position: absolute;
+        top: 0;
+        left: 0;
+        font-size: 11px;
+        padding: 1px 6px;
+        border-radius: 3px;
+        background: #e9edf0;
+    }
+
+    &__title {
+        margin: 0;
+        color: #1c1c1c;
+        line-height: 1.2;
+    }
+
+    &__teaser {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    &__image {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #f0f2f5;
+        color: #a2b1bf;
+        border-radius: 4px;
+
+        &.is--contain,
+        &.is--natural {
+            background: #fff;
+            border: 1px dashed #d1d9e0;
+        }
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        font-size: 12px;
+    }
+
+    &__text p,
+    &__section p,
+    &__author p {
+        margin: 0 0 8px;
+        line-height: 1.5;
+    }
+
+    &__sections {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__section {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    &__thumb {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 70px;
+        border-radius: 3px;
+        background: #f0f2f5;
+        color: #a2b1bf;
+        margin-bottom: 6px;
+    }
+
+    &__gallery,
+    &__products,
+    &__related {
+        display: grid;
+        gap: 12px;
+
+        figure {
+            margin: 0;
+        }
+
+        figcaption {
+            font-size: 11px;
+        }
+    }
+
+    &__product,
+    &__related-card {
+        border: 1px solid #d1d9e0;
+        border-radius: 4px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__author {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+    }
+
+    &__avatar {
+        flex: 0 0 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #d1d9e0;
+    }
+
+    &__share {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__share-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #d1d9e0;
+    }
+}

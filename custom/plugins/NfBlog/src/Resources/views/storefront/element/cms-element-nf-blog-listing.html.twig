@@ -1,0 +1,228 @@
+{#
+    NfBlog – CMS element "nf-blog-listing"
+    element.data = ListingStruct: posts, currentPage, totalPages, total, categories, tags, authors,
+                   activeCategoryIds, activeTagIds, activeAuthorIds, pageParam
+    Filters and pagination are plain GET links (no JS required).
+#}
+{% block element_nf_blog_listing %}
+    {% set config = element.fieldConfig.elements %}
+    {% set nfData = element.data %}
+
+    {% set nfLayout = config.layout.value ?? 'grid' %}
+    {% set nfCustomTemplate = (config.customTemplate.value ?? '')|trim %}
+    {% if nfLayout not in ['grid', 'list', 'slider', 'custom'] or (nfLayout == 'custom' and nfCustomTemplate is empty) %}
+        {% set nfLayout = 'grid' %}
+    {% endif %}
+
+    {% set nfColumns = (config.columns.value ?? 3) * 1 %}
+    {% if nfColumns not in [2, 3, 4] %}
+        {% set nfColumns = 3 %}
+    {% endif %}
+
+    {% set nfImageDisplay = config.imageDisplay.value ?? 'cover' %}
+    {% set nfHeading = config.headingLevel.value ?? 'h3' %}
+    {% if nfHeading not in ['h2', 'h3', 'h4', 'h5', 'h6'] %}
+        {% set nfHeading = 'h3' %}
+    {% endif %}
+    {% set nfShowTeaser = config.showTeaser.value ?? true %}
+    {% set nfShowMeta = config.showMeta.value ?? true %}
+    {% set nfShowPagination = config.pagination.value ?? true %}
+
+    {% set nfPosts = nfData.posts ?? [] %}
+    {% set nfPageParam = nfData.pageParam ?? 'nfb-p' %}
+    {% set nfCurrentPage = nfData.currentPage ?? 1 %}
+    {% set nfTotalPages = nfData.totalPages ?? 1 %}
+    {% set nfListingId = 'nf-blog-listing-' ~ element.id %}
+
+    {# Current query without the page parameter – filters always reset the page #}
+    {% set nfBaseQuery = app.request.query.all|filter((v, k) => k != nfPageParam) %}
+
+    <div class="cms-element-{{ element.type }} nf-blog-listing nf-blog-listing--{{ nfLayout }}" id="{{ nfListingId }}">
+
+        {% block element_nf_blog_listing_filter %}
+            {% set nfFilterGroups = [] %}
+            {% if (config.filterCategories.value ?? true) and nfData.categories and nfData.categories|length > 0 %}
+                {% set nfFilterGroups = nfFilterGroups|merge([{ param: 'nfb-c', label: 'nfBlog.listing.filterCategories', items: nfData.categories, active: nfData.activeCategoryIds ?? [] }]) %}
+            {% endif %}
+            {% if (config.filterTags.value ?? false) and nfData.tags and nfData.tags|length > 0 %}
+                {% set nfFilterGroups = nfFilterGroups|merge([{ param: 'nfb-t', label: 'nfBlog.listing.filterTags', items: nfData.tags, active: nfData.activeTagIds ?? [] }]) %}
+            {% endif %}
+            {% if (config.filterAuthors.value ?? false) and nfData.authors and nfData.authors|length > 0 %}
+                {% set nfFilterGroups = nfFilterGroups|merge([{ param: 'nfb-a', label: 'nfBlog.listing.filterAuthors', items: nfData.authors, active: nfData.activeAuthorIds ?? [] }]) %}
+            {% endif %}
+
+            {% if nfFilterGroups|length > 0 %}
+                <div class="nf-blog-filter">
+                    {% for nfGroup in nfFilterGroups %}
+                        {% set nfGroupId = nfListingId ~ '-filter-' ~ loop.index %}
+                        {% set nfGroupQuery = nfBaseQuery|filter((v, k) => k != nfGroup.param) %}
+                        <div class="nf-blog-filter-group" role="group" aria-labelledby="{{ nfGroupId }}">
+                            <span class="nf-blog-filter-label" id="{{ nfGroupId }}">{{ nfGroup.label|trans|sw_sanitize }}</span>
+                            <ul class="nf-blog-filter-chips list-unstyled">
+                                <li>
+                                    <a class="nf-blog-chip{% if nfGroup.active|length == 0 %} is-active{% endif %}"
+                                       href="?{{ nfGroupQuery|url_encode }}#{{ nfListingId }}"
+                                       rel="nofollow"
+                                       {% if nfGroup.active|length == 0 %}aria-current="true"{% endif %}>
+                                        {{ 'nfBlog.listing.filterAll'|trans|sw_sanitize }}
+                                    </a>
+                                </li>
+                                {% for nfItem in nfGroup.items %}
+                                    {% set nfIsActive = nfItem.id in nfGroup.active %}
+                                    {% if nfIsActive %}
+                                        {% set nfNewIds = nfGroup.active|filter(v => v != nfItem.id) %}
+                                    {% else %}
+                                        {% set nfNewIds = nfGroup.active|merge([nfItem.id]) %}
+                                    {% endif %}
+                                    {% set nfItemQuery = nfGroupQuery %}
+                                    {% if nfNewIds|length > 0 %}
+                                        {% set nfItemQuery = nfItemQuery|merge({ (nfGroup.param): nfNewIds|join('|') }) %}
+                                    {% endif %}
+                                    {% set nfItemName = nfItem.translated.name ?? nfItem.name %}
+                                    <li>
+                                        <a class="nf-blog-chip{% if nfIsActive %} is-active{% endif %}"
+                                           href="?{{ nfItemQuery|url_encode }}#{{ nfListingId }}"
+                                           rel="nofollow"
+                                           {% if nfIsActive %}aria-current="true"{% endif %}>
+                                            {{ nfItemName }}
+                                            {% if nfIsActive %}
+                                                <span class="visually-hidden">({{ 'nfBlog.listing.filterActive'|trans|sw_sanitize }})</span>
+                                            {% endif %}
+                                        </a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endblock %}
+
+        {% block element_nf_blog_listing_content %}
+            {% if nfPosts|length == 0 %}
+                {% block element_nf_blog_listing_empty %}
+                    <p class="nf-blog-listing-empty" role="status">{{ 'nfBlog.listing.empty'|trans|sw_sanitize }}</p>
+                {% endblock %}
+            {% else %}
+                {% set nfCardOpts = {
+                    variant: nfLayout == 'custom' ? 'grid' : nfLayout,
+                    imageDisplay: nfImageDisplay,
+                    headingLevel: nfHeading,
+                    showTeaser: nfShowTeaser,
+                    showMeta: nfShowMeta
+                } %}
+
+                {% if nfLayout == 'slider' %}
+                    {% block element_nf_blog_listing_slider %}
+                        <div class="nf-blog-slider"
+                             style="--nf-blog-columns: {{ nfColumns }};"
+                             data-nf-blog-slider
+                             role="region"
+                             aria-label="{{ 'nfBlog.slider.label'|trans|striptags }}">
+                            <div class="nf-blog-slider-track" data-nf-blog-slider-track tabindex="0" role="list">
+                                {% for post in nfPosts %}
+                                    <div class="nf-blog-slider-item" role="listitem">
+                                        {% sw_include '@Storefront/storefront/page/nf-blog/partials/post-card.html.twig' with { post: post, opts: nfCardOpts } %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            <div class="nf-blog-slider-controls" data-nf-blog-slider-controls hidden>
+                                <button type="button" class="nf-blog-slider-btn nf-blog-slider-btn--prev" data-nf-blog-slider-prev aria-label="{{ 'nfBlog.slider.prev'|trans|striptags }}">
+                                    {% sw_icon 'arrow-head-left' %}
+                                </button>
+                                <button type="button" class="nf-blog-slider-btn nf-blog-slider-btn--next" data-nf-blog-slider-next aria-label="{{ 'nfBlog.slider.next'|trans|striptags }}">
+                                    {% sw_icon 'arrow-head-right' %}
+                                </button>
+                            </div>
+                        </div>
+                    {% endblock %}
+                {% elseif nfLayout == 'list' %}
+                    {% block element_nf_blog_listing_list %}
+                        <div class="nf-blog-list" role="list">
+                            {% for post in nfPosts %}
+                                <div class="nf-blog-list-item" role="listitem">
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/post-card.html.twig' with { post: post, opts: nfCardOpts } %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endblock %}
+                {% elseif nfLayout == 'custom' %}
+                    {% block element_nf_blog_listing_custom %}
+                        <div class="nf-blog-grid nf-blog-grid--custom" style="--nf-blog-columns: {{ nfColumns }};" role="list">
+                            {% for post in nfPosts %}
+                                <div class="nf-blog-grid-item" role="listitem">
+                                    {% sw_include nfCustomTemplate ignore missing with { post: post, element: element } %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endblock %}
+                {% else %}
+                    {% block element_nf_blog_listing_grid %}
+                        <div class="nf-blog-grid" style="--nf-blog-columns: {{ nfColumns }};" role="list">
+                            {% for post in nfPosts %}
+                                <div class="nf-blog-grid-item" role="listitem">
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/post-card.html.twig' with { post: post, opts: nfCardOpts } %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endblock %}
+                {% endif %}
+            {% endif %}
+        {% endblock %}
+
+        {% block element_nf_blog_listing_pagination %}
+            {% if nfShowPagination and nfTotalPages > 1 %}
+                <nav class="nf-blog-pagination" aria-label="{{ 'nfBlog.pagination.label'|trans|striptags }}">
+                    <ul class="pagination justify-content-center">
+                        {% set nfPrev = nfCurrentPage - 1 %}
+                        <li class="page-item page-prev{% if nfCurrentPage <= 1 %} disabled{% endif %}">
+                            {% if nfCurrentPage > 1 %}
+                                {% set nfQuery = nfPrev > 1 ? nfBaseQuery|merge({ (nfPageParam): nfPrev }) : nfBaseQuery %}
+                                <a class="page-link" href="?{{ nfQuery|url_encode }}#{{ nfListingId }}" rel="prev">
+                                    <span aria-hidden="true">&lsaquo;</span>
+                                    <span class="nf-blog-pagination-text">{{ 'nfBlog.pagination.prev'|trans|sw_sanitize }}</span>
+                                </a>
+                            {% else %}
+                                <span class="page-link" aria-disabled="true">
+                                    <span aria-hidden="true">&lsaquo;</span>
+                                    <span class="nf-blog-pagination-text">{{ 'nfBlog.pagination.prev'|trans|sw_sanitize }}</span>
+                                </span>
+                            {% endif %}
+                        </li>
+
+                        {% for nfPage in 1..nfTotalPages %}
+                            {% if nfPage == 1 or nfPage == nfTotalPages or (nfPage >= nfCurrentPage - 1 and nfPage <= nfCurrentPage + 1) %}
+                                {% set nfQuery = nfPage > 1 ? nfBaseQuery|merge({ (nfPageParam): nfPage }) : nfBaseQuery %}
+                                <li class="page-item{% if nfPage == nfCurrentPage %} active{% endif %}">
+                                    <a class="page-link"
+                                       href="?{{ nfQuery|url_encode }}#{{ nfListingId }}"
+                                       aria-label="{{ 'nfBlog.pagination.page'|trans({'%page%': nfPage})|striptags }}"
+                                       {% if nfPage == nfCurrentPage %}aria-current="page"{% endif %}>{{ nfPage }}</a>
+                                </li>
+                            {% elseif nfPage == nfCurrentPage - 2 or nfPage == nfCurrentPage + 2 %}
+                                <li class="page-item disabled nf-blog-pagination-ellipsis" aria-hidden="true">
+                                    <span class="page-link">&hellip;</span>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% set nfNext = nfCurrentPage + 1 %}
+                        <li class="page-item page-next{% if nfCurrentPage >= nfTotalPages %} disabled{% endif %}">
+                            {% if nfCurrentPage < nfTotalPages %}
+                                <a class="page-link" href="?{{ nfBaseQuery|merge({ (nfPageParam): nfNext })|url_encode }}#{{ nfListingId }}" rel="next">
+                                    <span class="nf-blog-pagination-text">{{ 'nfBlog.pagination.next'|trans|sw_sanitize }}</span>
+                                    <span aria-hidden="true">&rsaquo;</span>
+                                </a>
+                            {% else %}
+                                <span class="page-link" aria-disabled="true">
+                                    <span class="nf-blog-pagination-text">{{ 'nfBlog.pagination.next'|trans|sw_sanitize }}</span>
+                                    <span aria-hidden="true">&rsaquo;</span>
+                                </span>
+                            {% endif %}
+                        </li>
+                    </ul>
+                </nav>
+            {% endif %}
+        {% endblock %}
+    </div>
+{% endblock %}

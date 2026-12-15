@@ -1,0 +1,100 @@
+{% block nf_blog_author_list %}
+<sw-page class="nf-blog-author-list">
+
+    {% block nf_blog_author_list_search_bar %}
+    <template #search-bar>
+        <sw-search-bar
+            initial-search-type="nf_blog_author"
+            :placeholder="$tc('nf-blog.author.list.placeholderSearchBar')"
+            :initial-search="term"
+            @search="onSearch"
+        />
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_author_list_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>
+            {{ $tc('nf-blog.author.list.textHeadline') }}
+            <span
+                v-if="!isLoading"
+                class="sw-page__smart-bar-amount"
+            >
+                ({{ total }})
+            </span>
+        </h2>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_author_list_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            v-tooltip.bottom="{
+                message: $tc('sw-privileges.tooltip.warning'),
+                disabled: acl.can('nf_blog.creator'),
+                showOnDisabledElements: true
+            }"
+            variant="primary"
+            size="default"
+            :disabled="!acl.can('nf_blog.creator') || undefined"
+            @click="$router.push({ name: 'nf.blog.author.create' })"
+        >
+            {{ $tc('nf-blog.author.list.buttonAdd') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_author_list_language_switch %}
+    <template #language-switch>
+        <sw-language-switch @on-change="onChangeLanguage" />
+    </template>
+    {% endblock %}
+
+    <template #content>
+        {% block nf_blog_author_list_content %}
+        <div class="nf-blog-author-list__content">
+            <nf-blog-navigation-tabs active="author" />
+
+            {% block nf_blog_author_list_grid %}
+            <sw-entity-listing
+                class="nf-blog-author-list__grid"
+                identifier="nf-blog-author-list"
+                detail-route="nf.blog.author.detail"
+                :is-loading="isLoading"
+                :columns="authorColumns"
+                :repository="authorRepository"
+                :items="authors"
+                :criteria-limit="limit"
+                :sort-by="sortBy"
+                :sort-direction="sortDirection"
+                :disable-data-fetching="true"
+                :allow-edit="acl.can('nf_blog.editor') || undefined"
+                :allow-view="acl.can('nf_blog.viewer') || undefined"
+                :allow-inline-edit="acl.can('nf_blog.editor') || undefined"
+                :allow-delete="acl.can('nf_blog.deleter') || undefined"
+                :show-selections="acl.can('nf_blog.deleter') || undefined"
+                @update-records="updateTotal"
+                @page-change="onPageChange"
+                @column-sort="onSortColumn"
+                @items-delete-finish="getList"
+            >
+                <template #preview-name="{ item }">
+                    <sw-media-preview-v2 :source="item.avatarMediaId" />
+                </template>
+            </sw-entity-listing>
+            {% endblock %}
+
+            {% block nf_blog_author_list_empty_state %}
+            <sw-empty-state
+                v-if="!isLoading && !total"
+                :title="$tc('nf-blog.author.list.emptyTitle')"
+                :subline="$tc('nf-blog.author.list.emptySubline')"
+                icon="regular-content"
+                :absolute="false"
+            />
+            {% endblock %}
+        </div>
+        {% endblock %}
+    </template>
+</sw-page>
+{% endblock %}

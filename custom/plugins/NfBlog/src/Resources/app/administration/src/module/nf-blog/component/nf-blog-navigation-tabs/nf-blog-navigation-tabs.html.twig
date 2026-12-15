@@ -1,0 +1,10 @@
+{% block nf_blog_navigation_tabs %}
+<div class="nf-blog-navigation-tabs">
+    <mt-tabs
+        position-identifier="nf-blog-navigation-tabs"
+        :items="tabItems"
+        :default-item="active"
+        @new-item-active="onTabChange"
+    />
+</div>
+{% endblock %}

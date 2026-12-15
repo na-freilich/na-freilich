@@ -1,0 +1,346 @@
+{
+    "global": {
+        "entities": {
+            "nf_blog_post": "Blog post | Blog posts",
+            "nf_blog_category": "Blog category | Blog categories",
+            "nf_blog_author": "Blog author | Blog authors"
+        }
+    },
+    "sw-privileges": {
+        "permissions": {
+            "nf_blog": {
+                "label": "Blog"
+            }
+        }
+    },
+    "apps": {
+        "sw-cms": {
+            "detail": {
+                "label": {
+                    "blockCategory": {
+                        "nf-blog": "Blog"
+                    }
+                }
+            }
+        }
+    },
+    "nf-blog": {
+        "general": {
+            "mainMenuItemGeneral": "Blog",
+            "descriptionTextModule": "Manage blog posts, categories and authors",
+            "tabPosts": "Posts",
+            "tabCategories": "Categories",
+            "tabAuthors": "Authors",
+            "placeholderSelect": "Please select …",
+            "all": "All",
+            "remove": "Remove",
+            "moveUp": "Move up",
+            "moveDown": "Move down",
+            "moveLeft": "Move left",
+            "moveRight": "Move right",
+            "cardCustomFields": "Custom fields"
+        },
+        "post": {
+            "list": {
+                "textHeadline": "Blog posts",
+                "placeholderSearchBar": "Search blog posts …",
+                "buttonAdd": "Add post",
+                "columnTitle": "Title",
+                "columnPublishedAt": "Published at",
+                "columnMainCategory": "Main category",
+                "columnAuthor": "Author",
+                "columnActive": "Active",
+                "columnSticky": "Pinned",
+                "actionDuplicate": "Duplicate",
+                "copySuffix": "(copy)",
+                "notificationDuplicateSuccess": "The post has been duplicated. The copy is inactive.",
+                "notificationDuplicateError": "The post could not be duplicated.",
+                "emptyTitle": "No posts found",
+                "emptySubline": "Create your first post or adjust your search."
+            },
+            "detail": {
+                "textHeadlineNew": "New post",
+                "tabGeneral": "General",
+                "tabSections": "Sections",
+                "tabGallery": "Gallery",
+                "tabProducts": "Products",
+                "tabExtraContent": "Additional content",
+                "tabSeo": "SEO",
+                "tabCustomFields": "Custom fields",
+                "cardContent": "Content",
+                "cardPublishing": "Publishing",
+                "subtitlePublishing": "The publishing date is displayed and used for sorting. Use \"Visible from/until\" to control when the post appears in the shop.",
+                "cardAssignment": "Assignment",
+                "cardMedia": "Images",
+                "cardSections": "Sections",
+                "subtitleSections": "Additional sections with heading, text and image – rendered below the main content.",
+                "cardGallery": "Gallery",
+                "subtitleGallery": "The media title or alt text is used as caption.",
+                "cardProducts": "Products",
+                "cardExtraContent": "Additional content",
+                "subtitleExtraContent": "Rendered below the products or at the end of the post.",
+                "cardSeo": "SEO",
+                "cardCustomFields": "Custom fields",
+                "labelTitle": "Title",
+                "placeholderTitle": "Enter post title …",
+                "labelSlug": "Slug",
+                "helpTextSlug": "Part of the URL. Generated from the title when creating a post (ä → ae, ö → oe, ü → ue, ß → ss).",
+                "labelTeaser": "Teaser",
+                "labelContent": "Content",
+                "labelActive": "Active",
+                "labelSticky": "Pin to top",
+                "helpTextSticky": "Pinned posts are always shown first in lists.",
+                "labelPublishedAt": "Published at",
+                "labelVisibleFrom": "Visible from",
+                "labelVisibleUntil": "Visible until",
+                "labelMainCategory": "Main category",
+                "helpTextMainCategory": "The main category controls visibility (sales channel, customer group, logged-in customers only).",
+                "labelAuthor": "Author",
+                "labelCategories": "Further categories",
+                "labelTags": "Tags",
+                "placeholderTags": "Select or create tags …",
+                "labelCover": "Main image",
+                "helpTextCover": "Large image on the detail page.",
+                "labelTeaserMedia": "Preview image",
+                "helpTextTeaserMedia": "Image in lists and teasers. Falls back to the main image.",
+                "labelProductAssignmentType": "Product assignment",
+                "productAssignmentManual": "Manual selection",
+                "productAssignmentStream": "Dynamic product group",
+                "labelProducts": "Products",
+                "placeholderProducts": "Search products …",
+                "labelProductStream": "Dynamic product group",
+                "helpTextProductStream": "All products of this dynamic product group are shown in the post.",
+                "labelExtraContent": "Additional content",
+                "seoUrlHint": "The SEO URL is configured in Settings → SEO with the route \"frontend.nf_blog.post\" (default template: {template}).",
+                "labelMetaTitle": "Meta title",
+                "labelMetaDescription": "Meta description",
+                "charCounter": "{count} / {max} characters recommended",
+                "labelCanonicalUrl": "Canonical URL",
+                "helpTextCanonicalUrl": "Only fill in if the content actually lives under a different URL.",
+                "labelNoIndex": "Do not index (noindex)",
+                "helpTextNoIndex": "Sets robots \"noindex\" and removes the post from sitemap and RSS feed.",
+                "errorVisibilityRange": "\"Visible until\" must not be before \"Visible from\"."
+            },
+            "sections": {
+                "emptyText": "No sections yet.",
+                "itemTitle": "Section {number}",
+                "labelTitle": "Heading",
+                "labelContent": "Text",
+                "labelImage": "Image",
+                "buttonAdd": "Add section"
+            },
+            "gallery": {
+                "labelUpload": "Add images",
+                "emptyText": "The gallery is still empty."
+            }
+        },
+        "category": {
+            "list": {
+                "textHeadline": "Blog categories",
+                "placeholderSearchBar": "Search blog categories …",
+                "buttonAdd": "Add category",
+                "columnName": "Name",
+                "columnPosition": "Position",
+                "columnSalesChannel": "Sales channel",
+                "columnCustomerGroup": "Customer group",
+                "columnOnlyLoggedIn": "Logged in only",
+                "columnInFeed": "In RSS feed",
+                "emptyTitle": "No categories found",
+                "emptySubline": "Create a category to group posts and control their visibility."
+            },
+            "detail": {
+                "textHeadlineNew": "New category",
+                "cardGeneral": "General",
+                "cardVisibility": "Visibility",
+                "subtitleVisibility": "Applies to all posts that use this category as main category.",
+                "cardLayout": "Layout & navigation",
+                "labelName": "Name",
+                "placeholderName": "Enter category name …",
+                "labelPosition": "Position",
+                "helpTextPosition": "Lower values come first.",
+                "labelDescription": "Description",
+                "labelSalesChannel": "Sales channel",
+                "labelCustomerGroup": "Customer group",
+                "labelOnlyLoggedIn": "Logged-in customers only",
+                "labelInFeed": "Show in RSS feed",
+                "helpTextInFeed": "Posts with this main category appear in the RSS feed.",
+                "labelCmsPage": "Layout for detail pages",
+                "helpTextCmsPage": "Overrides the post detail layout for posts with this main category.",
+                "labelNavigationCategory": "Breadcrumb category",
+                "helpTextNavigationCategory": "Shop category shown in the breadcrumb of the posts."
+            }
+        },
+        "author": {
+            "list": {
+                "textHeadline": "Blog authors",
+                "placeholderSearchBar": "Search blog authors …",
+                "buttonAdd": "Add author",
+                "columnName": "Name",
+                "columnJobTitle": "Job title",
+                "columnWebsiteUrl": "Website",
+                "emptyTitle": "No authors found",
+                "emptySubline": "Create an author to assign them to posts."
+            },
+            "detail": {
+                "textHeadlineNew": "New author",
+                "cardGeneral": "General",
+                "labelName": "Name",
+                "placeholderName": "Enter name …",
+                "labelJobTitle": "Job title",
+                "labelWebsiteUrl": "Website",
+                "labelAvatar": "Profile picture",
+                "labelBio": "Short bio"
+            }
+        }
+    },
+    "sw-cms": {
+        "elements": {
+            "nf-blog-listing": {
+                "label": "Blog post listing",
+                "preview": {
+                    "filterCategories": "Categories",
+                    "filterTags": "Tags",
+                    "filterAuthors": "Authors",
+                    "customTemplate": "Custom template:",
+                    "meta": "12/03/2026 · Category",
+                    "title": "Blog post title",
+                    "teaser": "A short teaser that makes readers curious about the full post."
+                },
+                "config": {
+                    "headlineLayout": "Display",
+                    "headlineSelection": "Selection & sorting",
+                    "headlineFilter": "Filters in the shop",
+                    "labelLayout": "Layout",
+                    "layoutOptions": {
+                        "grid": "Grid",
+                        "list": "List",
+                        "slider": "Slider",
+                        "custom": "Custom template"
+                    },
+                    "labelCustomTemplate": "Twig template for one card",
+                    "helpTextCustomTemplate": "Path to a Twig template, e.g. from your theme. The template receives the variables \"post\" and \"element\".",
+                    "labelColumns": "Columns",
+                    "columnsValue": "{count} columns",
+                    "labelImageDisplay": "Image display",
+                    "imageDisplayOptions": {
+                        "cover": "Fill (crop)",
+                        "contain": "Fit (contain)",
+                        "none": "No image"
+                    },
+                    "labelHeadingLevel": "Heading level",
+                    "labelShowTeaser": "Show teaser",
+                    "labelShowMeta": "Show date and category",
+                    "labelLimit": "Number of posts",
+                    "helpTextLimit": "Posts per page. 0 = all posts.",
+                    "labelPagination": "Show pagination",
+                    "labelSorting": "Sorting",
+                    "sortingOptions": {
+                        "newest": "Newest first",
+                        "oldest": "Oldest first",
+                        "title": "Title (A–Z)"
+                    },
+                    "labelCategory": "Only category",
+                    "labelAuthor": "Only author",
+                    "labelTags": "Only tags",
+                    "placeholderAll": "All",
+                    "labelPosts": "Manual selection",
+                    "helpTextPosts": "If set, exactly these posts are shown in this order.",
+                    "placeholderPosts": "Search posts …",
+                    "labelFilterCategories": "Show category filter",
+                    "labelFilterTags": "Show tag filter",
+                    "labelFilterAuthors": "Show author filter"
+                }
+            },
+            "nf-blog-post-part": {
+                "label": "Blog post – part",
+                "preview": {
+                    "badge": "Blog post",
+                    "title": "Blog post title",
+                    "teaser": "A short teaser that makes readers curious about the full post.",
+                    "paragraph": "This is where the post text goes. In the shop, the actual content of the requested post is rendered here.",
+                    "sectionTitle": "Section {number}",
+                    "caption": "Caption",
+                    "productName": "Product name",
+                    "authorName": "Jane Doe",
+                    "authorBio": "Short bio of the author.",
+                    "share": "Share:",
+                    "relatedTitle": "Related post",
+                    "metaDate": "12/03/2026",
+                    "metaAuthor": "Jane Doe",
+                    "metaCategories": "Category",
+                    "metaTags": "#tag",
+                    "metaReadingTime": "4 min read"
+                },
+                "config": {
+                    "labelPart": "Part",
+                    "helpTextPart": "Which part of the requested post is rendered here.",
+                    "partOptions": {
+                        "title": "Title",
+                        "teaser": "Teaser",
+                        "image": "Image",
+                        "meta": "Meta data",
+                        "content": "Content",
+                        "extraContent": "Additional content",
+                        "sections": "Sections",
+                        "gallery": "Gallery",
+                        "products": "Products",
+                        "author": "Author",
+                        "share": "Share",
+                        "tags": "Tags",
+                        "related": "Related posts"
+                    },
+                    "labelHeadingLevel": "Heading level",
+                    "helpTextHeadingLevelTitle": "HTML level of the post title.",
+                    "helpTextHeadingLevelSection": "HTML level of the heading of this part.",
+                    "labelImageSource": "Image source",
+                    "imageSourceOptions": {
+                        "cover": "Main image",
+                        "teaser": "Preview image"
+                    },
+                    "labelImageDisplay": "Image display",
+                    "imageDisplayOptions": {
+                        "cover": "Fill (crop)",
+                        "contain": "Fit (contain)",
+                        "natural": "Original size"
+                    },
+                    "labelImageMinHeight": "Minimum height (px)",
+                    "labelMetaShowDate": "Show date",
+                    "labelMetaShowAuthor": "Show author",
+                    "labelMetaShowCategories": "Show categories",
+                    "labelMetaShowTags": "Show tags",
+                    "labelMetaShowReadingTime": "Show reading time",
+                    "labelAuthorShowAvatar": "Show profile picture",
+                    "labelAuthorShowBio": "Show short bio",
+                    "labelProductBoxLayout": "Product box layout",
+                    "productBoxLayoutOptions": {
+                        "standard": "Standard",
+                        "image": "Big image",
+                        "minimal": "Minimal"
+                    },
+                    "labelProductDisplayMode": "Product image display",
+                    "productDisplayModeOptions": {
+                        "standard": "Standard",
+                        "cover": "Fill (crop)",
+                        "contain": "Fit (contain)"
+                    },
+                    "labelProductMinWidth": "Minimum width of a product box (px)",
+                    "labelGalleryColumns": "Columns",
+                    "galleryColumnsValue": "{count} columns",
+                    "labelGalleryShowCaptions": "Show captions",
+                    "labelRelatedLimit": "Number of related posts",
+                    "textNoOptions": "There are no further settings for this part."
+                }
+            }
+        },
+        "blocks": {
+            "nf-blog-listing": {
+                "label": "Blog post listing",
+                "previewLabel": "Blog listing"
+            },
+            "nf-blog-post-part": {
+                "label": "Blog post – part",
+                "previewLabel": "Blog post"
+            }
+        }
+    }
+}

@@ -1,0 +1,56 @@
+{#
+    NfBlog – post image (cover or teaser image)
+    Expects: post (PostEntity)
+    Options (opts):
+      source    'cover' | 'teaser' (teaser falls back to cover)   default 'cover'
+      display   'cover' | 'contain' | 'natural'                    default 'cover'
+      minHeight int px (only for cover/contain)                    default null
+      sizes     string for the img sizes attribute                 default '100vw'
+      loading   'lazy' | 'eager'                                   default 'lazy'
+      class     additional figure classes
+      caption   bool – show media title as figcaption              default false
+#}
+{% block nf_blog_partial_image %}
+    {% set o = opts ?? {} %}
+    {% set nfSource = o.source ?? 'cover' %}
+    {% set nfDisplay = o.display ?? 'cover' %}
+    {% if nfDisplay not in ['cover', 'contain', 'natural'] %}
+        {% set nfDisplay = 'cover' %}
+    {% endif %}
+    {% set nfMinHeight = o.minHeight ?? null %}
+
+    {% set nfMedia = post ? post.cover : null %}
+    {% if post and nfSource == 'teaser' and post.teaserMedia %}
+        {% set nfMedia = post.teaserMedia %}
+    {% endif %}
+
+    {% if nfMedia and nfMedia.url %}
+        {% set nfAlt = nfMedia.translated.alt ?: post.translated.title %}
+        <figure class="nf-blog-image nf-blog-image--{{ nfDisplay }}{% if o.class ?? false %} {{ o.class }}{% endif %}"
+            {% if nfMinHeight and nfDisplay != 'natural' %} style="--nf-blog-image-min-height: {{ nfMinHeight|abs|round }}px;"{% endif %}>
+            {% block nf_blog_partial_image_media %}
+                {% if nfMedia.mediaType and nfMedia.mediaType.name == 'VIDEO' %}
+                    {% sw_include '@Storefront/storefront/utilities/video.html.twig' with {
+                        media: nfMedia,
+                        attributes: { class: 'nf-blog-image-media', title: nfMedia.translated.title ?: '' }
+                    } %}
+                {% else %}
+                    {% sw_thumbnails 'nf-blog-image-thumbnails' with {
+                        media: nfMedia,
+                        sizes: { default: o.sizes ?? '100vw' },
+                        attributes: {
+                            class: 'nf-blog-image-media',
+                            alt: nfAlt,
+                            title: nfMedia.translated.title ?: '',
+                            loading: o.loading ?? 'lazy'
+                        }
+                    } %}
+                {% endif %}
+            {% endblock %}
+
+            {% if (o.caption ?? false) and nfMedia.translated.title %}
+                <figcaption class="nf-blog-image-caption">{{ nfMedia.translated.title }}</figcaption>
+            {% endif %}
+        </figure>
+    {% endif %}
+{% endblock %}

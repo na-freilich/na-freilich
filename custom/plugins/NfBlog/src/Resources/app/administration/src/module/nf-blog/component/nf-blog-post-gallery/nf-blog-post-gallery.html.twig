@@ -1,0 +1,110 @@
+{% block nf_blog_post_gallery %}
+<div class="nf-blog-post-gallery">
+    <sw-upload-listener
+        :upload-tag="uploadTag"
+        auto-upload
+        @media-upload-finish="onUploadFinish"
+    />
+
+    {% block nf_blog_post_gallery_upload %}
+    <sw-media-upload-v2
+        variant="regular"
+        :upload-tag="uploadTag"
+        :label="$tc('nf-blog.post.gallery.labelUpload')"
+        default-folder="nf_blog_post"
+        allow-multi-select
+        :disabled="disabled || undefined"
+        @media-drop="onMediaDrop"
+        @media-upload-sidebar-open="onOpenMediaModal"
+    />
+    {% endblock %}
+
+    {% block nf_blog_post_gallery_empty %}
+    <p
+        v-if="sortedGallery.length === 0"
+        class="nf-blog-post-gallery__empty"
+    >
+        {{ $tc('nf-blog.post.gallery.emptyText') }}
+    </p>
+    {% endblock %}
+
+    {% block nf_blog_post_gallery_grid %}
+    <div
+        v-else
+        class="nf-blog-post-gallery__grid"
+    >
+        <div
+            v-for="(item, index) in sortedGallery"
+            :key="item.id"
+            class="nf-blog-post-gallery__item"
+        >
+            <sw-media-preview-v2
+                class="nf-blog-post-gallery__preview"
+                :source="item.mediaId"
+            />
+
+            <div class="nf-blog-post-gallery__caption">
+                {{ item.media?.translated?.title || item.media?.translated?.alt || item.media?.fileName || '' }}
+            </div>
+
+            <div class="nf-blog-post-gallery__actions">
+                <mt-button
+                    variant="secondary"
+                    size="x-small"
+                    square
+                    :title="$tc('nf-blog.general.moveLeft')"
+                    :aria-label="$tc('nf-blog.general.moveLeft')"
+                    :disabled="disabled || index === 0 || undefined"
+                    @click="onMove(item, -1)"
+                >
+                    <mt-icon
+                        name="regular-chevron-left-xs"
+                        size="10px"
+                    />
+                </mt-button>
+
+                <mt-button
+                    variant="secondary"
+                    size="x-small"
+                    square
+                    :title="$tc('nf-blog.general.moveRight')"
+                    :aria-label="$tc('nf-blog.general.moveRight')"
+                    :disabled="disabled || index === sortedGallery.length - 1 || undefined"
+                    @click="onMove(item, 1)"
+                >
+                    <mt-icon
+                        name="regular-chevron-right-xs"
+                        size="10px"
+                    />
+                </mt-button>
+
+                <mt-button
+                    variant="critical"
+                    size="x-small"
+                    square
+                    :title="$tc('nf-blog.general.remove')"
+                    :aria-label="$tc('nf-blog.general.remove')"
+                    :disabled="disabled || undefined"
+                    @click="onRemove(item)"
+                >
+                    <mt-icon
+                        name="regular-trash"
+                        size="10px"
+                    />
+                </mt-button>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block nf_blog_post_gallery_modal %}
+    <sw-media-modal-v2
+        v-if="showMediaModal"
+        allow-multi-select
+        entity-context="nf_blog_post"
+        @media-modal-selection-change="onMediaSelection"
+        @modal-close="onCloseMediaModal"
+    />
+    {% endblock %}
+</div>
+{% endblock %}

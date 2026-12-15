@@ -1,0 +1,177 @@
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <!-- ===== Entities ===== -->
+        <service id="NaFreilich\Blog\Core\Content\Post\PostDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_post"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Post\Aggregate\PostTranslation\PostTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_post_translation"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Post\Aggregate\PostCategory\PostCategoryDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_post_category"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Post\Aggregate\PostProduct\PostProductDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_post_product"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Post\Aggregate\PostTag\PostTagDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_post_tag"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Post\Aggregate\PostSection\PostSectionDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_post_section"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Post\Aggregate\PostSectionTranslation\PostSectionTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_post_section_translation"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Post\Aggregate\PostMedia\PostMediaDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_post_media"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Category\CategoryDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_category"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Category\Aggregate\CategoryTranslation\CategoryTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_category_translation"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Author\AuthorDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_author"/>
+        </service>
+        <service id="NaFreilich\Blog\Core\Content\Author\Aggregate\AuthorTranslation\AuthorTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="nf_blog_author_translation"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Core\Content\Extension\ProductExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <!-- ===== Services ===== -->
+        <service id="NaFreilich\Blog\Service\BlogConfig">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Service\PostCriteriaBuilder"/>
+
+        <service id="NaFreilich\Blog\Service\PostProductLoader">
+            <argument type="service" id="sales_channel.product.repository"/>
+            <argument type="service" id="Shopware\Core\Content\ProductStream\Service\ProductStreamBuilder"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Service\RelatedPostLoader">
+            <argument type="service" id="nf_blog_post.repository"/>
+            <argument type="service" id="NaFreilich\Blog\Service\PostCriteriaBuilder"/>
+        </service>
+
+        <!-- ===== Store API ===== -->
+        <service id="NaFreilich\Blog\Route\PostListRoute" public="true">
+            <argument type="service" id="nf_blog_post.repository"/>
+            <argument type="service" id="NaFreilich\Blog\Service\PostCriteriaBuilder"/>
+            <argument type="service" id="event_dispatcher"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Route\PostDetailRoute" public="true">
+            <argument type="service" id="nf_blog_post.repository"/>
+            <argument type="service" id="NaFreilich\Blog\Service\PostCriteriaBuilder"/>
+            <argument type="service" id="NaFreilich\Blog\Service\PostProductLoader"/>
+            <argument type="service" id="event_dispatcher"/>
+        </service>
+
+        <!-- ===== Storefront ===== -->
+        <service id="NaFreilich\Blog\Storefront\Page\BlogPostPageLoader">
+            <argument type="service" id="Shopware\Storefront\Page\GenericPageLoader"/>
+            <argument type="service" id="NaFreilich\Blog\Route\PostDetailRoute"/>
+            <argument type="service" id="Shopware\Core\Content\Cms\SalesChannel\SalesChannelCmsPageLoader"/>
+            <argument type="service" id="sales_channel.category.repository"/>
+            <argument type="service" id="NaFreilich\Blog\Service\RelatedPostLoader"/>
+            <argument type="service" id="NaFreilich\Blog\Service\BlogConfig"/>
+            <argument type="service" id="event_dispatcher"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Storefront\Controller\BlogController" public="true">
+            <argument type="service" id="NaFreilich\Blog\Storefront\Page\BlogPostPageLoader"/>
+            <argument type="service" id="nf_blog_post.repository"/>
+            <argument type="service" id="NaFreilich\Blog\Service\PostCriteriaBuilder"/>
+            <argument type="service" id="NaFreilich\Blog\Service\BlogConfig"/>
+            <argument type="service" id="event_dispatcher"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
+        <!-- ===== CMS ===== -->
+        <service id="NaFreilich\Blog\Cms\PostListingCmsElementResolver">
+            <argument type="service" id="NaFreilich\Blog\Route\PostListRoute"/>
+            <argument type="service" id="NaFreilich\Blog\Service\PostCriteriaBuilder"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Cms\PostPartCmsElementResolver">
+            <argument type="service" id="NaFreilich\Blog\Service\RelatedPostLoader"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <!-- ===== SEO & Sitemap ===== -->
+        <service id="NaFreilich\Blog\Seo\PostSeoUrlRoute">
+            <argument type="service" id="NaFreilich\Blog\Core\Content\Post\PostDefinition"/>
+            <tag name="shopware.seo_url.route"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Seo\PostIndexer">
+            <argument type="service" id="Shopware\Core\Framework\DataAbstractionLayer\Dbal\Common\IteratorFactory"/>
+            <argument type="service" id="nf_blog_post.repository"/>
+            <argument type="service" id="Shopware\Core\Content\Seo\SeoUrlUpdater"/>
+            <tag name="shopware.entity_indexer"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Sitemap\PostUrlProvider">
+            <argument type="service" id="nf_blog_post.repository"/>
+            <argument type="service" id="NaFreilich\Blog\Service\PostCriteriaBuilder"/>
+            <argument type="service" id="NaFreilich\Blog\Service\BlogConfig"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="router"/>
+            <tag name="shopware.sitemap_url_provider"/>
+        </service>
+
+        <!-- ===== Subscriber ===== -->
+        <service id="NaFreilich\Blog\Subscriber\CacheInvalidationSubscriber">
+            <argument type="service" id="Shopware\Core\Framework\Adapter\Cache\CacheInvalidator"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Subscriber\ProductPageSubscriber">
+            <argument type="service" id="nf_blog_post.repository"/>
+            <argument type="service" id="NaFreilich\Blog\Service\PostCriteriaBuilder"/>
+            <argument type="service" id="NaFreilich\Blog\Service\BlogConfig"/>
+            <argument type="service" id="event_dispatcher"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Subscriber\SearchSubscriber">
+            <argument type="service" id="nf_blog_post.repository"/>
+            <argument type="service" id="NaFreilich\Blog\Service\PostCriteriaBuilder"/>
+            <argument type="service" id="NaFreilich\Blog\Service\BlogConfig"/>
+            <argument type="service" id="event_dispatcher"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Subscriber\UnusedMediaSubscriber">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <!-- ===== Scheduled task ===== -->
+        <service id="NaFreilich\Blog\ScheduledTask\VisibilityRefreshTask">
+            <tag name="shopware.scheduled.task"/>
+        </service>
+
+        <service id="NaFreilich\Blog\ScheduledTask\VisibilityRefreshTaskHandler">
+            <argument type="service" id="scheduled_task.repository"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Shopware\Core\Framework\Adapter\Cache\CacheInvalidator"/>
+            <tag name="messenger.message_handler"/>
+        </service>
+    </services>
+</container>

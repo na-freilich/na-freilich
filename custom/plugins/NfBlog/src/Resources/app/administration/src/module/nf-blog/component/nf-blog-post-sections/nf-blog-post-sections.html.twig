@@ -1,0 +1,116 @@
+{% block nf_blog_post_sections %}
+<div class="nf-blog-post-sections">
+
+    {% block nf_blog_post_sections_empty %}
+    <p
+        v-if="sortedSections.length === 0"
+        class="nf-blog-post-sections__empty"
+    >
+        {{ $tc('nf-blog.post.sections.emptyText') }}
+    </p>
+    {% endblock %}
+
+    {% block nf_blog_post_sections_list %}
+    <div
+        v-for="(section, index) in sortedSections"
+        :key="section.id"
+        class="nf-blog-post-sections__item"
+    >
+        {% block nf_blog_post_sections_item_header %}
+        <div class="nf-blog-post-sections__item-header">
+            <strong class="nf-blog-post-sections__item-title">
+                {{ $tc('nf-blog.post.sections.itemTitle', 0, { number: index + 1 }) }}
+            </strong>
+
+            <div class="nf-blog-post-sections__item-actions">
+                <mt-button
+                    variant="secondary"
+                    size="small"
+                    square
+                    :title="$tc('nf-blog.general.moveUp')"
+                    :aria-label="$tc('nf-blog.general.moveUp')"
+                    :disabled="disabled || index === 0 || undefined"
+                    @click="onMove(section, -1)"
+                >
+                    <mt-icon
+                        name="regular-chevron-up-xs"
+                        size="12px"
+                    />
+                </mt-button>
+
+                <mt-button
+                    variant="secondary"
+                    size="small"
+                    square
+                    :title="$tc('nf-blog.general.moveDown')"
+                    :aria-label="$tc('nf-blog.general.moveDown')"
+                    :disabled="disabled || index === sortedSections.length - 1 || undefined"
+                    @click="onMove(section, 1)"
+                >
+                    <mt-icon
+                        name="regular-chevron-down-xs"
+                        size="12px"
+                    />
+                </mt-button>
+
+                <mt-button
+                    variant="critical"
+                    size="small"
+                    :disabled="disabled || undefined"
+                    @click="onRemoveSection(section)"
+                >
+                    {{ $tc('nf-blog.general.remove') }}
+                </mt-button>
+            </div>
+        </div>
+        {% endblock %}
+
+        {% block nf_blog_post_sections_item_fields %}
+        <div class="nf-blog-post-sections__item-body">
+            <div class="nf-blog-post-sections__item-text">
+                <mt-text-field
+                    v-model="section.title"
+                    :label="$tc('nf-blog.post.sections.labelTitle')"
+                    :disabled="disabled || undefined"
+                />
+
+                <mt-text-editor
+                    v-model="section.content"
+                    :label="$tc('nf-blog.post.sections.labelContent')"
+                    sanitize-input
+                    sanitize-field-name="nf_blog_post_section_translation.content"
+                    :disabled="disabled || undefined"
+                />
+            </div>
+
+            <div class="nf-blog-post-sections__item-media">
+                <nf-blog-media-field
+                    v-model:media-id="section.mediaId"
+                    :upload-tag="uploadTag(section)"
+                    :label="$tc('nf-blog.post.sections.labelImage')"
+                    :disabled="disabled"
+                />
+            </div>
+        </div>
+        {% endblock %}
+    </div>
+    {% endblock %}
+
+    {% block nf_blog_post_sections_add %}
+    <mt-button
+        variant="secondary"
+        size="default"
+        :disabled="disabled || undefined"
+        @click="onAddSection"
+    >
+        <template #iconFront>
+            <mt-icon
+                name="regular-plus-xs"
+                size="12px"
+            />
+        </template>
+        {{ $tc('nf-blog.post.sections.buttonAdd') }}
+    </mt-button>
+    {% endblock %}
+</div>
+{% endblock %}

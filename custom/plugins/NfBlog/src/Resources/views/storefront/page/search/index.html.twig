@@ -1,0 +1,29 @@
+{% sw_extends '@Storefront/storefront/page/search/index.html.twig' %}
+
+{#
+    NfBlog – blog hits on the search result page, below the product results.
+    Placed outside search-pagelet.html.twig on purpose: the product pagelet is reloaded via AJAX on filter changes.
+#}
+
+{% block page_search %}
+    {{ parent() }}
+
+    {% set nfBlogSearch = page.extensions.nfBlogSearch ?? null %}
+    {% if nfBlogSearch and nfBlogSearch|length > 0 %}
+        {% block page_search_nf_blog %}
+            <section class="nf-blog-search" aria-labelledby="nf-blog-search-title">
+                <h2 class="nf-blog-search-title" id="nf-blog-search-title">{{ 'nfBlog.search.title'|trans|sw_sanitize }}</h2>
+                <div class="nf-blog-grid" style="--nf-blog-columns: 3;" role="list">
+                    {% for nfPost in nfBlogSearch %}
+                        <div class="nf-blog-grid-item" role="listitem">
+                            {% sw_include '@Storefront/storefront/page/nf-blog/partials/post-card.html.twig' with {
+                                post: nfPost,
+                                opts: { variant: 'grid', imageDisplay: 'cover', headingLevel: 'h3', showTeaser: true, showMeta: true }
+                            } %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

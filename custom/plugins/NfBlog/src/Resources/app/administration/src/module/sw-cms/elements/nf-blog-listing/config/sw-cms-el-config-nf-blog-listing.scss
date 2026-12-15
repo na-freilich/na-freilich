@@ -1,0 +1,11 @@
+.sw-cms-el-config-nf-blog-listing {
+    &__headline {
+        margin: 24px 0 16px;
+        font-size: 16px;
+        font-weight: 600;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+}

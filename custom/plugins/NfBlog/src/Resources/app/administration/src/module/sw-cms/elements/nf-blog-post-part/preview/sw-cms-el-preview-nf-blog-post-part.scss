@@ -1,0 +1,38 @@
+.sw-cms-el-preview-nf-blog-post-part {
+    padding: 12px;
+    background: #fff;
+
+    &__title {
+        width: 70%;
+        height: 10px;
+        margin-bottom: 6px;
+        border-radius: 2px;
+        background: #52667a;
+    }
+
+    &__meta {
+        width: 40%;
+        height: 4px;
+        margin-bottom: 8px;
+        border-radius: 2px;
+        background: #a2b1bf;
+    }
+
+    &__image {
+        height: 48px;
+        margin-bottom: 8px;
+        border-radius: 3px;
+        background: #d1d9e0;
+    }
+
+    &__line {
+        height: 4px;
+        margin-bottom: 4px;
+        border-radius: 2px;
+        background: #e9edf0;
+
+        &.is--short {
+            width: 60%;
+        }
+    }
+}

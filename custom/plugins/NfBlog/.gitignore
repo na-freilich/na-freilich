@@ -1,0 +1,4 @@
+node_modules/
+src/Resources/app/administration/node_modules/
+src/Resources/app/storefront/node_modules/
+*.zip

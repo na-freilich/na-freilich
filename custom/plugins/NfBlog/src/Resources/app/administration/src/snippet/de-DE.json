@@ -1,0 +1,346 @@
+{
+    "global": {
+        "entities": {
+            "nf_blog_post": "Blogbeitrag | Blogbeiträge",
+            "nf_blog_category": "Blogkategorie | Blogkategorien",
+            "nf_blog_author": "Blogautor | Blogautoren"
+        }
+    },
+    "sw-privileges": {
+        "permissions": {
+            "nf_blog": {
+                "label": "Blog"
+            }
+        }
+    },
+    "apps": {
+        "sw-cms": {
+            "detail": {
+                "label": {
+                    "blockCategory": {
+                        "nf-blog": "Blog"
+                    }
+                }
+            }
+        }
+    },
+    "nf-blog": {
+        "general": {
+            "mainMenuItemGeneral": "Blog",
+            "descriptionTextModule": "Beiträge, Kategorien und Autoren des Blogs verwalten",
+            "tabPosts": "Beiträge",
+            "tabCategories": "Kategorien",
+            "tabAuthors": "Autoren",
+            "placeholderSelect": "Bitte auswählen …",
+            "all": "Alle",
+            "remove": "Entfernen",
+            "moveUp": "Nach oben",
+            "moveDown": "Nach unten",
+            "moveLeft": "Nach links",
+            "moveRight": "Nach rechts",
+            "cardCustomFields": "Zusatzfelder"
+        },
+        "post": {
+            "list": {
+                "textHeadline": "Blogbeiträge",
+                "placeholderSearchBar": "Blogbeiträge durchsuchen …",
+                "buttonAdd": "Beitrag anlegen",
+                "columnTitle": "Titel",
+                "columnPublishedAt": "Veröffentlicht am",
+                "columnMainCategory": "Hauptkategorie",
+                "columnAuthor": "Autor",
+                "columnActive": "Aktiv",
+                "columnSticky": "Angepinnt",
+                "actionDuplicate": "Duplizieren",
+                "copySuffix": "(Kopie)",
+                "notificationDuplicateSuccess": "Der Beitrag wurde dupliziert. Die Kopie ist inaktiv.",
+                "notificationDuplicateError": "Der Beitrag konnte nicht dupliziert werden.",
+                "emptyTitle": "Keine Beiträge gefunden",
+                "emptySubline": "Lege deinen ersten Beitrag an oder passe die Suche an."
+            },
+            "detail": {
+                "textHeadlineNew": "Neuer Beitrag",
+                "tabGeneral": "Allgemein",
+                "tabSections": "Abschnitte",
+                "tabGallery": "Galerie",
+                "tabProducts": "Produkte",
+                "tabExtraContent": "Zusatzinhalt",
+                "tabSeo": "SEO",
+                "tabCustomFields": "Zusatzfelder",
+                "cardContent": "Inhalt",
+                "cardPublishing": "Veröffentlichung",
+                "subtitlePublishing": "Das Veröffentlichungsdatum wird angezeigt und für die Sortierung genutzt. Mit „Sichtbar ab/bis“ steuerst du, wann der Beitrag im Shop erscheint.",
+                "cardAssignment": "Zuordnung",
+                "cardMedia": "Bilder",
+                "cardSections": "Abschnitte",
+                "subtitleSections": "Zusätzliche Abschnitte mit Überschrift, Text und Bild – sie werden unter dem Hauptinhalt ausgegeben.",
+                "cardGallery": "Galerie",
+                "subtitleGallery": "Als Bildunterschrift wird der Titel bzw. Alt-Text des Mediums verwendet.",
+                "cardProducts": "Produkte",
+                "cardExtraContent": "Zusatzinhalt",
+                "subtitleExtraContent": "Wird unterhalb der Produkte bzw. am Ende des Beitrags ausgegeben.",
+                "cardSeo": "SEO",
+                "cardCustomFields": "Zusatzfelder",
+                "labelTitle": "Titel",
+                "placeholderTitle": "Titel des Beitrags eingeben …",
+                "labelSlug": "Slug",
+                "helpTextSlug": "Teil der URL. Wird beim Anlegen automatisch aus dem Titel erzeugt (ä → ae, ö → oe, ü → ue, ß → ss).",
+                "labelTeaser": "Teaser",
+                "labelContent": "Inhalt",
+                "labelActive": "Aktiv",
+                "labelSticky": "Oben anpinnen",
+                "helpTextSticky": "Angepinnte Beiträge stehen in Listen immer oben.",
+                "labelPublishedAt": "Veröffentlicht am",
+                "labelVisibleFrom": "Sichtbar ab",
+                "labelVisibleUntil": "Sichtbar bis",
+                "labelMainCategory": "Hauptkategorie",
+                "helpTextMainCategory": "Die Hauptkategorie steuert die Sichtbarkeit (Verkaufskanal, Kundengruppe, nur für angemeldete Kunden).",
+                "labelAuthor": "Autor",
+                "labelCategories": "Weitere Kategorien",
+                "labelTags": "Tags",
+                "placeholderTags": "Tags auswählen oder neu anlegen …",
+                "labelCover": "Hauptbild",
+                "helpTextCover": "Großes Bild auf der Detailseite.",
+                "labelTeaserMedia": "Vorschaubild",
+                "helpTextTeaserMedia": "Bild in Listen und Teasern. Ist keines gesetzt, wird das Hauptbild verwendet.",
+                "labelProductAssignmentType": "Produktzuordnung",
+                "productAssignmentManual": "Manuelle Auswahl",
+                "productAssignmentStream": "Dynamische Produktgruppe",
+                "labelProducts": "Produkte",
+                "placeholderProducts": "Produkte suchen …",
+                "labelProductStream": "Dynamische Produktgruppe",
+                "helpTextProductStream": "Alle Produkte dieser dynamischen Produktgruppe werden im Beitrag angezeigt.",
+                "labelExtraContent": "Zusatzinhalt",
+                "seoUrlHint": "Die SEO-URL wird unter Einstellungen → SEO mit der Route „frontend.nf_blog.post“ konfiguriert (Standard-Vorlage: {template}).",
+                "labelMetaTitle": "Meta-Titel",
+                "labelMetaDescription": "Meta-Beschreibung",
+                "charCounter": "{count} / {max} Zeichen empfohlen",
+                "labelCanonicalUrl": "Canonical-URL",
+                "helpTextCanonicalUrl": "Nur ausfüllen, wenn der Inhalt eigentlich unter einer anderen URL zu finden ist.",
+                "labelNoIndex": "Nicht indexieren (noindex)",
+                "helpTextNoIndex": "Setzt robots „noindex“ und nimmt den Beitrag aus Sitemap und RSS-Feed.",
+                "errorVisibilityRange": "„Sichtbar bis“ darf nicht vor „Sichtbar ab“ liegen."
+            },
+            "sections": {
+                "emptyText": "Noch keine Abschnitte angelegt.",
+                "itemTitle": "Abschnitt {number}",
+                "labelTitle": "Überschrift",
+                "labelContent": "Text",
+                "labelImage": "Bild",
+                "buttonAdd": "Abschnitt hinzufügen"
+            },
+            "gallery": {
+                "labelUpload": "Bilder hinzufügen",
+                "emptyText": "Die Galerie ist noch leer."
+            }
+        },
+        "category": {
+            "list": {
+                "textHeadline": "Blogkategorien",
+                "placeholderSearchBar": "Blogkategorien durchsuchen …",
+                "buttonAdd": "Kategorie anlegen",
+                "columnName": "Name",
+                "columnPosition": "Position",
+                "columnSalesChannel": "Verkaufskanal",
+                "columnCustomerGroup": "Kundengruppe",
+                "columnOnlyLoggedIn": "Nur angemeldet",
+                "columnInFeed": "Im RSS-Feed",
+                "emptyTitle": "Keine Kategorien gefunden",
+                "emptySubline": "Lege eine Kategorie an, um Beiträge zu gruppieren und ihre Sichtbarkeit zu steuern."
+            },
+            "detail": {
+                "textHeadlineNew": "Neue Kategorie",
+                "cardGeneral": "Allgemein",
+                "cardVisibility": "Sichtbarkeit",
+                "subtitleVisibility": "Gilt für alle Beiträge, die diese Kategorie als Hauptkategorie haben.",
+                "cardLayout": "Layout & Navigation",
+                "labelName": "Name",
+                "placeholderName": "Namen der Kategorie eingeben …",
+                "labelPosition": "Position",
+                "helpTextPosition": "Kleinere Werte stehen weiter vorne.",
+                "labelDescription": "Beschreibung",
+                "labelSalesChannel": "Verkaufskanal",
+                "labelCustomerGroup": "Kundengruppe",
+                "labelOnlyLoggedIn": "Nur für angemeldete Kunden",
+                "labelInFeed": "Im RSS-Feed anzeigen",
+                "helpTextInFeed": "Beiträge dieser Hauptkategorie erscheinen im RSS-Feed.",
+                "labelCmsPage": "Layout für Detailseiten",
+                "helpTextCmsPage": "Überschreibt das Layout der Beitrags-Detailseite für Beiträge dieser Hauptkategorie.",
+                "labelNavigationCategory": "Kategorie für Breadcrumb",
+                "helpTextNavigationCategory": "Shop-Kategorie, die in der Breadcrumb der Beiträge angezeigt wird."
+            }
+        },
+        "author": {
+            "list": {
+                "textHeadline": "Blogautoren",
+                "placeholderSearchBar": "Blogautoren durchsuchen …",
+                "buttonAdd": "Autor anlegen",
+                "columnName": "Name",
+                "columnJobTitle": "Position / Funktion",
+                "columnWebsiteUrl": "Website",
+                "emptyTitle": "Keine Autoren gefunden",
+                "emptySubline": "Lege einen Autor an, um ihn Beiträgen zuzuordnen."
+            },
+            "detail": {
+                "textHeadlineNew": "Neuer Autor",
+                "cardGeneral": "Allgemein",
+                "labelName": "Name",
+                "placeholderName": "Namen eingeben …",
+                "labelJobTitle": "Position / Funktion",
+                "labelWebsiteUrl": "Website",
+                "labelAvatar": "Profilbild",
+                "labelBio": "Kurzbiografie"
+            }
+        }
+    },
+    "sw-cms": {
+        "elements": {
+            "nf-blog-listing": {
+                "label": "Blog-Beitragsliste",
+                "preview": {
+                    "filterCategories": "Kategorien",
+                    "filterTags": "Tags",
+                    "filterAuthors": "Autoren",
+                    "customTemplate": "Eigenes Template:",
+                    "meta": "12.03.2026 · Kategorie",
+                    "title": "Titel des Blogbeitrags",
+                    "teaser": "Ein kurzer Teaser, der neugierig auf den ganzen Beitrag macht."
+                },
+                "config": {
+                    "headlineLayout": "Darstellung",
+                    "headlineSelection": "Auswahl & Sortierung",
+                    "headlineFilter": "Filter im Shop",
+                    "labelLayout": "Layout",
+                    "layoutOptions": {
+                        "grid": "Raster",
+                        "list": "Liste",
+                        "slider": "Slider",
+                        "custom": "Eigenes Template"
+                    },
+                    "labelCustomTemplate": "Twig-Template für eine Karte",
+                    "helpTextCustomTemplate": "Pfad zu einem Twig-Template, z. B. aus dem Theme. Das Template erhält die Variablen „post“ und „element“.",
+                    "labelColumns": "Spalten",
+                    "columnsValue": "{count} Spalten",
+                    "labelImageDisplay": "Bilddarstellung",
+                    "imageDisplayOptions": {
+                        "cover": "Füllend (zuschneiden)",
+                        "contain": "Vollständig (einpassen)",
+                        "none": "Kein Bild"
+                    },
+                    "labelHeadingLevel": "Überschrift-Ebene",
+                    "labelShowTeaser": "Teaser anzeigen",
+                    "labelShowMeta": "Datum und Kategorie anzeigen",
+                    "labelLimit": "Anzahl Beiträge",
+                    "helpTextLimit": "Beiträge pro Seite. 0 = alle Beiträge.",
+                    "labelPagination": "Seitennavigation anzeigen",
+                    "labelSorting": "Sortierung",
+                    "sortingOptions": {
+                        "newest": "Neueste zuerst",
+                        "oldest": "Älteste zuerst",
+                        "title": "Titel (A–Z)"
+                    },
+                    "labelCategory": "Nur Kategorie",
+                    "labelAuthor": "Nur Autor",
+                    "labelTags": "Nur Tags",
+                    "placeholderAll": "Alle",
+                    "labelPosts": "Manuelle Auswahl",
+                    "helpTextPosts": "Wenn gesetzt, werden genau diese Beiträge in dieser Reihenfolge angezeigt.",
+                    "placeholderPosts": "Beiträge suchen …",
+                    "labelFilterCategories": "Kategorie-Filter anzeigen",
+                    "labelFilterTags": "Tag-Filter anzeigen",
+                    "labelFilterAuthors": "Autoren-Filter anzeigen"
+                }
+            },
+            "nf-blog-post-part": {
+                "label": "Blogbeitrag – Bereich",
+                "preview": {
+                    "badge": "Blogbeitrag",
+                    "title": "Titel des Blogbeitrags",
+                    "teaser": "Ein kurzer Teaser, der neugierig auf den ganzen Beitrag macht.",
+                    "paragraph": "Hier steht der Text des Beitrags. Im Shop wird an dieser Stelle der echte Inhalt des aufgerufenen Beitrags ausgegeben.",
+                    "sectionTitle": "Abschnitt {number}",
+                    "caption": "Bildunterschrift",
+                    "productName": "Produktname",
+                    "authorName": "Max Mustermann",
+                    "authorBio": "Kurzbiografie des Autors.",
+                    "share": "Teilen:",
+                    "relatedTitle": "Ähnlicher Beitrag",
+                    "metaDate": "12.03.2026",
+                    "metaAuthor": "Max Mustermann",
+                    "metaCategories": "Kategorie",
+                    "metaTags": "#Tag",
+                    "metaReadingTime": "4 Min. Lesezeit"
+                },
+                "config": {
+                    "labelPart": "Bereich",
+                    "helpTextPart": "Welcher Teil des aufgerufenen Beitrags an dieser Stelle ausgegeben wird.",
+                    "partOptions": {
+                        "title": "Titel",
+                        "teaser": "Teaser",
+                        "image": "Bild",
+                        "meta": "Metadaten",
+                        "content": "Inhalt",
+                        "extraContent": "Zusatzinhalt",
+                        "sections": "Abschnitte",
+                        "gallery": "Galerie",
+                        "products": "Produkte",
+                        "author": "Autor",
+                        "share": "Teilen",
+                        "tags": "Tags",
+                        "related": "Ähnliche Beiträge"
+                    },
+                    "labelHeadingLevel": "Überschrift-Ebene",
+                    "helpTextHeadingLevelTitle": "HTML-Ebene des Beitragstitels.",
+                    "helpTextHeadingLevelSection": "HTML-Ebene der Überschrift dieses Bereichs.",
+                    "labelImageSource": "Bildquelle",
+                    "imageSourceOptions": {
+                        "cover": "Hauptbild",
+                        "teaser": "Vorschaubild"
+                    },
+                    "labelImageDisplay": "Bilddarstellung",
+                    "imageDisplayOptions": {
+                        "cover": "Füllend (zuschneiden)",
+                        "contain": "Vollständig (einpassen)",
+                        "natural": "Originalgröße"
+                    },
+                    "labelImageMinHeight": "Mindesthöhe (px)",
+                    "labelMetaShowDate": "Datum anzeigen",
+                    "labelMetaShowAuthor": "Autor anzeigen",
+                    "labelMetaShowCategories": "Kategorien anzeigen",
+                    "labelMetaShowTags": "Tags anzeigen",
+                    "labelMetaShowReadingTime": "Lesezeit anzeigen",
+                    "labelAuthorShowAvatar": "Profilbild anzeigen",
+                    "labelAuthorShowBio": "Kurzbiografie anzeigen",
+                    "labelProductBoxLayout": "Produkt-Box-Layout",
+                    "productBoxLayoutOptions": {
+                        "standard": "Standard",
+                        "image": "Großes Bild",
+                        "minimal": "Minimal"
+                    },
+                    "labelProductDisplayMode": "Bilddarstellung der Produkte",
+                    "productDisplayModeOptions": {
+                        "standard": "Standard",
+                        "cover": "Füllend (zuschneiden)",
+                        "contain": "Vollständig (einpassen)"
+                    },
+                    "labelProductMinWidth": "Mindestbreite einer Produkt-Box (px)",
+                    "labelGalleryColumns": "Spalten",
+                    "galleryColumnsValue": "{count} Spalten",
+                    "labelGalleryShowCaptions": "Bildunterschriften anzeigen",
+                    "labelRelatedLimit": "Anzahl ähnlicher Beiträge",
+                    "textNoOptions": "Für diesen Bereich gibt es keine weiteren Einstellungen."
+                }
+            }
+        },
+        "blocks": {
+            "nf-blog-listing": {
+                "label": "Blog-Beitragsliste",
+                "previewLabel": "Blog-Liste"
+            },
+            "nf-blog-post-part": {
+                "label": "Blogbeitrag – Bereich",
+                "previewLabel": "Blogbeitrag"
+            }
+        }
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/nfblog/administration/",
+  "entryPoints": {
+    "nf-blog": {
+      "css": [
+        "/bundles/nfblog/administration/assets/nf-blog-Cu3W3PiL.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/nfblog/administration/assets/nf-blog-aqq6goe3.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

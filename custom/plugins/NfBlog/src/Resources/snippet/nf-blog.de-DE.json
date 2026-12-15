@@ -1,0 +1,80 @@
+{
+    "nfBlog": {
+        "general": {
+            "newWindow": "(öffnet in neuem Fenster)"
+        },
+        "breadcrumb": {
+            "label": "Brotkrumennavigation",
+            "home": "Startseite"
+        },
+        "meta": {
+            "publishedAt": "Veröffentlicht am",
+            "by": "von",
+            "categories": "Kategorien:",
+            "tags": "Schlagwörter:"
+        },
+        "detail": {
+            "readingTime": "%minutes% Min. Lesezeit",
+            "galleryTitle": "Bildergalerie",
+            "productsTitle": "Passende Produkte",
+            "relatedTitle": "Das könnte Sie auch interessieren",
+            "tagsTitle": "Schlagwörter"
+        },
+        "author": {
+            "label": "Über den Autor",
+            "title": "Über den Autor",
+            "website": "Zur Website"
+        },
+        "share": {
+            "title": "Teilen",
+            "mail": "E-Mail",
+            "linkedin": "LinkedIn",
+            "facebook": "Facebook",
+            "x": "X",
+            "whatsapp": "WhatsApp",
+            "pinterest": "Pinterest",
+            "copy": "Link kopieren",
+            "copied": "Link wurde in die Zwischenablage kopiert.",
+            "copyFailed": "Link konnte nicht kopiert werden."
+        },
+        "listing": {
+            "empty": "Es wurden keine Beiträge gefunden.",
+            "filterAll": "Alle",
+            "filterActive": "aktiv",
+            "filterCategories": "Kategorien",
+            "filterTags": "Schlagwörter",
+            "filterAuthors": "Autoren",
+            "readMore": "Weiterlesen",
+            "sticky": "Angepinnt"
+        },
+        "slider": {
+            "label": "Blogbeiträge",
+            "prev": "Vorherige Beiträge",
+            "next": "Nächste Beiträge"
+        },
+        "pagination": {
+            "label": "Seitennavigation Blogbeiträge",
+            "prev": "Zurück",
+            "next": "Weiter",
+            "page": "Seite %page%"
+        },
+        "lightbox": {
+            "dialog": "Bildergalerie",
+            "open": "Bild %index% von %total% vergrößern",
+            "close": "Schließen",
+            "prev": "Vorheriges Bild",
+            "next": "Nächstes Bild",
+            "counter": "%current% / %total%"
+        },
+        "product": {
+            "tabTitle": "Blog"
+        },
+        "search": {
+            "title": "Beiträge aus dem Blog",
+            "suggestBadge": "Blog"
+        },
+        "feed": {
+            "description": "Aktuelle Beiträge aus dem Blog von %shopName%"
+        }
+    }
+}

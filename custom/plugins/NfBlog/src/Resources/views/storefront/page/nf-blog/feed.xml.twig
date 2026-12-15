@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{%- autoescape 'html' -%}
+{%- set nfShopName = config('core.basicInformation.shopName') -%}
+{%- set nfLocale = context.languageInfo.localeCode ?? app.request.locale -%}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <channel>
+        <title>{{ nfShopName }}</title>
+        <link>{{ url('frontend.home.page') }}</link>
+        <description>{{ 'nfBlog.feed.description'|trans({'%shopName%': nfShopName})|striptags }}</description>
+        {% if nfLocale %}<language>{{ nfLocale|lower }}</language>{% endif %}
+        <atom:link href="{{ url('frontend.nf_blog.feed') }}" rel="self" type="application/rss+xml"/>
+        <lastBuildDate>{{ 'now'|date('D, d M Y H:i:s O') }}</lastBuildDate>
+        <generator>NfBlog</generator>
+        {% for post in posts %}
+            {% set nfLink = seoUrl('frontend.nf_blog.post', { postId: post.id }) %}
+            {% set nfTeaser = (post.translated.teaser ?? '')|striptags|trim %}
+            <item>
+                <title>{{ post.translated.title }}</title>
+                <link>{{ nfLink }}</link>
+                <guid isPermaLink="true">{{ nfLink }}</guid>
+                <description><![CDATA[{{ nfTeaser|replace({']]>': ']]]]><![CDATA[>'})|raw }}]]></description>
+                {% if post.publishedAt %}
+                    <pubDate>{{ post.publishedAt|date('D, d M Y H:i:s O') }}</pubDate>
+                {% endif %}
+                {% if post.author %}
+                    <dc:creator>{{ post.author.translated.name }}</dc:creator>
+                {% endif %}
+                {% if post.mainCategory %}
+                    <category>{{ post.mainCategory.translated.name }}</category>
+                {% endif %}
+                {% for nfCategory in post.categories ?? [] %}
+                    {% if not post.mainCategory or nfCategory.id != post.mainCategory.id %}
+                        <category>{{ nfCategory.translated.name }}</category>
+                    {% endif %}
+                {% endfor %}
+                {% if post.cover and post.cover.url %}
+                    {% if post.cover.fileSize and post.cover.mimeType %}
+                        <enclosure url="{{ post.cover.url }}" length="{{ post.cover.fileSize }}" type="{{ post.cover.mimeType }}"/>
+                    {% endif %}
+                    <media:content url="{{ post.cover.url }}" medium="image"{% if post.cover.mimeType %} type="{{ post.cover.mimeType }}"{% endif %}{% if post.cover.metaData.width ?? false %} width="{{ post.cover.metaData.width }}" height="{{ post.cover.metaData.height }}"{% endif %}>
+                        {% if post.cover.translated.title %}<media:title>{{ post.cover.translated.title }}</media:title>{% endif %}
+                    </media:content>
+                {% endif %}
+            </item>
+        {% endfor %}
+    </channel>
+</rss>
+{%- endautoescape -%}

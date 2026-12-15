@@ -1,0 +1,70 @@
+{#
+    NfBlog – breadcrumb: Home › navigation category path › post title
+    Mirrors the markup of @Storefront/storefront/layout/breadcrumb.html.twig (6.7).
+    Expects: post (PostEntity), navigationCategory (Shopware CategoryEntity|null), context (SalesChannelContext)
+#}
+{% block nf_blog_partial_breadcrumb %}
+    {% set nfCrumbs = [] %}
+    {% if navigationCategory %}
+        {% set nfCrumbs = sw_breadcrumb_full(navigationCategory, context) %}
+    {% endif %}
+
+    {% set breadcrumbDivider = 'url(data:image/svg+xml,' ~ source('@Storefront/assets/icon/solid/arrow-medium-right.svg')|url_encode ~ ')' %}
+
+    <nav aria-label="{{ 'nfBlog.breadcrumb.label'|trans|striptags }}" class="nf-blog-breadcrumb"{% if feature('v6.8.0.0') %} style="--bs-breadcrumb-divider: {{ breadcrumbDivider }};"{% endif %}>
+        <ol class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+            {% block nf_blog_partial_breadcrumb_home %}
+                <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <a href="{{ path('frontend.home.page') }}" class="breadcrumb-link" itemprop="item">
+                        <link itemprop="url" href="{{ url('frontend.home.page') }}">
+                        <span class="breadcrumb-title" itemprop="name">{{ 'nfBlog.breadcrumb.home'|trans|striptags }}</span>
+                    </a>
+                    <meta itemprop="position" content="1">
+                </li>
+                {% if not feature('v6.8.0.0') %}
+                    <div class="breadcrumb-placeholder" aria-hidden="true">
+                        {% sw_icon 'arrow-medium-right' style { size: 'fluid', pack: 'solid' } %}
+                    </div>
+                {% endif %}
+            {% endblock %}
+
+            {% for breadcrumbCategory in nfCrumbs %}
+                {% set name = breadcrumbCategory.translated.name %}
+                {% set categoryUrl = breadcrumbCategory.seoUrl %}
+                {% block nf_blog_partial_breadcrumb_category %}
+                    <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                        {% if breadcrumbCategory.type == 'folder' %}
+                            <div itemprop="item">
+                                <div itemprop="name">{{ name }}</div>
+                            </div>
+                        {% else %}
+                            <a href="{{ categoryUrl }}"
+                               class="breadcrumb-link"
+                               title="{{ name }}"
+                               {% if breadcrumbCategory.shouldOpenInNewTab %}target="_blank" rel="noopener"{% endif %}
+                               itemprop="item">
+                                <link itemprop="url" href="{{ categoryUrl }}">
+                                <span class="breadcrumb-title" itemprop="name">{{ name }}</span>
+                            </a>
+                        {% endif %}
+                        <meta itemprop="position" content="{{ loop.index + 1 }}">
+                    </li>
+                    {% if not feature('v6.8.0.0') %}
+                        <div class="breadcrumb-placeholder" aria-hidden="true">
+                            {% sw_icon 'arrow-medium-right' style { size: 'fluid', pack: 'solid' } %}
+                        </div>
+                    {% endif %}
+                {% endblock %}
+            {% endfor %}
+
+            {% block nf_blog_partial_breadcrumb_post %}
+                {% if post %}
+                    <li class="breadcrumb-item" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                        <span class="breadcrumb-title is-active" itemprop="name">{{ post.translated.title }}</span>
+                        <meta itemprop="position" content="{{ nfCrumbs|length + 2 }}">
+                    </li>
+                {% endif %}
+            {% endblock %}
+        </ol>
+    </nav>
+{% endblock %}

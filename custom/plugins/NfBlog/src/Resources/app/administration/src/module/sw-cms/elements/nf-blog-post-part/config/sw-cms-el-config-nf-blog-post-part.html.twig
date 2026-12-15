@@ -1,0 +1,143 @@
+{% block sw_cms_element_nf_blog_post_part_config %}
+<div class="sw-cms-el-config-nf-blog-post-part">
+
+    {% block sw_cms_element_nf_blog_post_part_config_part %}
+    <mt-select
+        v-model="element.config.part.value"
+        :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelPart')"
+        :help-text="$tc('sw-cms.elements.nf-blog-post-part.config.helpTextPart')"
+        :options="partOptions"
+    />
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_config_heading %}
+    <mt-select
+        v-if="showHeadingLevel"
+        v-model="element.config.headingLevel.value"
+        :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelHeadingLevel')"
+        :help-text="headingLevelHelpText"
+        :options="headingLevelOptions"
+    />
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_config_image %}
+    <template v-if="part === 'image'">
+        <mt-select
+            v-model="element.config.imageSource.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelImageSource')"
+            :options="imageSourceOptions"
+        />
+
+        <mt-select
+            v-model="element.config.imageDisplay.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelImageDisplay')"
+            :options="imageDisplayOptions"
+        />
+
+        <mt-number-field
+            v-if="element.config.imageDisplay.value !== 'natural'"
+            v-model="element.config.imageMinHeight.value"
+            number-type="int"
+            :min="0"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelImageMinHeight')"
+        />
+    </template>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_config_meta %}
+    <template v-if="part === 'meta'">
+        <mt-switch
+            v-model="element.config.metaShowDate.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelMetaShowDate')"
+        />
+        <mt-switch
+            v-model="element.config.metaShowAuthor.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelMetaShowAuthor')"
+        />
+        <mt-switch
+            v-model="element.config.metaShowCategories.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelMetaShowCategories')"
+        />
+        <mt-switch
+            v-model="element.config.metaShowTags.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelMetaShowTags')"
+        />
+        <mt-switch
+            v-model="element.config.metaShowReadingTime.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelMetaShowReadingTime')"
+        />
+    </template>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_config_author %}
+    <template v-if="part === 'author'">
+        <mt-switch
+            v-model="element.config.authorShowAvatar.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelAuthorShowAvatar')"
+        />
+        <mt-switch
+            v-model="element.config.authorShowBio.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelAuthorShowBio')"
+        />
+    </template>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_config_products %}
+    <template v-if="part === 'products'">
+        <mt-select
+            v-model="element.config.productBoxLayout.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelProductBoxLayout')"
+            :options="productBoxLayoutOptions"
+        />
+
+        <mt-select
+            v-model="element.config.productDisplayMode.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelProductDisplayMode')"
+            :options="productDisplayModeOptions"
+        />
+
+        <mt-number-field
+            v-model="element.config.productMinWidth.value"
+            number-type="int"
+            :min="100"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelProductMinWidth')"
+        />
+    </template>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_config_gallery %}
+    <template v-if="part === 'gallery'">
+        <mt-select
+            v-model="element.config.galleryColumns.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelGalleryColumns')"
+            :options="galleryColumnOptions"
+        />
+
+        <mt-switch
+            v-model="element.config.galleryShowCaptions.value"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelGalleryShowCaptions')"
+        />
+    </template>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_config_related %}
+    <template v-if="part === 'related'">
+        <mt-number-field
+            v-model="element.config.relatedLimit.value"
+            number-type="int"
+            :min="1"
+            :label="$tc('sw-cms.elements.nf-blog-post-part.config.labelRelatedLimit')"
+        />
+    </template>
+    {% endblock %}
+
+    {% block sw_cms_element_nf_blog_post_part_config_no_options %}
+    <p
+        v-if="['teaser', 'content', 'extraContent', 'share'].includes(part)"
+        class="sw-cms-el-config-nf-blog-post-part__no-options"
+    >
+        {{ $tc('sw-cms.elements.nf-blog-post-part.config.textNoOptions') }}
+    </p>
+    {% endblock %}
+</div>
+{% endblock %}

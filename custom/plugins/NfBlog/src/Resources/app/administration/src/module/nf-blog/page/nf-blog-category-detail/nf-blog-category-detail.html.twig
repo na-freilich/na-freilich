@@ -1,0 +1,176 @@
+{% block nf_blog_category_detail %}
+<sw-page class="nf-blog-category-detail">
+
+    {% block nf_blog_category_detail_header %}
+    <template #smart-bar-header>
+        <h2>{{ placeholder(category, 'name', $tc('nf-blog.category.detail.textHeadlineNew')) }}</h2>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_category_detail_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            v-tooltip.bottom="tooltipCancel"
+            variant="secondary"
+            size="default"
+            :disabled="isCategoryLoading || undefined"
+            @click="onCancel"
+        >
+            {{ $tc('global.default.cancel') }}
+        </mt-button>
+
+        <sw-button-process
+            v-model:process-success="isSaveSuccessful"
+            v-tooltip.bottom="tooltipSave"
+            variant="primary"
+            :is-loading="isLoading"
+            :disabled="isCategoryLoading || !canEdit || undefined"
+            @click.prevent="onSave"
+        >
+            {{ $tc('global.default.save') }}
+        </sw-button-process>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_category_detail_language_switch %}
+    <template #language-switch>
+        <sw-language-switch
+            :disabled="isCreateMode || undefined"
+            :save-changes-function="saveOnLanguageChange"
+            :abort-change-function="abortOnLanguageChange"
+            @on-change="onChangeLanguage"
+        />
+    </template>
+    {% endblock %}
+
+    <template #content>
+        <sw-card-view>
+            <template v-if="isCategoryLoading">
+                <sw-skeleton variant="detail-bold" />
+                <sw-skeleton />
+            </template>
+
+            <template v-else>
+                <sw-language-info
+                    :entity-description="placeholder(category, 'name', $tc('nf-blog.category.detail.textHeadlineNew'))"
+                    :is-new-entity="isCreateMode"
+                />
+
+                {% block nf_blog_category_detail_card_general %}
+                <mt-card
+                    position-identifier="nf-blog-category-detail-general"
+                    :title="$tc('nf-blog.category.detail.cardGeneral')"
+                >
+                    <mt-text-field
+                        v-model="category.name"
+                        name="name"
+                        required
+                        :label="$tc('nf-blog.category.detail.labelName')"
+                        :placeholder="placeholder(category, 'name', $tc('nf-blog.category.detail.placeholderName'))"
+                        :error="categoryNameError"
+                        :disabled="!canEdit || undefined"
+                    />
+
+                    <mt-number-field
+                        v-model="category.position"
+                        number-type="int"
+                        :min="0"
+                        :label="$tc('nf-blog.category.detail.labelPosition')"
+                        :help-text="$tc('nf-blog.category.detail.helpTextPosition')"
+                        :disabled="!canEdit || undefined"
+                    />
+
+                    <mt-text-editor
+                        v-model="category.description"
+                        name="description"
+                        :label="$tc('nf-blog.category.detail.labelDescription')"
+                        :placeholder="placeholder(category, 'description')"
+                        sanitize-input
+                        sanitize-field-name="nf_blog_category_translation.description"
+                        :disabled="!canEdit || undefined"
+                    />
+                </mt-card>
+                {% endblock %}
+
+                {% block nf_blog_category_detail_card_visibility %}
+                <mt-card
+                    position-identifier="nf-blog-category-detail-visibility"
+                    :title="$tc('nf-blog.category.detail.cardVisibility')"
+                    :subtitle="$tc('nf-blog.category.detail.subtitleVisibility')"
+                >
+                    <sw-entity-single-select
+                        v-model:value="category.salesChannelId"
+                        entity="sales_channel"
+                        :label="$tc('nf-blog.category.detail.labelSalesChannel')"
+                        :placeholder="$tc('nf-blog.general.all')"
+                        :disabled="!canEdit || undefined"
+                    />
+
+                    <sw-entity-single-select
+                        v-model:value="category.customerGroupId"
+                        entity="customer_group"
+                        :label="$tc('nf-blog.category.detail.labelCustomerGroup')"
+                        :placeholder="$tc('nf-blog.general.all')"
+                        :disabled="!canEdit || undefined"
+                    />
+
+                    <mt-switch
+                        v-model="category.onlyLoggedIn"
+                        bordered
+                        :label="$tc('nf-blog.category.detail.labelOnlyLoggedIn')"
+                        :disabled="!canEdit || undefined"
+                    />
+
+                    <mt-switch
+                        v-model="category.inFeed"
+                        bordered
+                        :label="$tc('nf-blog.category.detail.labelInFeed')"
+                        :help-text="$tc('nf-blog.category.detail.helpTextInFeed')"
+                        :disabled="!canEdit || undefined"
+                    />
+                </mt-card>
+                {% endblock %}
+
+                {% block nf_blog_category_detail_card_layout %}
+                <mt-card
+                    position-identifier="nf-blog-category-detail-layout"
+                    :title="$tc('nf-blog.category.detail.cardLayout')"
+                >
+                    <sw-entity-single-select
+                        v-model:value="category.cmsPageId"
+                        entity="cms_page"
+                        :label="$tc('nf-blog.category.detail.labelCmsPage')"
+                        :help-text="$tc('nf-blog.category.detail.helpTextCmsPage')"
+                        :placeholder="$tc('nf-blog.general.placeholderSelect')"
+                        :disabled="!canEdit || undefined"
+                    />
+
+                    <sw-entity-single-select
+                        v-model:value="category.navigationCategoryId"
+                        entity="category"
+                        :label="$tc('nf-blog.category.detail.labelNavigationCategory')"
+                        :help-text="$tc('nf-blog.category.detail.helpTextNavigationCategory')"
+                        :placeholder="$tc('nf-blog.general.placeholderSelect')"
+                        :disabled="!canEdit || undefined"
+                    />
+                </mt-card>
+                {% endblock %}
+
+                {% block nf_blog_category_detail_card_custom_fields %}
+                <mt-card
+                    v-if="customFieldSets.length > 0"
+                    position-identifier="nf-blog-category-detail-custom-fields"
+                    :title="$tc('nf-blog.general.cardCustomFields')"
+                >
+                    <sw-custom-field-set-renderer
+                        :entity="category"
+                        :sets="customFieldSets"
+                        :disabled="!canEdit || undefined"
+                    />
+                </mt-card>
+                {% endblock %}
+            </template>
+        </sw-card-view>
+    </template>
+</sw-page>
+{% endblock %}

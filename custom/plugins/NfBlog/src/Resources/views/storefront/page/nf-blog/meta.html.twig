@@ -1,0 +1,128 @@
+{% sw_extends '@Storefront/storefront/layout/meta.html.twig' %}
+
+{#
+    NfBlog – head meta for the post detail page.
+    Included from page/nf-blog/detail.html.twig via block base_head (pattern of page/product-detail/meta.html.twig).
+    Note: seoUrl() returns a placeholder that Shopware replaces after rendering, so it must be
+    output verbatim (no url_encode, JSON without escaped slashes).
+#}
+
+{% block layout_head_canonical %}
+    {% set nfPost = page.post %}
+    {% if nfPost %}
+        <link rel="canonical" href="{{ (nfPost.canonicalUrl ?? '')|trim ?: seoUrl('frontend.nf_blog.post', { postId: nfPost.id }) }}">
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block layout_head_meta_tags_opengraph %}
+    {% set nfPost = page.post %}
+    {% if nfPost %}
+        {% set nfOgUrl = (nfPost.canonicalUrl ?? '')|trim ?: seoUrl('frontend.nf_blog.post', { postId: nfPost.id }) %}
+        {% set nfOgTitle = metaTitle ?: (nfPost.translated.title ?? '')|striptags %}
+        {% set nfOgDescription = metaDescription ?: (nfPost.translated.teaser ?? '')|striptags|trim|u.truncate(255, '…') %}
+        {% set nfOgImage = (nfPost.cover and nfPost.cover.url) ? nfPost.cover.url : (theme_config('sw-logo-share') ?: theme_config('sw-logo-desktop')) %}
+        {% set nfShopName = config('core.basicInformation.shopName') %}
+
+        <meta property="og:url" content="{{ nfOgUrl }}">
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="{{ nfShopName }}">
+        <meta property="og:title" content="{{ nfOgTitle }}">
+        <meta property="og:description" content="{{ nfOgDescription }}">
+        <meta property="og:image" content="{{ nfOgImage }}">
+        {% if nfPost.cover and nfPost.cover.url %}
+            {% if nfPost.cover.metaData.width ?? false %}
+                <meta property="og:image:width" content="{{ nfPost.cover.metaData.width }}">
+                <meta property="og:image:height" content="{{ nfPost.cover.metaData.height }}">
+            {% endif %}
+            <meta property="og:image:alt" content="{{ nfPost.cover.translated.alt ?: nfPost.translated.title }}">
+        {% endif %}
+
+        {% if nfPost.publishedAt %}
+            <meta property="article:published_time" content="{{ nfPost.publishedAt|date('c') }}">
+        {% endif %}
+        {% if nfPost.updatedAt %}
+            <meta property="article:modified_time" content="{{ nfPost.updatedAt|date('c') }}">
+        {% endif %}
+        {% if nfPost.author %}
+            <meta property="article:author" content="{{ nfPost.author.translated.name }}">
+        {% endif %}
+        {% if nfPost.mainCategory %}
+            <meta property="article:section" content="{{ nfPost.mainCategory.translated.name }}">
+        {% endif %}
+        {% for nfTag in nfPost.tags ?? [] %}
+            <meta property="article:tag" content="{{ nfTag.name }}">
+        {% endfor %}
+
+        <meta name="twitter:card" content="{{ nfPost.cover and nfPost.cover.url ? 'summary_large_image' : 'summary' }}">
+        <meta name="twitter:site" content="{{ nfShopName }}">
+        <meta name="twitter:title" content="{{ nfOgTitle }}">
+        <meta name="twitter:description" content="{{ nfOgDescription }}">
+        <meta name="twitter:image" content="{{ nfOgImage }}">
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block layout_head_meta_tags_schema_webpage %}
+    {{ parent() }}
+
+    {% set nfPost = page.post %}
+    {% if nfPost %}
+        {% set nfPostUrl = (nfPost.canonicalUrl ?? '')|trim ?: seoUrl('frontend.nf_blog.post', { postId: nfPost.id }) %}
+        {% set nfShopName = config('core.basicInformation.shopName') %}
+        {% set nfDescription = metaDescription ?: (nfPost.translated.teaser ?? '')|striptags|trim|u.truncate(255, '…') %}
+
+        {% set nfJsonLd = {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            'headline': (nfPost.translated.title ?? '')|striptags|u.truncate(110, '…'),
+            'mainEntityOfPage': { '@type': 'WebPage', '@id': nfPostUrl },
+            'url': nfPostUrl,
+            'publisher': {
+                '@type': 'Organization',
+                'name': nfShopName,
+                'logo': { '@type': 'ImageObject', 'url': theme_config('sw-logo-desktop') }
+            }
+        } %}
+
+        {% if nfDescription %}
+            {% set nfJsonLd = nfJsonLd|merge({ 'description': nfDescription }) %}
+        {% endif %}
+        {% if nfPost.publishedAt %}
+            {% set nfJsonLd = nfJsonLd|merge({ 'datePublished': nfPost.publishedAt|date('c') }) %}
+        {% endif %}
+        {% set nfModified = nfPost.updatedAt ?: (nfPost.createdAt ?: nfPost.publishedAt) %}
+        {% if nfModified %}
+            {% set nfJsonLd = nfJsonLd|merge({ 'dateModified': nfModified|date('c') }) %}
+        {% endif %}
+        {% if nfPost.cover and nfPost.cover.url %}
+            {% set nfJsonLd = nfJsonLd|merge({ 'image': [nfPost.cover.url] }) %}
+        {% endif %}
+        {% if nfPost.author %}
+            {% set nfAuthorLd = { '@type': 'Person', 'name': nfPost.author.translated.name } %}
+            {% if (nfPost.author.translated.websiteUrl ?? '') starts with 'http' %}
+                {% set nfAuthorLd = nfAuthorLd|merge({ 'url': nfPost.author.translated.websiteUrl }) %}
+            {% endif %}
+            {% if nfPost.author.translated.jobTitle %}
+                {% set nfAuthorLd = nfAuthorLd|merge({ 'jobTitle': nfPost.author.translated.jobTitle }) %}
+            {% endif %}
+            {% set nfJsonLd = nfJsonLd|merge({ 'author': nfAuthorLd }) %}
+        {% endif %}
+        {% if nfPost.mainCategory %}
+            {% set nfJsonLd = nfJsonLd|merge({ 'articleSection': nfPost.mainCategory.translated.name }) %}
+        {% endif %}
+        {% if nfPost.tags and nfPost.tags|length > 0 %}
+            {% set nfKeywords = [] %}
+            {% for nfTag in nfPost.tags %}
+                {% set nfKeywords = nfKeywords|merge([nfTag.name]) %}
+            {% endfor %}
+            {% set nfJsonLd = nfJsonLd|merge({ 'keywords': nfKeywords|join(', ') }) %}
+        {% endif %}
+
+        <script type="application/ld+json">
+            {{- nfJsonLd|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw -}}
+        </script>
+    {% endif %}
+{% endblock %}

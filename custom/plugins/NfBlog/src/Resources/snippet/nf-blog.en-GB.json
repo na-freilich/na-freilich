@@ -1,0 +1,80 @@
+{
+    "nfBlog": {
+        "general": {
+            "newWindow": "(opens in a new window)"
+        },
+        "breadcrumb": {
+            "label": "Breadcrumb",
+            "home": "Home"
+        },
+        "meta": {
+            "publishedAt": "Published on",
+            "by": "by",
+            "categories": "Categories:",
+            "tags": "Tags:"
+        },
+        "detail": {
+            "readingTime": "%minutes% min read",
+            "galleryTitle": "Image gallery",
+            "productsTitle": "Related products",
+            "relatedTitle": "You might also like",
+            "tagsTitle": "Tags"
+        },
+        "author": {
+            "label": "About the author",
+            "title": "About the author",
+            "website": "Visit website"
+        },
+        "share": {
+            "title": "Share",
+            "mail": "Email",
+            "linkedin": "LinkedIn",
+            "facebook": "Facebook",
+            "x": "X",
+            "whatsapp": "WhatsApp",
+            "pinterest": "Pinterest",
+            "copy": "Copy link",
+            "copied": "Link copied to clipboard.",
+            "copyFailed": "Link could not be copied."
+        },
+        "listing": {
+            "empty": "No posts found.",
+            "filterAll": "All",
+            "filterActive": "active",
+            "filterCategories": "Categories",
+            "filterTags": "Tags",
+            "filterAuthors": "Authors",
+            "readMore": "Read more",
+            "sticky": "Pinned"
+        },
+        "slider": {
+            "label": "Blog posts",
+            "prev": "Previous posts",
+            "next": "Next posts"
+        },
+        "pagination": {
+            "label": "Blog posts pagination",
+            "prev": "Previous",
+            "next": "Next",
+            "page": "Page %page%"
+        },
+        "lightbox": {
+            "dialog": "Image gallery",
+            "open": "Enlarge image %index% of %total%",
+            "close": "Close",
+            "prev": "Previous image",
+            "next": "Next image",
+            "counter": "%current% / %total%"
+        },
+        "product": {
+            "tabTitle": "Blog"
+        },
+        "search": {
+            "title": "Posts from the blog",
+            "suggestBadge": "Blog"
+        },
+        "feed": {
+            "description": "Latest posts from the %shopName% blog"
+        }
+    }
+}

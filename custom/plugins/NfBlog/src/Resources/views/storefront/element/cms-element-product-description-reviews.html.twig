@@ -1,0 +1,58 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-product-description-reviews.html.twig' %}
+
+{#
+    NfBlog – additional "Blog" tab on the product detail page (6.7: tabs live in this CMS element).
+    page.extensions.nfBlogPosts is only set by the PHP side when NfBlog.config.showOnProductPage is active.
+#}
+
+{% block element_product_description_reviews_tabs_navigation_review %}
+    {{ parent() }}
+
+    {% set nfBlogPosts = page.extensions.nfBlogPosts ?? null %}
+    {% if nfBlogPosts and nfBlogPosts|length > 0 and element.data.product %}
+        {% set nfBlogTabId = 'nf-blog-tab-' ~ element.data.product.id %}
+        {% block element_product_description_reviews_tabs_navigation_nf_blog %}
+            <li class="nav-item">
+                <a class="nav-link product-detail-tab-navigation-link nf-blog-tab"
+                   id="{{ nfBlogTabId }}"
+                   data-bs-toggle="tab"
+                   data-off-canvas-tabs="true"
+                   href="#{{ nfBlogTabId }}-pane"
+                   role="tab"
+                   aria-controls="{{ nfBlogTabId }}-pane"
+                   aria-selected="false">
+                    {{ 'nfBlog.product.tabTitle'|trans|sw_sanitize }}
+                    <span class="product-detail-tab-navigation-icon">
+                        {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                    </span>
+                </a>
+            </li>
+        {% endblock %}
+    {% endif %}
+{% endblock %}
+
+{% block element_product_description_reviews_tabs_content_review %}
+    {{ parent() }}
+
+    {% set nfBlogPosts = page.extensions.nfBlogPosts ?? null %}
+    {% if nfBlogPosts and nfBlogPosts|length > 0 and element.data.product %}
+        {% set nfBlogTabId = 'nf-blog-tab-' ~ element.data.product.id %}
+        {% block element_product_description_reviews_tabs_content_nf_blog %}
+            <div class="tab-pane fade"
+                 id="{{ nfBlogTabId }}-pane"
+                 role="tabpanel"
+                 aria-labelledby="{{ nfBlogTabId }}">
+                <div class="nf-blog-product-posts" role="list">
+                    {% for nfPost in nfBlogPosts %}
+                        <div class="nf-blog-product-posts-item" role="listitem">
+                            {% sw_include '@Storefront/storefront/page/nf-blog/partials/post-card.html.twig' with {
+                                post: nfPost,
+                                opts: { variant: 'compact', imageDisplay: 'cover', headingLevel: 'h3', showTeaser: true, showMeta: true }
+                            } %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}
