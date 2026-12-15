@@ -184,3 +184,37 @@ Eigener Standard-Medienordner „Blog“ (Entity `nf_blog_post`). Unbenutzte-Med
 ## 9. Snippets
 - Storefront: Präfix `nfBlog.` in `src/Resources/snippet/nf-blog.{de-DE,en-GB}.json`
 - Admin: Präfix `nf-blog.` (Modul) und `sw-cms.elements.nf-blog-*` / `sw-cms.blocks.nf-blog-*`
+
+## 10. Datenmigration (Import aus anderen Blog-Plugins)
+Code unter `src/DataMigration/`, Admin-Tab „Migration“ (Route `nf.blog.migration.list`, Rolle `nf_blog.creator`), CLI `nf-blog:migrate`.
+
+### Quellen
+Eine Quelle implementiert `DataMigration\Source\MigrationSourceInterface` und wird mit dem Tag `nf_blog.migration_source` registriert.
+Sie liest und konvertiert nur: je Art (`category`, `author`, `post`) liefert sie `SourceRecord`s im DAL-Schreibformat.
+Schreiben, ID-Zuordnung, Verlauf und Fehlerbehandlung übernimmt `MigrationService`. Admin und API kennen keine einzelne Quelle,
+Name, Verfügbarkeit und Optionen kommen aus der Quelle.
+
+| Quelle | Key | Liest |
+|---|---|---|
+| NetzpBlog6 | `netzp_blog6` | Tabellen `s_plugin_netzp_blog*` direkt (Plugin darf deaktiviert sein), IDs bleiben erhalten |
+
+Optionen: `overwrite` (immer vorhanden, Standard aus) plus die der Quelle, bei NetzpBlog6 `seoUrls`, `customFieldSets` und `cmsElements` (Standard an).
+
+### Tabellen
+- `nf_blog_migration_run` – Verlauf: `source`, `source_version`, `status` (`running` \| `success` \| `partial` \| `failed`), `options`, `result` (Zähler je Art: total/imported/updated/skipped/failed), `warnings`, `user_id` (leer = CLI), `started_at`, `finished_at`
+- `nf_blog_migration_mapping` – Zuordnung: `source`, `entity`, `source_id` → `target_id`, `run_id`. „Importiert“ heißt: Zuordnung vorhanden und Zieldatensatz existiert noch.
+
+### Ablauf eines Imports
+1. Kategorien, Autoren, Beiträge in dieser Reihenfolge; vorhandene Datensätze werden übersprungen (mit `overwrite` überschrieben, Abschnitte/Galerie/Zuordnungen des Beitrags werden dabei ersetzt).
+2. Ein fehlerhafter Datensatz bricht den Import nicht ab, er steht als Fehler in den Hinweisen des Laufs (Status `partial`).
+3. `finalize()` der Quelle: NetzpBlog6 weist Zusatzfeld-Sets zu, übernimmt das SEO-URL-Template, hängt die bestehenden SEO-URLs (inkl. Weiterleitungen) auf `frontend.nf_blog.post` um und stellt Erlebniswelt-Slots `netzp-blog6` / `netzp-blog6-detail` auf `nf-blog-listing` / `nf-blog-post-part` um.
+4. Beiträge ohne übernommene SEO-URL bekommen eine aus dem Template.
+
+### API (Scope `api`)
+| Route | Zweck | Recht |
+|---|---|---|
+| GET `/api/_action/nf-blog/migration/sources` | Quellen mit letztem Lauf, letzte 10 Läufe | `nf_blog_post:read` |
+| POST `/api/_action/nf-blog/migration/{source}/analyze` | Vergleich Quelle/Blog, ändert nichts | `nf_blog_post:read` |
+| POST `/api/_action/nf-blog/migration/{source}/run` | Import, Body `{ "options": { ... } }`, liefert den Lauf | `nf_blog_post:create`, `nf_blog_category:create`, `nf_blog_author:create` |
+
+Hinweise haben einen `code`; die Admin übersetzt ihn über `nf-blog.migration.messages.<code>`, `message` ist der englische Fallback.

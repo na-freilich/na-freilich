@@ -1,7 +1,7 @@
 {
     "name": "na-freilich/nf-blog",
     "description": "Blog & Magazin für Shopware 6 – entwickelt von der na freilich GmbH",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "type": "shopware-platform-plugin",
     "license": "proprietary",
     "authors": [
@@ -27,8 +27,8 @@
         "plugin-icon": "src/Resources/config/plugin.png",
         "copyright": "(c) na freilich GmbH",
         "label": {
-            "de-DE": "na freilich Blog",
-            "en-GB": "na freilich Blog"
+            "de-DE": "Nf Blog",
+            "en-GB": "Nf Blog"
         },
         "description": {
             "de-DE": "Blog und Magazin für Shopware 6: Beiträge mit Kategorien, Autoren, Tags, Galerie und Abschnitten, Zeitsteuerung, Produktzuordnung (manuell oder dynamische Produktgruppe), frei gestaltbare Detailseite per Erlebniswelt, SEO-URLs, Sitemap, RSS-Feed, strukturierte Daten und Integration in Suche und Produktseite.",

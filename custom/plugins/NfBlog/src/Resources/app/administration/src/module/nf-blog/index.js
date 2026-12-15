@@ -14,6 +14,9 @@ import NfBlogCategoryCreate from './page/nf-blog-category-create';
 import NfBlogAuthorList from './page/nf-blog-author-list';
 import NfBlogAuthorDetail from './page/nf-blog-author-detail';
 import NfBlogAuthorCreate from './page/nf-blog-author-create';
+import NfBlogMigration from './page/nf-blog-migration';
+
+import './service/nf-blog-migration.api.service';
 
 const { Component, Module } = Shopware;
 
@@ -31,6 +34,7 @@ Component.extend('nf-blog-category-create', 'nf-blog-category-detail', NfBlogCat
 Component.register('nf-blog-author-list', NfBlogAuthorList);
 Component.register('nf-blog-author-detail', NfBlogAuthorDetail);
 Component.extend('nf-blog-author-create', 'nf-blog-author-detail', NfBlogAuthorCreate);
+Component.register('nf-blog-migration', NfBlogMigration);
 
 const idProp = (propName) => ({
     default(route) {
@@ -125,6 +129,15 @@ Module.register('nf-blog', {
                 privilege: 'nf_blog.viewer',
             },
             props: idProp('authorId'),
+        },
+
+        // Import from other blog plugins; named "list" so the tab bar can link it like the other tabs.
+        'migration.list': {
+            component: 'nf-blog-migration',
+            path: 'migration',
+            meta: {
+                privilege: 'nf_blog.creator',
+            },
         },
 
         // The global admin search links results via `routes.detail` of the module

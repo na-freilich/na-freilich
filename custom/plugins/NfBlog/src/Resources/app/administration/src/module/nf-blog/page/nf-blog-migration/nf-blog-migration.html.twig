@@ -1,0 +1,318 @@
+{% block nf_blog_migration %}
+<sw-page class="nf-blog-migration">
+
+    {% block nf_blog_migration_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>{{ $tc('nf-blog.migration.textHeadline') }}</h2>
+    </template>
+    {% endblock %}
+
+    {% block nf_blog_migration_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            variant="secondary"
+            size="default"
+            :disabled="isBusy || undefined"
+            @click="onRefresh"
+        >
+            {{ $tc('nf-blog.migration.buttonRefresh') }}
+        </mt-button>
+
+        <mt-button
+            v-tooltip.bottom="{
+                message: $tc('sw-privileges.tooltip.warning'),
+                disabled: acl.can('nf_blog.creator'),
+                showOnDisabledElements: true
+            }"
+            variant="primary"
+            size="default"
+            :is-loading="isRunning"
+            :disabled="!canImport || undefined"
+            @click="onImport"
+        >
+            {{ $tc('nf-blog.migration.buttonImport') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    <template #content>
+        <sw-card-view>
+            <nf-blog-navigation-tabs active="migration" />
+
+            {% block nf_blog_migration_sources %}
+            <mt-card
+                position-identifier="nf-blog-migration-sources"
+                :title="$tc('nf-blog.migration.sources.cardTitle')"
+                :subtitle="$tc('nf-blog.migration.sources.cardSubtitle')"
+                :is-loading="isLoading"
+            >
+                <ul class="nf-blog-migration__sources">
+                    <li
+                        v-for="source in sources"
+                        :key="source.key"
+                    >
+                        <button
+                            type="button"
+                            class="nf-blog-migration__source"
+                            :class="{
+                                'is--selected': source.key === selectedSourceKey,
+                                'is--unavailable': !source.available
+                            }"
+                            :aria-pressed="source.key === selectedSourceKey"
+                            @click="onSelectSource(source.key)"
+                        >
+                            <span class="nf-blog-migration__source-name">
+                                {{ source.name }}
+                                <span
+                                    v-if="source.version"
+                                    class="nf-blog-migration__source-version"
+                                >
+                                    {{ source.version }}
+                                </span>
+                            </span>
+                            <span class="nf-blog-migration__source-state">
+                                {{ sourceState(source) }}
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </mt-card>
+            {% endblock %}
+
+            {% block nf_blog_migration_analysis %}
+            <mt-card
+                v-if="selectedSource"
+                position-identifier="nf-blog-migration-analysis"
+                :title="selectedSource.name"
+                :subtitle="$tc('nf-blog.migration.analysis.cardSubtitle')"
+                :is-loading="isAnalyzing || isRunning"
+            >
+                <mt-banner
+                    v-if="!selectedSource.available"
+                    variant="attention"
+                >
+                    {{ $tc('nf-blog.migration.analysis.unavailable') }}
+                </mt-banner>
+
+                <template v-else-if="analysis">
+                    <mt-banner
+                        class="nf-blog-migration__banner"
+                        :variant="hasPending ? 'info' : 'positive'"
+                    >
+                        {{ hasPending
+                            ? $tc('nf-blog.migration.analysis.pending', analysis.pending, { count: analysis.pending })
+                            : $tc('nf-blog.migration.analysis.upToDate') }}
+                    </mt-banner>
+
+                    <table class="nf-blog-migration__table">
+                        <thead>
+                            <tr>
+                                <th>{{ $tc('nf-blog.migration.analysis.columnEntity') }}</th>
+                                <th class="is--number">{{ $tc('nf-blog.migration.analysis.columnTotal') }}</th>
+                                <th class="is--number">{{ $tc('nf-blog.migration.analysis.columnImported') }}</th>
+                                <th class="is--number">{{ $tc('nf-blog.migration.analysis.columnPending') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                v-for="row in analysisRows"
+                                :key="row.entity"
+                            >
+                                <td>{{ entityLabel(row.entity) }}</td>
+                                <td class="is--number">{{ row.total }}</td>
+                                <td class="is--number">{{ row.imported }}</td>
+                                <td
+                                    class="is--number"
+                                    :class="{ 'is--highlighted': row.pending > 0 }"
+                                >
+                                    {{ row.pending }}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    {% block nf_blog_migration_analysis_messages %}
+                    <template v-if="analysis.warnings.length > 0">
+                        <h4 class="nf-blog-migration__subheadline">
+                            {{ $tc('nf-blog.migration.analysis.messagesHeadline') }}
+                        </h4>
+                        <ul class="nf-blog-migration__messages">
+                            <li
+                                v-for="(message, index) in analysis.warnings"
+                                :key="index"
+                                class="nf-blog-migration__message"
+                                :class="`is--${message.level}`"
+                            >
+                                <strong v-if="messageSubject(message)">{{ messageSubject(message) }}:</strong>
+                                {{ messageText(message) }}
+                            </li>
+                        </ul>
+                    </template>
+                    {% endblock %}
+
+                    {% block nf_blog_migration_options %}
+                    <h4 class="nf-blog-migration__subheadline">
+                        {{ $tc('nf-blog.migration.options.headline') }}
+                    </h4>
+                    <div class="nf-blog-migration__options">
+                        <mt-switch
+                            v-for="option in selectedSource.options"
+                            :key="option.name"
+                            v-model="options[option.name]"
+                            bordered
+                            :label="optionLabel(option.name)"
+                            :help-text="optionHelpText(option.name)"
+                            :disabled="!acl.can('nf_blog.creator') || isRunning || undefined"
+                        />
+                    </div>
+                    {% endblock %}
+                </template>
+            </mt-card>
+            {% endblock %}
+
+            {% block nf_blog_migration_run %}
+            <mt-card
+                v-if="selectedSource"
+                position-identifier="nf-blog-migration-run"
+                :title="$tc('nf-blog.migration.run.cardTitle')"
+                :is-loading="isLoading"
+            >
+                <p
+                    v-if="!shownRun"
+                    class="nf-blog-migration__empty"
+                >
+                    {{ $tc('nf-blog.migration.run.empty') }}
+                </p>
+
+                <template v-else>
+                    <div class="nf-blog-migration__run-header">
+                        <span
+                            class="nf-blog-migration__status"
+                            :class="`is--${shownRun.status}`"
+                        >
+                            {{ statusLabel(shownRun.status) }}
+                        </span>
+                        <span class="nf-blog-migration__run-summary">{{ runSummary(shownRun) }}</span>
+                    </div>
+
+                    <p class="nf-blog-migration__run-meta">
+                        {{ formatDate(shownRun.startedAt) }}
+                        · {{ sourceName(shownRun.source) }}
+                        <template v-if="shownRun.sourceVersion">{{ shownRun.sourceVersion }}</template>
+                        · {{ shownRun.userName || $tc('nf-blog.migration.run.userCommandLine') }}
+                    </p>
+
+                    <table
+                        v-if="runRows.length > 0"
+                        class="nf-blog-migration__table"
+                    >
+                        <thead>
+                            <tr>
+                                <th>{{ $tc('nf-blog.migration.analysis.columnEntity') }}</th>
+                                <th class="is--number">{{ $tc('nf-blog.migration.run.columnImported') }}</th>
+                                <th class="is--number">{{ $tc('nf-blog.migration.run.columnUpdated') }}</th>
+                                <th class="is--number">{{ $tc('nf-blog.migration.run.columnSkipped') }}</th>
+                                <th class="is--number">{{ $tc('nf-blog.migration.run.columnFailed') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                v-for="row in runRows"
+                                :key="row.entity"
+                            >
+                                <td>{{ entityLabel(row.entity) }}</td>
+                                <td class="is--number">{{ row.imported }}</td>
+                                <td class="is--number">{{ row.updated }}</td>
+                                <td class="is--number">{{ row.skipped }}</td>
+                                <td
+                                    class="is--number"
+                                    :class="{ 'is--critical': row.failed > 0 }"
+                                >
+                                    {{ row.failed }}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    {% block nf_blog_migration_run_messages %}
+                    <template v-if="shownRun.warnings.length > 0">
+                        <h4 class="nf-blog-migration__subheadline">
+                            {{ $tc('nf-blog.migration.run.messagesHeadline') }}
+                        </h4>
+                        <ul class="nf-blog-migration__messages">
+                            <li
+                                v-for="(message, index) in shownRun.warnings"
+                                :key="index"
+                                class="nf-blog-migration__message"
+                                :class="`is--${message.level}`"
+                            >
+                                <template v-if="messageSubject(message)">
+                                    <router-link
+                                        v-if="messageRoute(message)"
+                                        :to="messageRoute(message)"
+                                    >
+                                        {{ messageSubject(message) }}
+                                    </router-link>
+                                    <strong v-else>{{ messageSubject(message) }}</strong>:
+                                </template>
+                                {{ messageText(message) }}
+                            </li>
+                        </ul>
+                    </template>
+                    {% endblock %}
+                </template>
+            </mt-card>
+            {% endblock %}
+
+            {% block nf_blog_migration_history %}
+            <mt-card
+                v-if="runs.length > 1"
+                position-identifier="nf-blog-migration-history"
+                :title="$tc('nf-blog.migration.history.cardTitle')"
+                :subtitle="$tc('nf-blog.migration.history.cardSubtitle')"
+            >
+                <table class="nf-blog-migration__table is--selectable">
+                    <thead>
+                        <tr>
+                            <th>{{ $tc('nf-blog.migration.history.columnDate') }}</th>
+                            <th>{{ $tc('nf-blog.migration.history.columnSource') }}</th>
+                            <th>{{ $tc('nf-blog.migration.history.columnStatus') }}</th>
+                            <th>{{ $tc('nf-blog.migration.history.columnResult') }}</th>
+                            <th>{{ $tc('nf-blog.migration.history.columnUser') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            v-for="run in runs"
+                            :key="run.id"
+                            :class="{ 'is--selected': shownRun && run.id === shownRun.id }"
+                            @click="onSelectRun(run)"
+                        >
+                            <td>
+                                <button
+                                    type="button"
+                                    class="nf-blog-migration__history-button"
+                                >
+                                    {{ formatDate(run.startedAt) }}
+                                </button>
+                            </td>
+                            <td>{{ sourceName(run.source) }}</td>
+                            <td>
+                                <span
+                                    class="nf-blog-migration__status"
+                                    :class="`is--${run.status}`"
+                                >
+                                    {{ statusLabel(run.status) }}
+                                </span>
+                            </td>
+                            <td>{{ runSummary(run) }}</td>
+                            <td>{{ run.userName || $tc('nf-blog.migration.run.userCommandLine') }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </mt-card>
+            {% endblock %}
+        </sw-card-view>
+    </template>
+</sw-page>
+{% endblock %}

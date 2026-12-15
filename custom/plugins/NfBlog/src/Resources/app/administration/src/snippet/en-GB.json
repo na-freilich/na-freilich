@@ -31,6 +31,7 @@
             "tabPosts": "Posts",
             "tabCategories": "Categories",
             "tabAuthors": "Authors",
+            "tabMigration": "Migration",
             "placeholderSelect": "Please select …",
             "all": "All",
             "remove": "Remove",
@@ -190,6 +191,121 @@
                 "labelWebsiteUrl": "Website",
                 "labelAvatar": "Profile picture",
                 "labelBio": "Short bio"
+            }
+        },
+        "migration": {
+            "textHeadline": "Migration",
+            "buttonRefresh": "Refresh",
+            "buttonImport": "Import",
+            "sources": {
+                "cardTitle": "Sources",
+                "cardSubtitle": "Where should blog content be taken from?",
+                "stateUnavailable": "Not found in this shop",
+                "stateNeverRun": "Not imported yet",
+                "stateLastRun": "Last import {date}: {summary}"
+            },
+            "analysis": {
+                "cardSubtitle": "Comparison of the source with the blog",
+                "unavailable": "The data of this source was not found in this shop. There is nothing to import.",
+                "pending": "{count} new entry can be imported. | {count} new entries can be imported.",
+                "upToDate": "Everything is imported. The source has no new entries.",
+                "columnEntity": "Content",
+                "columnTotal": "In the source",
+                "columnImported": "Imported",
+                "columnPending": "New",
+                "messagesHeadline": "Notes before the import"
+            },
+            "options": {
+                "headline": "Options",
+                "overwrite": {
+                    "label": "Overwrite entries that are already imported",
+                    "helpText": "Also imports entries again that are already in the blog. Changes made in the blog since the import are lost."
+                },
+                "seoUrls": {
+                    "label": "Take over SEO URLs",
+                    "helpText": "The existing addresses of the posts are kept and point to the imported posts afterwards. Old addresses that redirect are taken over as well."
+                },
+                "customFieldSets": {
+                    "label": "Assign custom field sets",
+                    "helpText": "Custom field sets assigned to the previous blog are assigned to the blog as well, so the imported values can still be edited."
+                },
+                "cmsElements": {
+                    "label": "Convert shopping experience elements",
+                    "helpText": "Replaces NetzpBlog6 listing and post-part elements with the matching blog elements and takes over the settings. Theme elements are not changed."
+                }
+            },
+            "run": {
+                "cardTitle": "Import result",
+                "empty": "Nothing has been imported from this source yet.",
+                "summaryImported": "{items} imported.",
+                "summaryNothing": "Nothing imported.",
+                "summarySkipped": "{count} already present.",
+                "summaryFailed": "{count} failed.",
+                "userCommandLine": "Command line",
+                "columnImported": "Newly imported",
+                "columnUpdated": "Overwritten",
+                "columnSkipped": "Already present",
+                "columnFailed": "Failed",
+                "messagesHeadline": "Notes"
+            },
+            "history": {
+                "cardTitle": "History",
+                "cardSubtitle": "The latest imports. Click one to see its result.",
+                "columnDate": "Date",
+                "columnSource": "Source",
+                "columnStatus": "Status",
+                "columnResult": "Result",
+                "columnUser": "Started by"
+            },
+            "status": {
+                "running": "Running",
+                "success": "Successful",
+                "partial": "Partial",
+                "failed": "Failed"
+            },
+            "entities": {
+                "category": "category | categories",
+                "author": "author | authors",
+                "post": "post | posts"
+            },
+            "usage": {
+                "cover": "cover image",
+                "teaser": "preview image",
+                "section": "section",
+                "gallery": "gallery",
+                "avatar": "profile picture"
+            },
+            "messages": {
+                "run": {
+                    "failed": "The import was aborted: {error}"
+                },
+                "record": {
+                    "failed": "Could not be imported: {error}",
+                    "no_default_translation": "There is no text in the default language of the shop. It is filled from another language.",
+                    "field_generated": "The required field \"{field}\" is empty and was set to \"{value}\".",
+                    "media_missing": "An assigned image ({usage}) no longer exists in the media library. It is skipped."
+                },
+                "reference": {
+                    "missing": "Assigned: {entity} \"{id}\". This entry does not exist in the source, the field \"{field}\" stays empty."
+                },
+                "post": {
+                    "duplicate_slug": "{count} posts use the URL slug \"{slug}\". Only one of them can be reached under this SEO URL.",
+                    "products_missing": "{count} assigned products no longer exist. They are skipped.",
+                    "no_category": "The post has no category. It is imported without a main category and is visible in all sales channels."
+                },
+                "netzp": {
+                    "plugin_active": "NetzpBlog6 is still active. If a post is saved there or the indexes are rebuilt, NetzpBlog6 takes the SEO URLs back from the imported posts. Deactivate NetzpBlog6 once the import is checked.",
+                    "cms_elements": "{count} shopping experience elements still use NetzpBlog6. They are converted during the import if the option is enabled.",
+                    "theme_cms_elements": "{count} shopping experience elements of the theme still use NetzpBlog6. They are not converted.",
+                    "cms_elements_converted": "{count} shopping experience elements were converted to the blog elements ({pages}).",
+                    "cms_custom_template_inline": "The listing on \"{page}\" uses an inline Twig template. That is not supported; the listing is shown as a list instead.",
+                    "cms_background_color_dropped": "The background colour of the listing on \"{page}\" is not available on the blog listing element and was dropped.",
+                    "cms_part_unknown": "The post part \"{part}\" on \"{page}\" has no equivalent and is shown as the title.",
+                    "custom_field_sets_assigned": "{count} custom field sets were assigned to the blog.",
+                    "seo_template_copied": "The SEO URL template for blog posts was set to \"{template}\", as in NetzpBlog6.",
+                    "seo_template_not_copied": "The SEO URL template \"{template}\" could not be taken over. Check the template for blog posts under Settings › SEO.",
+                    "seo_urls_transferred": "{count} SEO URLs now point to the imported posts."
+                }
             }
         }
     },

@@ -31,6 +31,7 @@
             "tabPosts": "Beiträge",
             "tabCategories": "Kategorien",
             "tabAuthors": "Autoren",
+            "tabMigration": "Migration",
             "placeholderSelect": "Bitte auswählen …",
             "all": "Alle",
             "remove": "Entfernen",
@@ -190,6 +191,121 @@
                 "labelWebsiteUrl": "Website",
                 "labelAvatar": "Profilbild",
                 "labelBio": "Kurzbiografie"
+            }
+        },
+        "migration": {
+            "textHeadline": "Migration",
+            "buttonRefresh": "Aktualisieren",
+            "buttonImport": "Importieren",
+            "sources": {
+                "cardTitle": "Quellen",
+                "cardSubtitle": "Woher sollen Blog-Inhalte übernommen werden?",
+                "stateUnavailable": "In diesem Shop nicht gefunden",
+                "stateNeverRun": "Noch nicht importiert",
+                "stateLastRun": "Letzter Import {date}: {summary}"
+            },
+            "analysis": {
+                "cardSubtitle": "Vergleich der Quelle mit dem Blog",
+                "unavailable": "Die Daten dieser Quelle wurden in diesem Shop nicht gefunden. Es gibt nichts zu importieren.",
+                "pending": "{count} neuer Eintrag kann importiert werden. | {count} neue Einträge können importiert werden.",
+                "upToDate": "Alles importiert. In der Quelle gibt es keine neuen Einträge.",
+                "columnEntity": "Inhalt",
+                "columnTotal": "In der Quelle",
+                "columnImported": "Importiert",
+                "columnPending": "Neu",
+                "messagesHeadline": "Hinweise vor dem Import"
+            },
+            "options": {
+                "headline": "Optionen",
+                "overwrite": {
+                    "label": "Bereits importierte Einträge überschreiben",
+                    "helpText": "Importiert auch Einträge erneut, die schon im Blog sind. Änderungen, die seit dem Import im Blog gemacht wurden, gehen dabei verloren."
+                },
+                "seoUrls": {
+                    "label": "SEO-URLs übernehmen",
+                    "helpText": "Die bisherigen Adressen der Beiträge bleiben erhalten und zeigen danach auf die importierten Beiträge. Auch alte Adressen, die weiterleiten, werden übernommen."
+                },
+                "customFieldSets": {
+                    "label": "Zusatzfeld-Sets zuweisen",
+                    "helpText": "Zusatzfeld-Sets, die dem bisherigen Blog zugewiesen sind, werden auch dem Blog zugewiesen. So lassen sich die übernommenen Werte weiter bearbeiten."
+                },
+                "cmsElements": {
+                    "label": "Erlebniswelt-Elemente umstellen",
+                    "helpText": "Ersetzt die NetzpBlog6-Listen- und Beitragsteil-Elemente durch die passenden Blog-Elemente und übernimmt die Einstellungen. Elemente des Themes bleiben unverändert."
+                }
+            },
+            "run": {
+                "cardTitle": "Ergebnis des Imports",
+                "empty": "Aus dieser Quelle wurde noch nichts importiert.",
+                "summaryImported": "{items} importiert.",
+                "summaryNothing": "Nichts importiert.",
+                "summarySkipped": "{count} bereits vorhanden.",
+                "summaryFailed": "{count} fehlgeschlagen.",
+                "userCommandLine": "Kommandozeile",
+                "columnImported": "Neu importiert",
+                "columnUpdated": "Überschrieben",
+                "columnSkipped": "Bereits vorhanden",
+                "columnFailed": "Fehlgeschlagen",
+                "messagesHeadline": "Hinweise"
+            },
+            "history": {
+                "cardTitle": "Verlauf",
+                "cardSubtitle": "Die letzten Importe. Ein Klick zeigt das Ergebnis.",
+                "columnDate": "Datum",
+                "columnSource": "Quelle",
+                "columnStatus": "Status",
+                "columnResult": "Ergebnis",
+                "columnUser": "Gestartet von"
+            },
+            "status": {
+                "running": "Läuft",
+                "success": "Erfolgreich",
+                "partial": "Teilweise",
+                "failed": "Fehlgeschlagen"
+            },
+            "entities": {
+                "category": "Kategorie | Kategorien",
+                "author": "Autor | Autoren",
+                "post": "Beitrag | Beiträge"
+            },
+            "usage": {
+                "cover": "Titelbild",
+                "teaser": "Vorschaubild",
+                "section": "Abschnitt",
+                "gallery": "Galerie",
+                "avatar": "Profilbild"
+            },
+            "messages": {
+                "run": {
+                    "failed": "Der Import wurde abgebrochen: {error}"
+                },
+                "record": {
+                    "failed": "Konnte nicht importiert werden: {error}",
+                    "no_default_translation": "In der Standardsprache des Shops gibt es keinen Text. Er wird aus einer anderen Sprache übernommen.",
+                    "field_generated": "Das Pflichtfeld „{field}“ ist leer und wurde auf „{value}“ gesetzt.",
+                    "media_missing": "Ein zugewiesenes Bild ({usage}) gibt es in der Medienverwaltung nicht mehr. Es wird übersprungen."
+                },
+                "reference": {
+                    "missing": "Zugewiesen ist: {entity} „{id}“. Diesen Eintrag gibt es in der Quelle nicht, das Feld „{field}“ bleibt leer."
+                },
+                "post": {
+                    "duplicate_slug": "{count} Beiträge verwenden den URL-Slug „{slug}“. Nur einer davon ist unter dieser SEO-URL erreichbar.",
+                    "products_missing": "{count} zugewiesene Produkte gibt es nicht mehr. Sie werden übersprungen.",
+                    "no_category": "Der Beitrag hat keine Kategorie. Er wird ohne Hauptkategorie importiert und ist in allen Verkaufskanälen sichtbar."
+                },
+                "netzp": {
+                    "plugin_active": "NetzpBlog6 ist noch aktiv. Wird dort ein Beitrag gespeichert oder werden die Indizes neu aufgebaut, holt sich NetzpBlog6 die SEO-URLs der importierten Beiträge zurück. Deaktiviere NetzpBlog6, sobald der Import geprüft ist.",
+                    "cms_elements": "{count} Erlebniswelt-Elemente verwenden noch NetzpBlog6. Sie werden beim Import umgestellt, wenn die Option aktiv ist.",
+                    "theme_cms_elements": "{count} Erlebniswelt-Elemente des Themes verwenden noch NetzpBlog6. Sie werden nicht umgestellt.",
+                    "cms_elements_converted": "{count} Erlebniswelt-Elemente wurden auf die Blog-Elemente umgestellt ({pages}).",
+                    "cms_custom_template_inline": "Die Liste auf „{page}“ verwendet ein inline-Twig-Template. Das wird nicht unterstützt; die Liste wird als Liste angezeigt.",
+                    "cms_background_color_dropped": "Die Hintergrundfarbe der Liste auf „{page}“ gibt es beim Blog-Listenelement nicht und wurde weggelassen.",
+                    "cms_part_unknown": "Der Beitragsteil „{part}“ auf „{page}“ hat kein Gegenstück und wird als Titel angezeigt.",
+                    "custom_field_sets_assigned": "{count} Zusatzfeld-Sets wurden dem Blog zugewiesen.",
+                    "seo_template_copied": "Das SEO-URL-Template für Blogbeiträge wurde wie in NetzpBlog6 auf „{template}“ gesetzt.",
+                    "seo_template_not_copied": "Das SEO-URL-Template „{template}“ konnte nicht übernommen werden. Prüfe das Template für Blogbeiträge unter Einstellungen › SEO.",
+                    "seo_urls_transferred": "{count} SEO-URLs zeigen jetzt auf die importierten Beiträge."
+                }
             }
         }
     },

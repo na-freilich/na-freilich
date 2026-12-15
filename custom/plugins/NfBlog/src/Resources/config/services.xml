@@ -161,6 +161,47 @@
             <tag name="kernel.event_subscriber"/>
         </service>
 
+        <!-- ===== Data migration (import from other blog plugins) ===== -->
+        <!-- A new source: implement MigrationSourceInterface and tag the service with "nf_blog.migration_source". -->
+        <service id="NaFreilich\Blog\DataMigration\Source\NetzpBlog6CmsConverter">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Shopware\Core\Framework\Adapter\Cache\CacheInvalidator"/>
+        </service>
+
+        <service id="NaFreilich\Blog\DataMigration\Source\NetzpBlog6Source">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="NaFreilich\Blog\DataMigration\Source\NetzpBlog6CmsConverter"/>
+            <tag name="nf_blog.migration_source"/>
+        </service>
+
+        <service id="NaFreilich\Blog\DataMigration\MigrationSourceRegistry">
+            <argument type="tagged_iterator" tag="nf_blog.migration_source"/>
+        </service>
+
+        <service id="NaFreilich\Blog\DataMigration\MigrationStorage">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+
+        <service id="NaFreilich\Blog\DataMigration\MigrationService">
+            <argument type="service" id="NaFreilich\Blog\DataMigration\MigrationSourceRegistry"/>
+            <argument type="service" id="NaFreilich\Blog\DataMigration\MigrationStorage"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="nf_blog_category.repository"/>
+            <argument type="service" id="nf_blog_author.repository"/>
+            <argument type="service" id="nf_blog_post.repository"/>
+            <argument type="service" id="Shopware\Core\Content\Seo\SeoUrlUpdater"/>
+            <argument type="service" id="Shopware\Core\Framework\Adapter\Cache\CacheInvalidator"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Api\MigrationController" public="true">
+            <argument type="service" id="NaFreilich\Blog\DataMigration\MigrationService"/>
+        </service>
+
+        <service id="NaFreilich\Blog\Command\MigrateCommand">
+            <argument type="service" id="NaFreilich\Blog\DataMigration\MigrationService"/>
+            <tag name="console.command"/>
+        </service>
+
         <!-- ===== Scheduled task ===== -->
         <service id="NaFreilich\Blog\ScheduledTask\VisibilityRefreshTask">
             <tag name="shopware.scheduled.task"/>

@@ -61,9 +61,25 @@ Das Storefront-JavaScript liegt bereits fertig unter `src/Resources/app/storefro
 ### Eigenes Listing-Template
 Layout „Eigenes Template“ wählen und einen Twig-Pfad angeben, z. B. `@MeinTheme/storefront/nf-blog/card.html.twig`. Das Template bekommt `post` und `element` übergeben und wird pro Beitrag eingebunden.
 
-## Entwicklung
-- Architektur und Schnittstellen: [ARCHITECTURE.md](ARCHITECTURE.md)
-- Namespace `NaFreilich\Blog\`, Tabellen `nf_blog_*`, Snippets `nfBlog.*` (Storefront) und `nf-blog.*` (Admin)
+## Migration von NetzpBlog6
+
+Beiträge, Kategorien und Autoren aus NetzpBlog6 (Netzperfekt „Blog Premium“) lassen sich übernehmen, inklusive Abschnitten, Galerie, Produkten, Tags, Zusatzfeldern, SEO-URLs und Erlebniswelt-Elementen (Liste und Beitragsteil).
+
+1. Datenbank sichern: der Import ändert SEO-URLs.
+2. **Inhalte › Blog › Migration** öffnen. Der Tab zeigt, was in der Quelle liegt und was bereits importiert ist.
+3. **Importieren** klicken. Das Ergebnis mit allen Hinweisen bleibt im Tab sichtbar; **Aktualisieren** prüft, ob es Neues zu importieren gibt.
+4. Beiträge im Shop prüfen, danach NetzpBlog6 deaktivieren. Solange es aktiv ist, holt es sich beim Speichern eines Beitrags die SEO-URLs zurück.
+
+Auf der Kommandozeile:
+
+```bash
+bin/console nf-blog:migrate                          # Quellen auflisten
+bin/console nf-blog:migrate netzp_blog6 --dry-run    # nur anzeigen
+bin/console nf-blog:migrate netzp_blog6              # importieren
+bin/console nf-blog:migrate netzp_blog6 --with=overwrite --without=seoUrls
+```
+
+Nicht übernommen werden Theme-Elemente, die NetzpBlog6 nutzen (z. B. `single-blog`), und die Plugin-Einstellungen von NetzpBlog6.
 
 ## Lizenz
 Proprietär – © na freilich GmbH

@@ -24,6 +24,8 @@ class NfBlog extends Plugin
      * Tables in drop order (children first).
      */
     private const TABLES = [
+        'nf_blog_migration_mapping',
+        'nf_blog_migration_run',
         'nf_blog_post_media',
         'nf_blog_post_section_translation',
         'nf_blog_post_section',
