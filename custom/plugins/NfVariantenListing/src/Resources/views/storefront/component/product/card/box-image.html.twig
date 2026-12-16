@@ -1,0 +1,12 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box-image.html.twig' %}
+
+{# box-image overrides the description block of box-standard – add the configurator again #}
+{% block component_product_box_description %}
+    {{ parent() }}
+    {% block component_product_box_description_nf_varianten_listing_image %}
+        {# configurator.html.twig renders only once per box (struct.claimRender), so no duplicate output #}
+        {% if (context.extensions.nfVariantenListing.position ?? 'below_description') == 'below_description' %}
+            {% sw_include '@Storefront/storefront/nf-varianten-listing/configurator.html.twig' %}
+        {% endif %}
+    {% endblock %}
+{% endblock %}

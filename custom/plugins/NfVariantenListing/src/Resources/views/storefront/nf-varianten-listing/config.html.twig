@@ -1,0 +1,29 @@
+{# Box configuration for the storefront script. Variables: product, struct (optional), layout, displayMode #}
+{% block nf_vl_config %}
+    {% set struct = struct ?? product.extensions.nfVariantenListing ?? null %}
+    {% set base = context.extensions.nfVariantenListing ?? null %}
+    {% if struct and base %}
+        {% set nfVlConfig = {
+            url: path('frontend.nf_varianten_listing.box'),
+            productId: product.id,
+            parentId: struct.parentId,
+            selection: struct.selection,
+            pinned: struct.pinnedOptions,
+            quickBuy: struct.quickBuy,
+            expanded: struct.expanded,
+            popup: struct.popup,
+            nav: struct.navigationId,
+            detailUrl: seoUrl('frontend.detail.page', { productId: product.id }),
+            detailLinkOnSecondClick: base.quickBuyDetailLink,
+            switchImageOnTouch: base.switchImageOnTouch,
+            layout: layout ?? 'standard',
+            displayMode: displayMode ?? 'standard',
+            minPurchase: product.minPurchase ?? 1,
+            maxPurchase: product.calculatedMaxPurchase ?? 0,
+            purchaseSteps: product.purchaseSteps ?? 1,
+            closeLabel: 'nf-varianten-listing.close'|trans|striptags,
+            errorLabel: 'nf-varianten-listing.loadError'|trans|striptags
+        } %}
+        <script type="application/json" class="nf-vl-config">{{ nfVlConfig|json_encode|raw }}</script>
+    {% endif %}
+{% endblock %}

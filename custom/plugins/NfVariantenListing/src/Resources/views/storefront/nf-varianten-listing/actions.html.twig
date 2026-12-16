@@ -1,0 +1,41 @@
+{#
+    Quick buy actions replacing Shopware's buy button.
+    Variables: product, base, struct
+#}
+{% block nf_vl_actions %}
+    {% set isParent = product.childCount > 0 and not product.parentId %}
+    {% set maxPurchase = product.calculatedMaxPurchase ?? 0 %}
+    {% set isAvailable = product.available
+        and (not product.isCloseout or product.availableStock >= product.minPurchase)
+        and maxPurchase >= (product.minPurchase ?? 1) %}
+    {% set needsChoice = (isParent or struct.partial) and not struct.expanded %}
+    {% set detailUrl = seoUrl('frontend.detail.page', { productId: product.id }) %}
+
+    <div class="product-action nf-vl-actions" style="--nf-vl-buy-height: {{ base.buyButtonHeight }};">
+        {% if needsChoice and struct.hasAvailableVariant %}
+            {% block nf_vl_actions_choose %}
+                <button type="button" class="btn btn-buy w-100 nf-vl-choose" data-nf-vl-popup
+                        title="{{ 'nf-varianten-listing.chooseVariant'|trans|striptags }}">
+                    <span class="btn-text">{{ 'nf-varianten-listing.chooseVariant'|trans|sw_sanitize }}</span>
+                    {% sw_icon 'cart' style { size: 'sm' } %}
+                </button>
+            {% endblock %}
+        {% elseif isAvailable and not isParent %}
+            {% block nf_vl_actions_buy %}
+                {% sw_include '@Storefront/storefront/nf-varianten-listing/buy-form.html.twig' %}
+            {% endblock %}
+        {% else %}
+            {% block nf_vl_actions_detail %}
+                <a href="{{ detailUrl }}" class="btn btn-light w-100" title="{{ 'listing.boxProductDetails'|trans|striptags }}">
+                    {{ 'listing.boxProductDetails'|trans|sw_sanitize }}
+                </a>
+            {% endblock %}
+        {% endif %}
+
+        {% if base.showDetailLink and (isAvailable or needsChoice) %}
+            {% block nf_vl_actions_detail_link %}
+                <a href="{{ detailUrl }}" class="nf-vl-detail-link">{{ 'nf-varianten-listing.details'|trans|sw_sanitize }}</a>
+            {% endblock %}
+        {% endif %}
+    </div>
+{% endblock %}

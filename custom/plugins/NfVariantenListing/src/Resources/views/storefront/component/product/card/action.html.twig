@@ -1,0 +1,23 @@
+{% sw_extends '@Storefront/storefront/component/product/card/action.html.twig' %}
+
+{% block component_product_box_action_inner %}
+    {% set nfVlBase = context.extensions.nfVariantenListing ?? null %}
+    {% set nfVlStruct = product.extensions.nfVariantenListing ?? null %}
+
+    {% if nfVlBase and nfVlBase.active and nfVlStruct and nfVlStruct.quickBuy %}
+        {% block component_product_box_action_nf_varianten_listing %}
+            {% sw_include '@Storefront/storefront/nf-varianten-listing/actions.html.twig' with {
+                base: nfVlBase,
+                struct: nfVlStruct
+            } %}
+        {% endblock %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+
+    {% if nfVlBase and nfVlBase.active and nfVlStruct %}
+        {% sw_include '@Storefront/storefront/nf-varianten-listing/config.html.twig' with {
+            struct: nfVlStruct
+        } %}
+    {% endif %}
+{% endblock %}

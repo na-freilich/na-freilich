@@ -1,0 +1,42 @@
+{# Add-to-cart form (uses Shopware's AddToCart plugin). Variables: product, base #}
+{% block nf_vl_buy_form %}
+    {% set id = product.id %}
+    {% set minPurchase = product.minPurchase ?? 1 %}
+    {% set steps = (product.purchaseSteps ?? 1) > 0 ? product.purchaseSteps : 1 %}
+    {% set maxPurchase = min(product.calculatedMaxPurchase ?? minPurchase, minPurchase + steps * 99) %}
+
+    <form action="{{ path('frontend.checkout.line-item.add') }}"
+          method="post"
+          class="buy-widget nf-vl-buy-form"
+          data-add-to-cart="true">
+        <input type="hidden" name="redirectTo" value="frontend.cart.offcanvas">
+        <input type="hidden" name="lineItems[{{ id }}][id]" value="{{ id }}">
+        <input type="hidden" name="lineItems[{{ id }}][referencedId]" value="{{ id }}">
+        <input type="hidden" name="lineItems[{{ id }}][type]" value="product">
+        <input type="hidden" name="lineItems[{{ id }}][stackable]" value="1">
+        <input type="hidden" name="lineItems[{{ id }}][removable]" value="1">
+        <input type="hidden" name="product-name" value="{{ product.translated.name }}">
+
+        <div class="nf-vl-buy-row">
+            {% if base.showQuantitySelection and maxPurchase > minPurchase %}
+                {% block nf_vl_buy_form_quantity %}
+                    <select name="lineItems[{{ id }}][quantity]"
+                            class="form-select nf-vl-quantity"
+                            aria-label="{{ 'nf-varianten-listing.quantity'|trans|striptags }}">
+                        {% for quantity in range(minPurchase, maxPurchase, steps) %}
+                            <option value="{{ quantity }}">{{ quantity }}{% if product.packUnit %} {{ product.translated.packUnit }}{% endif %}</option>
+                        {% endfor %}
+                    </select>
+                {% endblock %}
+            {% else %}
+                <input type="hidden" name="lineItems[{{ id }}][quantity]" value="{{ minPurchase }}">
+            {% endif %}
+
+            {% block nf_vl_buy_form_button %}
+                <button class="btn btn-buy" title="{{ 'listing.boxAddProduct'|trans|striptags }}">
+                    <span class="btn-text">{{ 'listing.boxAddProduct'|trans|sw_sanitize }}</span>
+                </button>
+            {% endblock %}
+        </div>
+    </form>
+{% endblock %}

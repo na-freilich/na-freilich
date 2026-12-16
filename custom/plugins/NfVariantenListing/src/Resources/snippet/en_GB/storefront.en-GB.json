@@ -1,0 +1,14 @@
+{
+    "nf-varianten-listing": {
+        "chooseVariant": "Choose variant",
+        "more": "+%count%",
+        "moreLong": "Show %count% more",
+        "soldOut": "sold out",
+        "pleaseSelect": "Please select",
+        "details": "View details",
+        "close": "Close",
+        "from": "from",
+        "quantity": "Quantity",
+        "loadError": "The variant could not be loaded. Please try again."
+    }
+}

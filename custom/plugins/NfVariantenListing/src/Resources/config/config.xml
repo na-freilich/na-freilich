@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title>Basic settings</title>
+        <title lang="de-DE">Grundeinstellungen</title>
+        <input-field type="bool">
+            <name>active</name>
+            <label>Active</label>
+            <label lang="de-DE">Aktiv</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>displayMode</name>
+            <label>Displayed properties</label>
+            <label lang="de-DE">Angezeigte Eigenschaften</label>
+            <helpText>Can be overridden per category and per product (custom fields &quot;Variants in listing&quot;).</helpText>
+            <helpText lang="de-DE">Kann je Kategorie und je Produkt überschrieben werden (Zusatzfelder „Varianten im Listing“).</helpText>
+            <defaultValue>all</defaultValue>
+            <options>
+                <option>
+                    <id>none</id>
+                    <name>Show nothing</name>
+                    <name lang="de-DE">Keine</name>
+                </option>
+                <option>
+                    <id>all</id>
+                    <name>All properties</name>
+                    <name lang="de-DE">Alle Eigenschaften</name>
+                </option>
+                <option>
+                    <id>first</id>
+                    <name>Only the first property</name>
+                    <name lang="de-DE">Nur die erste Eigenschaft</name>
+                </option>
+                <option>
+                    <id>second</id>
+                    <name>Only the second property</name>
+                    <name lang="de-DE">Nur die zweite Eigenschaft</name>
+                </option>
+                <option>
+                    <id>first_second</id>
+                    <name>First and second property</name>
+                    <name lang="de-DE">Erste und zweite Eigenschaft</name>
+                </option>
+                <option>
+                    <id>selected</id>
+                    <name>Only selected properties</name>
+                    <name lang="de-DE">Nur ausgewählte Eigenschaften</name>
+                </option>
+            </options>
+        </input-field>
+        <component name="sw-entity-multi-id-select">
+            <name>restrictedProperties</name>
+            <entity>property_group</entity>
+            <label>Selected properties</label>
+            <label lang="de-DE">Ausgewählte Eigenschaften</label>
+            <helpText>Only used with &quot;only selected properties&quot;.</helpText>
+            <helpText lang="de-DE">Nur relevant bei „Nur ausgewählte Eigenschaften“.</helpText>
+        </component>
+        <input-field type="single-select">
+            <name>position</name>
+            <label>Position in product box</label>
+            <label lang="de-DE">Position in der Produktbox</label>
+            <defaultValue>below_description</defaultValue>
+            <options>
+                <option>
+                    <id>below_description</id>
+                    <name>Below name / description</name>
+                    <name lang="de-DE">Unter Name / Beschreibung</name>
+                </option>
+                <option>
+                    <id>below_price</id>
+                    <name>Below price</name>
+                    <name lang="de-DE">Unter dem Preis</name>
+                </option>
+                <option>
+                    <id>below_image</id>
+                    <name>Below image</name>
+                    <name lang="de-DE">Unter dem Bild</name>
+                </option>
+            </options>
+        </input-field>
+        <input-field type="bool">
+            <name>showInSearch</name>
+            <label>Show in search results</label>
+            <label lang="de-DE">In Suchergebnissen anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>showInSliders</name>
+            <label>Show in sliders, product boxes and cross-selling</label>
+            <label lang="de-DE">In Slidern, Produkt-Boxen und Cross-Selling anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>showDeliveryInfo</name>
+            <label>Show delivery time in product box</label>
+            <label lang="de-DE">Lieferzeit in der Produktbox anzeigen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>switchImageOnHover</name>
+            <label>Switch product image on hover</label>
+            <label lang="de-DE">Produktbild bei Mouseover wechseln</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>switchImageOnTouch</name>
+            <label>Touch devices: first tap switches image, second tap opens the variant</label>
+            <label lang="de-DE">Touch-Geräte: erster Tipp wechselt das Bild, zweiter öffnet die Variante</label>
+            <helpText>Only without quick buy.</helpText>
+            <helpText lang="de-DE">Nur ohne Schnellkauf.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+    </card>
+    <card>
+        <title>Appearance</title>
+        <title lang="de-DE">Darstellung</title>
+        <input-field type="int">
+            <name>maxEntries</name>
+            <label>Max. options per property</label>
+            <label lang="de-DE">Max. Optionen je Eigenschaft</label>
+            <helpText>0 = unlimited. Can be set per property (custom fields). Further options are shown as &quot;+N&quot;.</helpText>
+            <helpText lang="de-DE">0 = unbegrenzt. Je Eigenschaft über Zusatzfelder einstellbar. Weitere Optionen erscheinen als „+N“.</helpText>
+            <defaultValue>4</defaultValue>
+            <min>0</min>
+        </input-field>
+        <input-field type="bool">
+            <name>showGroupNames</name>
+            <label>Show property names</label>
+            <label lang="de-DE">Namen der Eigenschaften anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>hideSoldOut</name>
+            <label>Hide sold-out options</label>
+            <label lang="de-DE">Ausverkaufte Optionen ausblenden</label>
+            <helpText>Only for products with a single property (e.g. size only).</helpText>
+            <helpText lang="de-DE">Nur bei Produkten mit genau einer Eigenschaft (z. B. nur Größe).</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>markSoldOut</name>
+            <label>Mark sold-out options</label>
+            <label lang="de-DE">Ausverkaufte Optionen kennzeichnen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>colorCircles</name>
+            <label>Colours as circles</label>
+            <label lang="de-DE">Farben als Kreise</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>listShowReferencePrice</name>
+            <label>List layout: show base price</label>
+            <label lang="de-DE">Darstellung Liste: Grundpreis anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>listShowListPrice</name>
+            <label>List layout: show strike-through price</label>
+            <label lang="de-DE">Darstellung Liste: Streichpreis anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>mediaOptionHeight</name>
+            <label>Height of image options</label>
+            <label lang="de-DE">Höhe der Bild-Optionen</label>
+            <defaultValue>42px</defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>colorOptionHeight</name>
+            <label>Height of colour options</label>
+            <label lang="de-DE">Höhe der Farb-Optionen</label>
+            <defaultValue>34px</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>alignCenter</name>
+            <label>Center options</label>
+            <label lang="de-DE">Optionen zentriert ausrichten</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+    <card>
+        <title>Preselection</title>
+        <title lang="de-DE">Vorauswahl</title>
+        <input-field type="bool">
+            <name>preselectFirstVariant</name>
+            <label>Preselect first variant if no main variant is set</label>
+            <label lang="de-DE">Erste Variante vorauswählen, wenn keine Hauptvariante gesetzt ist</label>
+            <helpText>Uses the first option of the first displayed property.</helpText>
+            <helpText lang="de-DE">Nimmt die erste Option der ersten angezeigten Eigenschaft.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>avoidSoldOutPreselection</name>
+            <label>Avoid sold-out preselection</label>
+            <label lang="de-DE">Keine ausverkaufte Variante vorauswählen</label>
+            <helpText>If the shown variant is sold out, the first available variant is shown.</helpText>
+            <helpText lang="de-DE">Ist die angezeigte Variante ausverkauft, wird die erste lieferbare gezeigt.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>preferHighStock</name>
+            <label>Prefer variants with high stock</label>
+            <label lang="de-DE">Varianten mit hohem Bestand bevorzugen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>disablePreselection</name>
+            <label>Disable preselection completely</label>
+            <label lang="de-DE">Vorauswahl komplett deaktivieren</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>disablePreselectionInSearch</name>
+            <label>Disable preselection in search results</label>
+            <label lang="de-DE">Vorauswahl in Suchergebnissen deaktivieren</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+    <card>
+        <title>Quick buy</title>
+        <title lang="de-DE">Schnellkauf</title>
+        <input-field type="bool">
+            <name>quickBuyActive</name>
+            <label>Activate quick buy</label>
+            <label lang="de-DE">Schnellkauf aktivieren</label>
+            <helpText>Options switch the variant inside the box, the cart button adds the selected variant. Can be overridden per category and product.</helpText>
+            <helpText lang="de-DE">Optionen wechseln die Variante direkt in der Box, der Warenkorb-Button legt die gewählte Variante ein. Je Kategorie und Produkt überschreibbar.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>quickBuyDetailLink</name>
+            <label>Second click on the selected option opens the detail page</label>
+            <label lang="de-DE">Zweiter Klick auf die gewählte Option öffnet die Detailseite</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>showQuantitySelection</name>
+            <label>Show quantity selection</label>
+            <label lang="de-DE">Mengenauswahl anzeigen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>showDetailLink</name>
+            <label>Show additional &quot;Details&quot; link</label>
+            <label lang="de-DE">Zusätzlichen „Details“-Link anzeigen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>showDeliveryInfoInPopup</name>
+            <label>Show delivery time in popup</label>
+            <label lang="de-DE">Lieferzeit im Popup anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>quickBuyForMainProducts</name>
+            <label>Quick buy for products without variants</label>
+            <label lang="de-DE">Schnellkauf auch für Produkte ohne Varianten</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>buyButtonHeight</name>
+            <label>Height of the buy button</label>
+            <label lang="de-DE">Höhe des Kaufen-Buttons</label>
+            <defaultValue>44px</defaultValue>
+        </input-field>
+    </card>
+    <card>
+        <title>Advanced</title>
+        <title lang="de-DE">Erweitert</title>
+        <input-field type="bool">
+            <name>loadAllEntities</name>
+            <label>Load the variant entity for every option</label>
+            <label lang="de-DE">Varianten-Daten für jede Option laden</label>
+            <helpText>Only needed for custom templates that show e.g. prices or stock per option. Costs performance.</helpText>
+            <helpText lang="de-DE">Nur für eigene Templates nötig, die z. B. Preise oder Bestand je Option zeigen. Kostet Performance.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+</config>

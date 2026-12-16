@@ -1,0 +1,37 @@
+{# Dropdown group. Variables: group, groupConfig, struct, base, product, detailUrl #}
+{% block nf_vl_dropdown %}
+    {% set remaining = groupConfig.totalEntries - group.options|length %}
+    {% set hasActive = false %}
+    {% for option in group.options %}
+        {% if option.id in (product.optionIds ?? []) %}{% set hasActive = true %}{% endif %}
+    {% endfor %}
+
+    <select class="form-select nf-vl-select"
+            name="{{ group.id }}"
+            aria-label="{{ group.translated.name }}"
+            data-nf-vl-select>
+        {% if not hasActive %}
+            <option value="" selected disabled>{{ 'nf-varianten-listing.pleaseSelect'|trans|striptags }}</option>
+        {% endif %}
+        {% for option in group.options %}
+            {% set mapping = struct.mappings[option.id] ?? null %}
+            {% set isSoldOut = not option.combinable %}
+            {% block nf_vl_dropdown_option %}
+                <option value="{{ option.id }}"
+                        data-url="{{ seoUrl('frontend.detail.page', { productId: mapping ? mapping.variantId : product.id }) }}"
+                        {% if option.id in (product.optionIds ?? []) %}selected{% endif %}
+                        {% if isSoldOut and base.markSoldOut %}class="is-sold-out"{% endif %}>
+                    {{- option.translated.name -}}
+                    {%- if isSoldOut and base.markSoldOut %} – {{ 'nf-varianten-listing.soldOut'|trans|striptags }}{% endif -%}
+                    {%- if groupConfig.showPrices and mapping and mapping.variant -%}
+                        {%- set price = mapping.variant.calculatedPrices|length > 0 ? mapping.variant.calculatedPrices.last : mapping.variant.calculatedPrice -%}
+                        {{ ' – ' }}{% if mapping.variant.calculatedPrices|length > 1 %}{{ 'nf-varianten-listing.from'|trans|striptags }} {% endif %}{{ price.unitPrice|currency }}{{ 'general.star'|trans|striptags }}
+                    {%- endif -%}
+                </option>
+            {% endblock %}
+        {% endfor %}
+        {% if remaining > 0 and not struct.expanded %}
+            <option value="__more" data-url="{{ detailUrl }}">{{ 'nf-varianten-listing.moreLong'|trans({ '%count%': remaining })|striptags }}</option>
+        {% endif %}
+    </select>
+{% endblock %}

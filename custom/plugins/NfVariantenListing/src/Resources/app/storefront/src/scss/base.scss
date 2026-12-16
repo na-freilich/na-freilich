@@ -1,0 +1,453 @@
+/*
+ * NfVariantenListing – styles (compiled by theme:compile, no extra build)
+ * Heights come from the plugin configuration as CSS custom properties on the form.
+ */
+
+.nf-vl {
+    --nf-vl-gap: 6px;
+    --nf-vl-radius: #{$border-radius};
+    --nf-vl-border: #{$border-color};
+    --nf-vl-active: #{$primary};
+    --nf-vl-text-height: 30px;
+
+    margin: 20px 0 0;
+    padding-bottom: 24px;
+
+    &.is-centered {
+        text-align: center;
+
+        .nf-vl-options {
+            justify-content: center;
+        }
+    }
+}
+
+.nf-vl-group + .nf-vl-group {
+    margin-top: 8px;
+}
+
+.nf-vl-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: $body-color;
+    margin-bottom: 5px;
+}
+
+.nf-vl-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nf-vl-gap);
+}
+
+.nf-vl-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.nf-vl-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--nf-vl-text-height);
+    height: var(--nf-vl-text-height);
+    padding: 0 8px;
+    margin: 0;
+    border: 1px solid var(--nf-vl-border);
+    border-radius: var(--nf-vl-radius);
+    background: $white;
+    color: $body-color;
+    font-size: .8125rem;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease;
+
+    &:hover,
+    &:focus-visible,
+    &.is-primed {
+        border-color: var(--nf-vl-active);
+        color: $body-color;
+        text-decoration: none;
+    }
+
+    &.is-active,
+    &:has(.nf-vl-input:checked) {
+        border-color: var(--nf-vl-active);
+        box-shadow: 0 0 0 1px var(--nf-vl-active);
+    }
+
+    &.is-sold-out {
+        color: $gray-500;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 50% 2px auto;
+            border-top: 1px solid $gray-500;
+            transform: rotate(-20deg);
+            pointer-events: none;
+        }
+    }
+
+    &:has(.nf-vl-input:focus-visible) {
+        outline: 2px solid var(--nf-vl-active);
+        outline-offset: 2px;
+    }
+}
+
+/* image options */
+.nf-vl-option.is-media {
+    height: var(--nf-vl-media-height, 42px);
+    min-width: var(--nf-vl-media-height, 42px);
+    padding: 2px;
+    overflow: hidden;
+}
+
+.nf-vl-option-image {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* colour options */
+.nf-vl-option.is-color {
+    width: var(--nf-vl-color-height, 34px);
+    min-width: var(--nf-vl-color-height, 34px);
+    height: var(--nf-vl-color-height, 34px);
+    padding: 3px;
+
+    &.is-circle,
+    &.is-circle .nf-vl-swatch {
+        border-radius: 50%;
+    }
+}
+
+.nf-vl-swatch {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--nf-vl-radius) - 1px);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+}
+
+/* "+N" */
+.nf-vl-more {
+    color: $gray-600;
+    font-weight: $font-weight-semibold;
+
+    &.is-color {
+        width: auto;
+        padding: 0 8px;
+    }
+}
+
+button.nf-vl-more {
+    font-family: inherit;
+}
+
+/* list layout */
+.is-list .nf-vl-options {
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nf-vl-option.is-list {
+    justify-content: flex-start;
+    width: 100%;
+    height: auto;
+    min-height: var(--nf-vl-text-height);
+    padding: 5px 8px;
+    gap: 8px;
+    text-align: left;
+    flex-wrap: wrap;
+
+    &.is-sold-out::after {
+        display: none;
+    }
+}
+
+.nf-vl-list-check {
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--nf-vl-border);
+    border-radius: 50%;
+
+    .is-active &,
+    .nf-vl-option:has(.nf-vl-input:checked) & {
+        border: 4px solid var(--nf-vl-active);
+    }
+}
+
+.nf-vl-list-name {
+    flex: 1 1 auto;
+}
+
+.nf-vl-list-soldout {
+    font-size: .75rem;
+    color: $danger;
+}
+
+.nf-vl-list-price {
+    margin-left: auto;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.nf-vl-price {
+    font-weight: $font-weight-bold;
+
+    &.is-discounted {
+        color: $danger;
+    }
+}
+
+.nf-vl-list-price-old {
+    margin-left: 4px;
+    color: $gray-600;
+    text-decoration: line-through;
+    font-size: .75rem;
+}
+
+.nf-vl-price-from,
+.nf-vl-reference-price {
+    font-size: .75rem;
+    color: $gray-600;
+}
+
+.nf-vl-reference-price {
+    display: block;
+}
+
+/* dropdown */
+.nf-vl-select {
+    font-size: .875rem;
+
+    option.is-sold-out {
+        color: $gray-500;
+    }
+}
+
+/* actions */
+.nf-vl-actions {
+    .btn-buy,
+    .btn-light {
+        min-height: var(--nf-vl-buy-height, 44px);
+    }
+
+    .nf-vl-choose {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+}
+
+.nf-vl-buy-row {
+    display: flex;
+    gap: 6px;
+
+    .btn-buy {
+        flex: 1 1 auto;
+    }
+}
+
+.nf-vl-quantity {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 70px;
+    min-height: var(--nf-vl-buy-height, 44px);
+}
+
+.nf-vl-detail-link {
+    display: block;
+    margin-top: 6px;
+    font-size: .8125rem;
+    text-align: center;
+}
+
+.nf-vl-delivery {
+    margin-top: 6px;
+    font-size: .8125rem;
+}
+
+.nf-vl-error {
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: var(--nf-vl-radius, 4px);
+    background: rgba($danger, .08);
+    color: $danger;
+    font-size: .8125rem;
+}
+
+/* loading state */
+.product-box.nf-vl-is-loading {
+    .product-image-wrapper {
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 32px;
+            height: 32px;
+            margin: -16px 0 0 -16px;
+            border: 3px solid rgba($primary, .2);
+            border-top-color: $primary;
+            border-radius: 50%;
+            animation: nf-vl-spin .7s linear infinite;
+        }
+    }
+
+    .nf-vl,
+    .nf-vl-actions {
+        opacity: .6;
+        pointer-events: none;
+    }
+}
+
+@keyframes nf-vl-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* popup */
+.nf-vl-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(0, 0, 0, .35);
+}
+
+.product-box.nf-vl-popup {
+    position: absolute;
+    z-index: 1045;
+    background: $white;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+    height: auto;
+
+    .card-body {
+        height: auto;
+    }
+}
+
+.nf-vl-popup-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $white;
+    color: $body-color;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+    cursor: pointer;
+
+    &:hover {
+        color: $primary;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nf-vl-option {
+        transition: none;
+    }
+
+    .product-box.nf-vl-is-loading .product-image-wrapper::after {
+        animation-duration: 2s;
+    }
+}
+
+/* Equal-height product boxes (same as Maxia listing on live): variant block grows, price + button stay at the bottom. */
+.cms-element-product-listing,
+.cms-element-product-slider,
+.cms-element-product-box,
+.product-detail-cross-selling {
+    .cms-listing-row > [class*="col-"],
+    .row > [class*="col-"],
+    .product-slider-item {
+        display: flex;
+        align-items: stretch;
+    }
+
+    .product-box,
+    .product-box .card {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-box .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        height: 100%;
+    }
+
+    .product-image-wrapper {
+        flex: 0 0 auto;
+    }
+
+    .product-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+    }
+
+    .nf-vl {
+        flex: 1 1 auto;
+        min-height: 20px;
+        padding-bottom: 24px;
+    }
+
+    .product-price-info,
+    .product-action,
+    .nf-vl-actions {
+        flex: 0 0 auto;
+    }
+}
+
+.cms-element-product-slider .product-slider {
+    .product-slider-container {
+        display: flex;
+    }
+
+    .product-slider-item {
+        height: auto;
+    }
+}
+
+.cms-element-product-box {
+    height: 100%;
+}
+
+.product-box.nf-vl-popup {
+    height: auto;
+
+    .card-body,
+    .product-info {
+        height: auto;
+        display: block;
+    }
+
+    .nf-vl {
+        flex: none;
+        margin-bottom: 8px;
+    }
+}
+

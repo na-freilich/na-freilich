@@ -1,0 +1,17 @@
+{# "+N" when options were cut off. Variables: group, groupConfig, struct, base, product, detailUrl #}
+{% block nf_vl_more_button %}
+    {% set remaining = groupConfig.totalEntries - group.options|length %}
+    {% if remaining > 0 and not struct.expanded %}
+        {% set label = 'nf-varianten-listing.more'|trans({ '%count%': remaining })|sw_sanitize %}
+        {% set title = 'nf-varianten-listing.moreLong'|trans({ '%count%': remaining })|striptags %}
+        {% if struct.quickBuy %}
+            <button type="button" class="nf-vl-option nf-vl-more is-{{ groupConfig.displayType }}" title="{{ title }}" data-nf-vl-popup>
+                {{ groupConfig.displayType == 'list' ? title : label }}
+            </button>
+        {% else %}
+            <a class="nf-vl-option nf-vl-more is-{{ groupConfig.displayType }}" href="{{ detailUrl }}" title="{{ title }}">
+                {{ groupConfig.displayType == 'list' ? title : label }}
+            </a>
+        {% endif %}
+    {% endif %}
+{% endblock %}

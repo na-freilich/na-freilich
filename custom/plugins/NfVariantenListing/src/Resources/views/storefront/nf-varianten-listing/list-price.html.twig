@@ -1,0 +1,24 @@
+{# Price of one option in the list layout. Variables: variant, base #}
+{% block nf_vl_list_price %}
+    {% set price = variant.calculatedPrice %}
+    {% if variant.calculatedPrices|length > 0 %}
+        {% set price = variant.calculatedPrices.last %}
+    {% endif %}
+    {% set listPrice = price.listPrice %}
+
+    {% if variant.calculatedPrices|length > 1 %}
+        <span class="nf-vl-price-from">{{ 'nf-varianten-listing.from'|trans|sw_sanitize }}</span>
+    {% endif %}
+    <span class="nf-vl-price{% if listPrice and listPrice.percentage > 0 %} is-discounted{% endif %}">
+        {{- price.unitPrice|currency }}{{ 'general.star'|trans|sw_sanitize -}}
+    </span>
+    {% if base.listShowListPrice and listPrice and listPrice.percentage > 0 %}
+        <span class="nf-vl-list-price-old">{{ listPrice.price|currency }}{{ 'general.star'|trans|sw_sanitize }}</span>
+    {% endif %}
+    {% if base.listShowReferencePrice and price.referencePrice %}
+        {% set ref = price.referencePrice %}
+        <span class="nf-vl-reference-price">
+            ({{ ref.price|currency }}{{ 'general.star'|trans|sw_sanitize }} / {{ ref.referenceUnit }} {{ ref.unitName }})
+        </span>
+    {% endif %}
+{% endblock %}

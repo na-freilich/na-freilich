@@ -1,0 +1,45 @@
+{#
+    NfVariantenListing – option selection inside a product box.
+    Variables: product (with extension nfVariantenListing), context
+#}
+{% block nf_vl_configurator %}
+    {% set base = context.extensions.nfVariantenListing ?? null %}
+    {% set struct = product.extensions.nfVariantenListing ?? null %}
+
+    {% if base and base.active and struct and struct.hasGroups and struct.claimRender %}
+        {% set detailUrl = seoUrl('frontend.detail.page', { productId: product.id }) %}
+        <form class="nf-vl{% if struct.quickBuy %} is-quickbuy{% endif %}{% if base.alignCenter %} is-centered{% endif %}{% if struct.expanded %} is-expanded{% endif %}"
+              style="--nf-vl-media-height: {{ base.mediaOptionHeight }}; --nf-vl-color-height: {{ base.colorOptionHeight }};"
+              autocomplete="off"
+              data-nf-vl-form
+              data-detail-url="{{ detailUrl }}"
+              onsubmit="return false;">
+            {% block nf_vl_configurator_groups %}
+                {% for group in struct.groups %}
+                    {% set groupConfig = group.extensions.nfVariantenListing %}
+                    {% block nf_vl_configurator_group %}
+                        <div class="nf-vl-group is-{{ groupConfig.displayType }}" data-group-id="{{ group.id }}">
+                            {% if base.showGroupNames %}
+                                {% block nf_vl_configurator_group_title %}
+                                    <div class="nf-vl-group-title">{{ group.translated.name }}</div>
+                                {% endblock %}
+                            {% endif %}
+
+                            {% if groupConfig.displayType == 'dropdown' %}
+                                {% sw_include '@Storefront/storefront/nf-varianten-listing/dropdown.html.twig' %}
+                            {% else %}
+                                <div class="nf-vl-options">
+                                    {% for option in group.options %}
+                                        {% sw_include '@Storefront/storefront/nf-varianten-listing/option.html.twig' %}
+                                    {% endfor %}
+                                    {% sw_include '@Storefront/storefront/nf-varianten-listing/more-button.html.twig' %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endblock %}
+                {% endfor %}
+            {% endblock %}
+        </form>
+        {% sw_include '@Storefront/storefront/nf-varianten-listing/config.html.twig' %}
+    {% endif %}
+{% endblock %}

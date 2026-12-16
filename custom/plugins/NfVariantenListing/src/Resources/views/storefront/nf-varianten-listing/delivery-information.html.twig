@@ -1,0 +1,11 @@
+{# Delivery time inside the product box (optional). Variables: product #}
+{% block nf_vl_delivery_information %}
+    {% set base = context.extensions.nfVariantenListing ?? null %}
+    {% set struct = product.extensions.nfVariantenListing ?? null %}
+    {% if base and base.active and (base.showDeliveryInfo or (struct and struct.popup and base.showDeliveryInfoInPopup)) %}
+        <div class="nf-vl-delivery">
+            {# page: {} → the include must not use page.product (e.g. on detail pages with cross selling) #}
+            {% sw_include '@Storefront/storefront/component/delivery-information.html.twig' with { product: product, page: {} } %}
+        </div>
+    {% endif %}
+{% endblock %}

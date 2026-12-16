@@ -1,0 +1,32 @@
+{#
+    One option (media / color / text / list).
+    Variables: option, group, groupConfig, struct, base, product
+#}
+{% block nf_vl_option %}
+    {% set mapping = struct.mappings[option.id] ?? null %}
+    {% set isActive = option.id in (product.optionIds ?? []) %}
+    {% set isSoldOut = not option.combinable %}
+    {% set type = groupConfig.displayType %}
+    {% set optionMedia = option.configuratorSetting.media ?? option.media ?? null %}
+    {% set variantUrl = seoUrl('frontend.detail.page', { productId: mapping ? mapping.variantId : product.id }) %}
+    {% set classes = 'nf-vl-option is-' ~ type
+        ~ (isActive ? ' is-active' : '')
+        ~ (isSoldOut and base.markSoldOut ? ' is-sold-out' : '')
+        ~ (type == 'color' and base.colorCircles ? ' is-circle' : '')
+        ~ (type == 'list' and groupConfig.showPrices ? ' has-price' : '') %}
+
+    {% if struct.quickBuy %}
+        <label class="{{ classes }}" title="{{ option.translated.name }}" data-nf-vl-option data-url="{{ variantUrl }}">
+            <input type="radio"
+                   class="nf-vl-input"
+                   name="{{ group.id }}"
+                   value="{{ option.id }}"
+                   {% if isActive %}checked{% endif %}>
+            {% sw_include '@Storefront/storefront/nf-varianten-listing/option-content.html.twig' %}
+        </label>
+    {% else %}
+        <a class="{{ classes }}" href="{{ variantUrl }}" title="{{ option.translated.name }}" data-nf-vl-option>
+            {% sw_include '@Storefront/storefront/nf-varianten-listing/option-content.html.twig' %}
+        </a>
+    {% endif %}
+{% endblock %}

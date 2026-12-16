@@ -1,0 +1,53 @@
+{% block nf_vl_option_content %}
+    {% if type == 'media' and optionMedia %}
+        {% block nf_vl_option_content_media %}
+            {% sw_thumbnails 'nf-vl-option-thumbnails' with {
+                media: optionMedia,
+                sizes: { default: '100px' },
+                attributes: {
+                    class: 'nf-vl-option-image',
+                    alt: option.translated.name,
+                    title: option.translated.name,
+                    loading: 'lazy'
+                }
+            } %}
+        {% endblock %}
+    {% elseif type == 'color' and option.colorHexCode %}
+        {% block nf_vl_option_content_color %}
+            <span class="nf-vl-swatch" style="background-color: {{ option.colorHexCode }};"></span>
+            <span class="visually-hidden">{{ option.translated.name }}</span>
+        {% endblock %}
+    {% elseif type == 'list' %}
+        {% block nf_vl_option_content_list %}
+            <span class="nf-vl-list-check" aria-hidden="true"></span>
+            <span class="nf-vl-list-name">{{ option.translated.name }}</span>
+            {% if isSoldOut and base.markSoldOut %}
+                <span class="nf-vl-list-soldout">{{ 'nf-varianten-listing.soldOut'|trans|sw_sanitize }}</span>
+            {% endif %}
+            {% if groupConfig.showPrices and mapping and mapping.variant %}
+                <span class="nf-vl-list-price">
+                    {% sw_include '@Storefront/storefront/nf-varianten-listing/list-price.html.twig' with { variant: mapping.variant } %}
+                </span>
+            {% endif %}
+        {% endblock %}
+    {% else %}
+        {% block nf_vl_option_content_text %}
+            <span class="nf-vl-text">{{ option.translated.name }}</span>
+        {% endblock %}
+    {% endif %}
+
+    {% if base.switchImageOnHover and mapping and mapping.media %}
+        {% block nf_vl_option_content_hover_image %}
+            <template class="nf-vl-hover-image">
+                {% sw_thumbnails 'nf-vl-hover-thumbnails' with {
+                    media: mapping.media,
+                    attributes: {
+                        class: 'product-image',
+                        alt: product.translated.name,
+                        title: product.translated.name
+                    }
+                } %}
+            </template>
+        {% endblock %}
+    {% endif %}
+{% endblock %}
