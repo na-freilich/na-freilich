@@ -13,6 +13,7 @@ class CookieSubscriber implements EventSubscriberInterface
 {
     public const GTM_COOKIE = 'nf-google-tag-manager-enabled';
     public const MARKER_COOKIE = 'nf-marker-io-enabled';
+    public const CLARITY_COOKIE = 'nf-microsoft-clarity-enabled';
 
     public function __construct(
         private readonly SystemConfigService $configService
@@ -62,6 +63,17 @@ class CookieSubscriber implements EventSubscriberInterface
                 self::MARKER_COOKIE,
                 'nfAdmin.cookie.markerIo',
                 'nfAdmin.cookie.markerIoDescription'
+            );
+        }
+
+        $clarityEnabled = $this->configService->getBool('AdminPlugin.config.clarityEnabled', $salesChannelId);
+        $clarityId = trim($this->configService->getString('AdminPlugin.config.clarityId', $salesChannelId));
+        if ($clarityEnabled && $clarityId !== '') {
+            $this->addCookie(
+                $entries,
+                self::CLARITY_COOKIE,
+                'nfAdmin.cookie.microsoftClarity',
+                'nfAdmin.cookie.microsoftClarityDescription'
             );
         }
     }

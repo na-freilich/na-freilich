@@ -2,6 +2,7 @@
 
 {% block layout_head_meta_tags %}
     {% sw_include '@AdminPlugin/storefront/layout/gtm_head.html.twig' %}
+    {% sw_include '@AdminPlugin/storefront/layout/clarity_head.html.twig' %}
     {{ parent() }}
 
     {% set markerIoEnabled = config('AdminPlugin.config.markerIoEnabled') %}

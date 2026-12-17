@@ -10,7 +10,9 @@
       "googleTagManager": "Google Tag Manager",
       "googleTagManagerDescription": "Loads Google Tag Manager after you give consent.",
       "markerIo": "Marker.io",
-      "markerIoDescription": "Loads the Marker.io feedback widget after you give consent."
+      "markerIoDescription": "Loads the Marker.io feedback widget after you give consent.",
+      "microsoftClarity": "Microsoft Clarity",
+      "microsoftClarityDescription": "Loads Microsoft Clarity (session recording and heatmaps) after you give consent."
     }
   }
 }

@@ -1,0 +1,63 @@
+{% block layout_head_clarity %}
+    {% set clarityEnabled = config('AdminPlugin.config.clarityEnabled') %}
+    {% set clarityId = config('AdminPlugin.config.clarityId')|trim %}
+    {% set externalConsent = config('AdminPlugin.config.externalConsent') %}
+
+    {% if clarityEnabled and clarityId %}
+        <script>
+            (function () {
+                var cookieName = 'nf-microsoft-clarity-enabled';
+                var clarityId = '{{ clarityId|e('js') }}';
+                var externalConsent = {{ externalConsent ? 'true' : 'false' }};
+
+                function hasConsent() {
+                    if (externalConsent) {
+                        return true;
+                    }
+
+                    return document.cookie.split(';').some(function (item) {
+                        return item.trim() === cookieName + '=1';
+                    });
+                }
+
+                function loadClarity() {
+                    if (window.__nfClarityLoaded || !hasConsent()) {
+                        return;
+                    }
+
+                    window.__nfClarityLoaded = true;
+                    (function (c, l, a, r, i, t, y) {
+                        c[a] = c[a] || function () {
+                            (c[a].q = c[a].q || []).push(arguments);
+                        };
+                        t = l.createElement(r);
+                        t.async = 1;
+                        t.src = 'https://www.clarity.ms/tag/' + i;
+                        y = l.getElementsByTagName(r)[0];
+                        y.parentNode.insertBefore(t, y);
+                    })(window, document, 'clarity', 'script', clarityId);
+                }
+
+                function watchConsent() {
+                    if (externalConsent || !document.$emitter) {
+                        return;
+                    }
+
+                    document.$emitter.subscribe('CookieConfiguration_Update', function () {
+                        loadClarity();
+                    });
+                }
+
+                if (hasConsent()) {
+                    loadClarity();
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', watchConsent);
+                } else {
+                    watchConsent();
+                }
+            })();
+        </script>
+    {% endif %}
+{% endblock %}

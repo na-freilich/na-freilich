@@ -10,7 +10,9 @@
       "googleTagManager": "Google Tag Manager",
       "googleTagManagerDescription": "Lädt Google Tag Manager, nachdem Sie zugestimmt haben.",
       "markerIo": "Marker.io",
-      "markerIoDescription": "Lädt das Marker.io-Feedback, nachdem Sie zugestimmt haben."
+      "markerIoDescription": "Lädt das Marker.io-Feedback, nachdem Sie zugestimmt haben.",
+      "microsoftClarity": "Microsoft Clarity",
+      "microsoftClarityDescription": "Lädt Microsoft Clarity (Sitzungsaufzeichnung und Heatmaps), nachdem Sie zugestimmt haben."
     }
   }
 }

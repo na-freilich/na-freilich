@@ -106,8 +106,8 @@
             <name>externalConsent</name>
             <label>Consent is managed externally</label>
             <label lang="de-DE">Einwilligung wird extern verwaltet</label>
-            <helpText>Loads Google Tag Manager and Marker.io without waiting for the Shopware cookie. Enable only when an external consent tool already blocks these scripts.</helpText>
-            <helpText lang="de-DE">Lädt Google Tag Manager und Marker.io, ohne auf das Shopware-Cookie zu warten. Nur aktivieren, wenn ein externes Consent-Tool diese Skripte bereits blockiert.</helpText>
+            <helpText>Loads Google Tag Manager, Marker.io and Microsoft Clarity without waiting for the Shopware cookie. Enable only when an external consent tool already blocks these scripts.</helpText>
+            <helpText lang="de-DE">Lädt Google Tag Manager, Marker.io und Microsoft Clarity, ohne auf das Shopware-Cookie zu warten. Nur aktivieren, wenn ein externes Consent-Tool diese Skripte bereits blockiert.</helpText>
             <defaultValue>false</defaultValue>
         </input-field>
 
@@ -136,5 +136,26 @@
             <helpText lang="de-DE">Das Widget wird erst nach der Cookie-Einwilligung geladen, außer die Einwilligung wird extern verwaltet.</helpText>
         </input-field>
 
+    </card>
+
+    <card>
+        <title>Microsoft Clarity</title>
+        <title lang="de-DE">Microsoft Clarity</title>
+
+        <input-field type="bool">
+            <name>clarityEnabled</name>
+            <label>Enable Microsoft Clarity</label>
+            <label lang="de-DE">Microsoft Clarity aktivieren</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>clarityId</name>
+            <label>Clarity project ID</label>
+            <label lang="de-DE">Clarity-Projekt-ID</label>
+            <placeholder>z. B. xxxxxxxxxx</placeholder>
+            <helpText>Enter only the Clarity project ID from the snippet (the last argument, e.g. xxxxxxxxxx). Do not paste the full script. The script loads only after cookie consent, unless consent is managed externally.</helpText>
+            <helpText lang="de-DE">Nur die Clarity-Projekt-ID aus dem Snippet eintragen (das letzte Argument, z. B. xxxxxxxxxx). Nicht den ganzen Script-Code einfügen. Das Skript wird erst nach der Cookie-Einwilligung geladen, außer die Einwilligung wird extern verwaltet.</helpText>
+        </input-field>
     </card>
 </config>
