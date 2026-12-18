@@ -3,11 +3,11 @@
   "entryPoints": {
     "nf-blog": {
       "css": [
-        "/bundles/nfblog/administration/assets/nf-blog-B73Bf64p.css"
+        "/bundles/nfblog/administration/assets/nf-blog-CX4dMm_k.css"
       ],
       "dynamic": [],
       "js": [
-        "/bundles/nfblog/administration/assets/nf-blog-D7BRsdOU.js"
+        "/bundles/nfblog/administration/assets/nf-blog-BFs7XmjE.js"
       ],
       "legacy": false,
       "preload": []

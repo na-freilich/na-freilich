@@ -320,7 +320,9 @@
                     "customTemplate": "Custom template:",
                     "meta": "12/03/2026 · Category",
                     "title": "Blog post title",
-                    "teaser": "A short teaser that makes readers curious about the full post."
+                    "teaser": "A short teaser that makes readers curious about the full post.",
+                    "readMore": "Read more",
+                    "learnMore": "Learn more"
                 },
                 "config": {
                     "headlineLayout": "Display",
@@ -329,6 +331,8 @@
                     "labelLayout": "Layout",
                     "layoutOptions": {
                         "grid": "Grid",
+                        "news": "News cards (date, category, read more)",
+                        "magazine": "Magazine cards (rounded image, button)",
                         "list": "List",
                         "slider": "Slider",
                         "custom": "Custom template"

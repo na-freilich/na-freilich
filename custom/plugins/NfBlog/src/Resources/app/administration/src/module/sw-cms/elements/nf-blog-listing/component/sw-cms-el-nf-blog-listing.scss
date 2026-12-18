@@ -37,6 +37,32 @@
         overflow: hidden;
     }
 
+    &.is--layout-magazine &__card {
+        border: 0;
+        border-radius: 16px;
+        background: transparent;
+    }
+
+    &.is--layout-magazine &__image {
+        border-radius: 16px;
+    }
+
+    &__more {
+        display: inline-block;
+        margin-top: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #189eff;
+
+        &.is--button {
+            border: 1px solid #d1d9e0;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-weight: 400;
+            color: #52667a;
+        }
+    }
+
     &.is--layout-list &__card {
         display: grid;
         grid-template-columns: 160px minmax(0, 1fr);

@@ -1,3 +1,10 @@
+# 1.0.3
+- Listing: neue Erlebniswelt-Layouts „News-Karten“ (Datum, Kategorie, „Weiterlesen“) und „Magazin-Karten“ (abgerundetes Bild, Button)
+- Benötigt Shopware >=6.7.3 <6.8.0
+
+# 1.0.2
+- Beitragsseite: neues eingebautes Layout „Editorial“ (Text links, Titelbild rechts)
+
 # 1.0.1
 - Migration: Neuer Tab „Migration“ im Blog-Modul übernimmt Beiträge, Kategorien und Autoren aus NetzpBlog6 (Netzperfekt Blog), inklusive Abschnitten, Galerie, Produkten, Tags, Zusatzfeldern und SEO-URLs
 - Migration: Erlebniswelt-Listen- und Beitragsteil-Elemente von NetzpBlog6 werden auf die passenden Blog-Elemente umgestellt (Theme-Elemente bleiben unverändert)

@@ -320,7 +320,9 @@
                     "customTemplate": "Eigenes Template:",
                     "meta": "12.03.2026 · Kategorie",
                     "title": "Titel des Blogbeitrags",
-                    "teaser": "Ein kurzer Teaser, der neugierig auf den ganzen Beitrag macht."
+                    "teaser": "Ein kurzer Teaser, der neugierig auf den ganzen Beitrag macht.",
+                    "readMore": "Weiterlesen",
+                    "learnMore": "Mehr erfahren"
                 },
                 "config": {
                     "headlineLayout": "Darstellung",
@@ -329,6 +331,8 @@
                     "labelLayout": "Layout",
                     "layoutOptions": {
                         "grid": "Raster",
+                        "news": "News-Karten (Datum, Kategorie, Weiterlesen)",
+                        "magazine": "Magazin-Karten (rundes Bild, Button)",
                         "list": "Liste",
                         "slider": "Slider",
                         "custom": "Eigenes Template"

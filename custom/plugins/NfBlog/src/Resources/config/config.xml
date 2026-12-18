@@ -36,6 +36,11 @@
                     <name>Image and intro side by side</name>
                     <name lang="de-DE">Bild und Einleitung nebeneinander</name>
                 </option>
+                <option>
+                    <id>editorial</id>
+                    <name>Text left, image right (editorial)</name>
+                    <name lang="de-DE">Text links, Bild rechts (Editorial)</name>
+                </option>
             </options>
         </input-field>
 

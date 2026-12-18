@@ -2,7 +2,7 @@
     NfBlog – post card (used by listing, related posts, search, product tab)
     Expects: post (PostEntity, associations teaserMedia, cover, mainCategory)
     Options (opts):
-      variant       'grid' | 'list' | 'slider' | 'compact'   default 'grid'
+      variant       'grid' | 'list' | 'slider' | 'compact' | 'news' | 'magazine'   default 'grid'
       imageDisplay  'cover' | 'contain' | 'none'              default 'cover'
       headingLevel  'h2'..'h6'                                default 'h3'
       showTeaser    bool                                      default true
@@ -22,6 +22,8 @@
     {% endif %}
     {% set nfShowTeaser = o.showTeaser ?? true %}
     {% set nfShowMeta = o.showMeta ?? true %}
+    {% set nfShowCategory = o.showCategory ?? (nfVariant != 'magazine') %}
+    {% set nfMoreLabel = nfVariant == 'magazine' ? 'nfBlog.listing.learnMore' : 'nfBlog.listing.readMore' %}
 
     {% if post %}
         {% set nfUrl = seoUrl('frontend.nf_blog.post', { postId: post.id }) %}
@@ -62,9 +64,9 @@
                     {% if nfShowMeta %}
                         <p class="nf-blog-card-meta">
                             {% if post.publishedAt %}
-                                <time datetime="{{ post.publishedAt|date('c') }}">{{ post.publishedAt|format_date('medium', locale=app.request.locale) }}</time>
+                                <time datetime="{{ post.publishedAt|date('c') }}">{% if nfVariant in ['news', 'magazine'] %}{{ post.publishedAt|date('d.m.Y') }}{% else %}{{ post.publishedAt|format_date('medium', locale=app.request.locale) }}{% endif %}</time>
                             {% endif %}
-                            {% if post.mainCategory %}
+                            {% if nfShowCategory and post.mainCategory %}
                                 {% if post.publishedAt %}<span class="nf-blog-card-meta-sep" aria-hidden="true">·</span>{% endif %}
                                 <span class="nf-blog-card-category">{{ post.mainCategory.translated.name }}</span>
                             {% endif %}
@@ -76,7 +78,7 @@
                     {% endif %}
 
                     {% if nfVariant != 'compact' %}
-                        <span class="nf-blog-card-more" aria-hidden="true">{{ 'nfBlog.listing.readMore'|trans|sw_sanitize }}</span>
+                        <span class="nf-blog-card-more" aria-hidden="true">{{ nfMoreLabel|trans|sw_sanitize }}</span>
                     {% endif %}
                 </div>
             {% endblock %}

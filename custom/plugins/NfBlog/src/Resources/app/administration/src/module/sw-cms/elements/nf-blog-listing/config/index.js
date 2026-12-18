@@ -38,7 +38,7 @@ export default {
         },
 
         layoutOptions() {
-            return this.options('layout', ['grid', 'list', 'slider', 'custom']);
+            return this.options('layout', ['grid', 'news', 'magazine', 'list', 'slider', 'custom']);
         },
 
         columnOptions() {

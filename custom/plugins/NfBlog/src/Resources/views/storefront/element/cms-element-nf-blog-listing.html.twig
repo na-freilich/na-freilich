@@ -10,7 +10,7 @@
 
     {% set nfLayout = config.layout.value ?? 'grid' %}
     {% set nfCustomTemplate = (config.customTemplate.value ?? '')|trim %}
-    {% if nfLayout not in ['grid', 'list', 'slider', 'custom'] or (nfLayout == 'custom' and nfCustomTemplate is empty) %}
+    {% if nfLayout not in ['grid', 'list', 'slider', 'custom', 'news', 'magazine'] or (nfLayout == 'custom' and nfCustomTemplate is empty) %}
         {% set nfLayout = 'grid' %}
     {% endif %}
 
@@ -105,11 +105,12 @@
                 {% endblock %}
             {% else %}
                 {% set nfCardOpts = {
-                    variant: nfLayout == 'custom' ? 'grid' : nfLayout,
+                    variant: nfLayout in ['news', 'magazine'] ? nfLayout : (nfLayout == 'custom' ? 'grid' : nfLayout),
                     imageDisplay: nfImageDisplay,
                     headingLevel: nfHeading,
-                    showTeaser: nfShowTeaser,
-                    showMeta: nfShowMeta
+                    showTeaser: nfLayout in ['news', 'magazine'] ? (config.showTeaser.value ?? false) : nfShowTeaser,
+                    showMeta: nfShowMeta,
+                    showCategory: nfLayout != 'magazine'
                 } %}
 
                 {% if nfLayout == 'slider' %}
@@ -134,6 +135,16 @@
                                     {% sw_icon 'arrow-head-right' %}
                                 </button>
                             </div>
+                        </div>
+                    {% endblock %}
+                {% elseif nfLayout in ['news', 'magazine'] %}
+                    {% block element_nf_blog_listing_cards %}
+                        <div class="nf-blog-grid nf-blog-grid--{{ nfLayout }}" style="--nf-blog-columns: {{ nfColumns }};" role="list">
+                            {% for post in nfPosts %}
+                                <div class="nf-blog-grid-item" role="listitem">
+                                    {% sw_include '@Storefront/storefront/page/nf-blog/partials/post-card.html.twig' with { post: post, opts: nfCardOpts } %}
+                                </div>
+                            {% endfor %}
                         </div>
                     {% endblock %}
                 {% elseif nfLayout == 'list' %}

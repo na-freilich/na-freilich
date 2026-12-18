@@ -226,6 +226,71 @@ $nf-blog-surface: $gray-100;
     }
 }
 
+// Layout: editorial (text left, cover right — magazine / news article)
+.nf-blog-editorial {
+    display: grid;
+    gap: $spacer * 2;
+    align-items: start;
+    margin: ($spacer * 1.5) 0 ($spacer * 2.5);
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: $spacer * 3;
+    }
+
+    &--no-image {
+        grid-template-columns: minmax(0, 40rem);
+    }
+}
+
+.nf-blog-editorial-copy {
+    min-width: 0;
+
+    .nf-blog-title {
+        margin-top: 0;
+        color: $primary;
+    }
+
+    .nf-blog-content {
+        margin-top: $spacer * 1.25;
+    }
+
+    .nf-blog-body {
+        max-width: none;
+        margin: 0;
+    }
+}
+
+.nf-blog-editorial-meta {
+    margin-bottom: $spacer * 0.5;
+}
+
+.nf-blog-editorial-lead.nf-blog-teaser {
+    margin-top: 0;
+    margin-bottom: $spacer;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    line-height: 1.4;
+    color: $body-color;
+}
+
+.nf-blog-editorial-media {
+    min-width: 0;
+
+    @include media-breakpoint-up(lg) {
+        position: sticky;
+        top: $spacer * 1.5;
+    }
+}
+
+.nf-blog-editorial-image {
+    border-radius: $border-radius;
+}
+
+.nf-blog-detail--editorial .nf-blog-body {
+    max-width: none;
+}
+
 // Sections
 .nf-blog-sections {
     display: grid;
@@ -589,6 +654,78 @@ $nf-blog-surface: $gray-100;
     padding-top: $spacer * 0.5;
     font-weight: $font-weight-bold;
     color: $primary;
+}
+
+// News listing (LaSelva stage: date · category, title, text CTA)
+.nf-blog-card--news {
+    .nf-blog-card-media {
+        aspect-ratio: 4 / 3;
+    }
+
+    .nf-blog-card-title {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+    }
+
+    .nf-blog-card-link {
+        color: $primary;
+    }
+
+    .nf-blog-card-more {
+        padding-top: $spacer * 0.25;
+        font-size: $font-size-sm;
+    }
+}
+
+// Magazine listing (LaSelva live: rounded image, date, title, outline button)
+.nf-blog-card--magazine {
+    border: 0;
+    border-radius: 1.25rem;
+    box-shadow: none;
+    background: transparent;
+
+    &:hover,
+    &:focus-within {
+        border-color: transparent;
+        box-shadow: none;
+    }
+
+    .nf-blog-card-media {
+        aspect-ratio: 4 / 3;
+        border-radius: 1.25rem;
+        overflow: hidden;
+    }
+
+    .nf-blog-card-body {
+        padding: ($spacer * 1.25) ($spacer * 0.25) 0;
+        background: transparent;
+    }
+
+    .nf-blog-card-title {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+    }
+
+    .nf-blog-card-more {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        align-self: flex-start;
+        margin-top: $spacer;
+        padding: ($spacer * 0.5) ($spacer * 1.25);
+        border: 1px solid $gray-400;
+        border-radius: 2rem;
+        color: $body-color;
+        font-weight: $font-weight-normal;
+        font-size: $font-size-sm;
+        background: $white;
+    }
+
+    &:hover .nf-blog-card-more,
+    &:focus-within .nf-blog-card-more {
+        border-color: $primary;
+        color: $primary;
+    }
 }
 
 // List variant: image left, text right

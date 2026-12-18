@@ -6,7 +6,7 @@ Namen, Felder, Routen und Config-Keys hier gelten exakt so.
 
 - Plugin-Name: `NfBlog`, Namespace `NaFreilich\Blog\`, Composer `na-freilich/nf-blog`
 - Technischer Name Storefront/Admin-Bundle: `nf-blog`
-- Shopware: `~6.7.0`, PHP >= 8.2
+- Shopware: `>=6.7.3 <6.8.0`, PHP >= 8.2
 
 ## 1. Datenmodell (DAL)
 
@@ -76,7 +76,7 @@ Storefront-Links immer: `seoUrl('frontend.nf_blog.post', { postId: post.id })`.
 |---|---|---|
 | detailCmsPageId | cms_page id | leer = Standard-Template |
 | breadcrumbCategoryId | category id | leer |
-| detailLayout | `hero` \| `boxed` \| `split` | `hero` |
+| detailLayout | `hero` \| `boxed` \| `split` \| `editorial` | `hero` |
 | showMeta | bool | true |
 | showReadingTime | bool | true |
 | showTags | bool | true |
@@ -126,7 +126,7 @@ Darstellung als zusätzlicher Tab im Produkt-Tab-Bereich.
 ### Element `nf-blog-listing` – Config (alle `source: static`)
 | Key | Werte | Default |
 |---|---|---|
-| layout | `grid` \| `list` \| `slider` \| `custom` | `grid` |
+| layout | `grid` \| `news` \| `magazine` \| `list` \| `slider` \| `custom` | `grid` |
 | customTemplate | Twig-Pfad (z. B. `@MeinTheme/storefront/nf-blog/card.html.twig`), bekommt `post`, `element` | `''` |
 | columns | 2 \| 3 \| 4 | 3 |
 | limit | int, 0 = alle | 9 |

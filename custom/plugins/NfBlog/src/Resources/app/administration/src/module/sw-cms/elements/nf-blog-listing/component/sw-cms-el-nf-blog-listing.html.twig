@@ -81,6 +81,16 @@
                 >
                     {{ $tc('sw-cms.elements.nf-blog-listing.preview.teaser') }}
                 </p>
+
+                <span
+                    v-if="layout === 'news' || layout === 'magazine'"
+                    class="sw-cms-el-nf-blog-listing__more"
+                    :class="{ 'is--button': layout === 'magazine' }"
+                >
+                    {{ layout === 'magazine'
+                        ? $tc('sw-cms.elements.nf-blog-listing.preview.learnMore')
+                        : $tc('sw-cms.elements.nf-blog-listing.preview.readMore') }}
+                </span>
             </div>
         </div>
     </div>

@@ -17,9 +17,9 @@ Blog- und Magazin-Plugin für **Shopware 6.7**, entwickelt von der na freilich G
 - Verkaufskanal, Kundengruppe, „nur für eingeloggte Kunden“, Aufnahme in den RSS-Feed
 
 **Storefront**
-- Erlebniswelten-Element **Blog: Beitragsliste** mit den Layouts Raster, Liste, Slider (CSS Scroll-Snap) und eigenem Twig-Template, Vorfilter (Kategorie, Autor, Tags, manuelle Auswahl), Besucherfilter (Kategorie/Tag/Autor als Links, ohne JavaScript), Paginierung
+- Erlebniswelten-Element **Blog: Beitragsliste** mit den Layouts Raster, News-Karten, Magazin-Karten, Liste, Slider (CSS Scroll-Snap) und eigenem Twig-Template, Vorfilter (Kategorie, Autor, Tags, manuelle Auswahl), Besucherfilter (Kategorie/Tag/Autor als Links, ohne JavaScript), Paginierung
 - Erlebniswelten-Element **Blog: Beitragsteil** zum freien Aufbau der Detailseite (Titel, Bild, Meta, Inhalt, Zusatzinhalt, Abschnitte, Galerie, Produkte, Autor, Teilen, weitere Beiträge)
-- Eingebaute Detailseite in drei Varianten (Hero, Container, geteilt), falls kein Layout gewählt ist
+- Eingebaute Detailseite in vier Varianten (Hero, Container, geteilt, Editorial: Text links / Bild rechts), falls kein Erlebniswelt-Layout gewählt ist
 - Lesezeit, Teilen-Links ohne Tracking, „Weitere Beiträge“ (gleiche Kategorie oder Tags)
 - Tab „Blog“ auf der Produktseite, Blog-Treffer auf der Suchergebnisseite und im Such-Vorschlag
 
